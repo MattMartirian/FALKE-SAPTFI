@@ -4958,4 +4958,176 @@ So ändern Sie das Passwort:
   <data name="vis_sin_empresa" xml:space="preserve">
     <value>Dieses Konto ist keinem Unternehmen zugeordnet, daher gibt es keine Sitzungen anzuzeigen. Sitzungen gehören zu den einzelnen Kundenunternehmen und werden über deren Konten angezeigt.</value>
   </data>
+  <data name="app_mi_resena" xml:space="preserve">
+    <value>Ihre Bewertung</value>
+  </data>
+  <data name="resena_subtitulo" xml:space="preserve">
+    <value>Teilen Sie uns mit, was Sie von Falke halten. Wenn Sie möchten, wird Ihre Meinung auf der Startseite angezeigt.</value>
+  </data>
+  <data name="resena_tarjeta_titulo" xml:space="preserve">
+    <value>Ihre Meinung zu Falke</value>
+  </data>
+  <data name="resena_estado_sin" xml:space="preserve">
+    <value>Sie haben Ihre Bewertung noch nicht veröffentlicht.</value>
+  </data>
+  <data name="resena_estado_publicada" xml:space="preserve">
+    <value>Bewertung veröffentlicht</value>
+  </data>
+  <data name="resena_estado_sin_etiqueta" xml:space="preserve">
+    <value>Nicht veröffentlicht</value>
+  </data>
+  <data name="resena_ultima_actualizacion" xml:space="preserve">
+    <value>Zuletzt aktualisiert: {0}</value>
+  </data>
+  <data name="resena_puntaje" xml:space="preserve">
+    <value>Ihre Bewertung in Sternen</value>
+  </data>
+  <data name="resena_puntaje_aria" xml:space="preserve">
+    <value>Bewertung von 0 bis 5 Sternen, in halben Schritten</value>
+  </data>
+  <data name="resena_puntaje_detalle" xml:space="preserve">
+    <value>Wählen Sie von 0 bis 5 Sterne in halben Schritten. Sie können ziehen oder die Pfeiltasten verwenden.</value>
+  </data>
+  <data name="resena_puntaje_valor" xml:space="preserve">
+    <value>{0} von 5 Sternen</value>
+  </data>
+  <data name="resena_datos_titulo" xml:space="preserve">
+    <value>Welche Ihrer Angaben angezeigt werden</value>
+  </data>
+  <data name="resena_datos_detalle" xml:space="preserve">
+    <value>Markieren Sie, was neben Ihrer Bewertung erscheinen soll. Wenn Sie nichts markieren, wird sie anonym angezeigt und trotzdem für Statistiken verwendet.</value>
+  </data>
+  <data name="resena_mostrar_nombre" xml:space="preserve">
+    <value>Mein Vor- und Nachname</value>
+  </data>
+  <data name="resena_mostrar_empresa" xml:space="preserve">
+    <value>Mein Unternehmen</value>
+  </data>
+  <data name="resena_inicio_titulo" xml:space="preserve">
+    <value>Wo sie angezeigt wird</value>
+  </data>
+  <data name="resena_mostrar_inicio" xml:space="preserve">
+    <value>Meine Bewertung auf der Startseite anzeigen</value>
+  </data>
+  <data name="resena_texto" xml:space="preserve">
+    <value>Ihr Kommentar</value>
+  </data>
+  <data name="resena_texto_ayuda" xml:space="preserve">
+    <value>Berichten Sie von Ihrer Erfahrung mit Falke (bis zu {0} Zeichen).</value>
+  </data>
+  <data name="resena_contador" xml:space="preserve">
+    <value>{0} von {1} Zeichen</value>
+  </data>
+  <data name="resena_publicar" xml:space="preserve">
+    <value>Veröffentlichen</value>
+  </data>
+  <data name="resena_actualizar" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="resena_publicada" xml:space="preserve">
+    <value>Ihre Bewertung wurde veröffentlicht. Vielen Dank für Ihr Feedback!</value>
+  </data>
+  <data name="resena_actualizada" xml:space="preserve">
+    <value>Ihre Bewertung wurde aktualisiert.</value>
+  </data>
+  <data name="resena_error_guardar" xml:space="preserve">
+    <value>Ihre Bewertung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.</value>
+  </data>
+  <data name="resena_error_cargar" xml:space="preserve">
+    <value>Ihre Bewertung konnte nicht geladen werden.</value>
+  </data>
+  <data name="resena_error_puntaje" xml:space="preserve">
+    <value>Die Bewertung muss zwischen 0 und 5 liegen, in halben Schritten.</value>
+  </data>
+  <data name="resena_error_texto_vacio" xml:space="preserve">
+    <value>Schreiben Sie einen Kommentar zu Ihrer Bewertung.</value>
+  </data>
+  <data name="resena_error_texto_largo" xml:space="preserve">
+    <value>Der Kommentar darf {0} Zeichen nicht überschreiten.</value>
+  </data>
+  <data name="resena_error_usuario" xml:space="preserve">
+    <value>Ihr Benutzer wurde nicht gefunden.</value>
+  </data>
+  <data name="resena_emergencia" xml:space="preserve">
+    <value>Der Notzugang hat kein Benutzerprofil und kann daher keine Bewertung abgeben.</value>
+  </data>
+  <data name="bitacora_ev_resena_alta" xml:space="preserve">
+    <value>Bewertung veröffentlicht</value>
+  </data>
+  <data name="bitacora_ev_resena_modificacion" xml:space="preserve">
+    <value>Bewertung aktualisiert</value>
+  </data>
+  <data name="bitacora_mod_resenas" xml:space="preserve">
+    <value>Bewertungen</value>
+  </data>
+  <data name="ayuda_miresena" xml:space="preserve">
+    <value>Auf dieser Seite geben Sie Ihre Bewertung zu Falke ab.
+Ihre Bewertung besteht aus einer Sternebewertung, einem Kommentar und den Optionen, welche Ihrer Angaben angezeigt werden. Jeder Benutzer hat nur eine Bewertung, die Sie jederzeit aktualisieren können.
+- Mit den Sternen wählen Sie die Bewertung von 0 bis 5 in halben Schritten. Sie können klicken, ziehen oder die Pfeiltasten verwenden.
+- Mit "Mein Vor- und Nachname" und "Mein Unternehmen" wählen Sie, was neben Ihrer Bewertung angezeigt wird. Wenn Sie nichts markieren, wird sie anonym angezeigt, wird aber trotzdem für Statistiken verwendet.
+- Mit "Meine Bewertung auf der Startseite anzeigen" entscheiden Sie, ob sie dort erscheint. Wenn Sie es abwählen, bleibt sie gespeichert, aber verborgen.
+- Die Schaltfläche heißt beim ersten Mal "Veröffentlichen" und danach "Aktualisieren".
+So geben Sie Ihre Bewertung ab:
+1. Wählen Sie die Bewertung mit den Sternen.
+2. Schreiben Sie Ihren Kommentar.
+3. Markieren Sie, welche Ihrer Angaben angezeigt werden und ob sie auf die Startseite kommt.
+4. Drücken Sie "Veröffentlichen" (oder "Aktualisieren").</value>
+  </data>
+  <data name="app_opiniones" xml:space="preserve">
+    <value>Feedback</value>
+  </data>
+  <data name="resena_vista_previa_titulo" xml:space="preserve">
+    <value>So wird sie auf der Startseite aussehen</value>
+  </data>
+  <data name="resena_vista_previa_vacia" xml:space="preserve">
+    <value>Ihr Kommentar erscheint hier.</value>
+  </data>
+  <data name="resena_anonimo" xml:space="preserve">
+    <value>Anonymer Benutzer</value>
+  </data>
+  <data name="resena_vista_previa_oculta" xml:space="preserve">
+    <value>Ihre Bewertung wird nicht auf der Startseite angezeigt, weil das Kästchen nicht markiert ist.</value>
+  </data>
+  <data name="default_opiniones_titulo" xml:space="preserve">
+    <value>Was unsere Nutzer sagen</value>
+  </data>
+  <data name="default_opiniones_basado" xml:space="preserve">
+    <value>Basierend auf {0} Bewertungen</value>
+  </data>
+  <data name="default_opiniones_basado_una" xml:space="preserve">
+    <value>Basierend auf 1 Bewertung</value>
+  </data>
+  <data name="default_opiniones_promedio_aria" xml:space="preserve">
+    <value>Durchschnittliche Bewertung: {0} von 5 Sternen</value>
+  </data>
+  <data name="default_opiniones_anterior" xml:space="preserve">
+    <value>Vorherige Bewertungen</value>
+  </data>
+  <data name="default_opiniones_siguiente" xml:space="preserve">
+    <value>Nächste Bewertungen</value>
+  </data>
+  <data name="default_opiniones_lista" xml:space="preserve">
+    <value>Bewertungen von Nutzern</value>
+  </data>
+  <data name="resena_borrar" xml:space="preserve">
+    <value>Meine Bewertung löschen</value>
+  </data>
+  <data name="resena_borrar_titulo" xml:space="preserve">
+    <value>Ihre Bewertung löschen</value>
+  </data>
+  <data name="resena_borrar_detalle" xml:space="preserve">
+    <value>Ihre Bewertung wird endgültig gelöscht und zählt nicht mehr zum Durchschnitt. Wenn Sie später erneut Ihre Meinung abgeben möchten, können Sie eine neue veröffentlichen.</value>
+  </data>
+  <data name="resena_borrar_confirmar" xml:space="preserve">
+    <value>Bewertung löschen</value>
+  </data>
+  <data name="resena_borrada" xml:space="preserve">
+    <value>Ihre Bewertung wurde gelöscht.</value>
+  </data>
+  <data name="resena_error_borrar" xml:space="preserve">
+    <value>Ihre Bewertung konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.</value>
+  </data>
+  <data name="bitacora_ev_resena_baja" xml:space="preserve">
+    <value>Bewertung gelöscht</value>
+  </data>
 </root>

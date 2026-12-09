@@ -47,6 +47,7 @@
     <Compile Include="Dispositivo_BLL.cs" />
     <Compile Include="ModeloDispositivo_BLL.cs" />
     <Compile Include="Empresa_BLL.cs" />
+    <Compile Include="Resena_BLL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

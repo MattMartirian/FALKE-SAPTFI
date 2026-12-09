@@ -4958,4 +4958,176 @@ To change the password:
   <data name="vis_sin_empresa" xml:space="preserve">
     <value>This account is not associated with any company, so there are no sessions to show. Sessions belong to each client company and are viewed from their accounts.</value>
   </data>
+  <data name="app_mi_resena" xml:space="preserve">
+    <value>Your review</value>
+  </data>
+  <data name="resena_subtitulo" xml:space="preserve">
+    <value>Tell us what you think of Falke. If you want, your opinion is shown on the home page.</value>
+  </data>
+  <data name="resena_tarjeta_titulo" xml:space="preserve">
+    <value>Your opinion of Falke</value>
+  </data>
+  <data name="resena_estado_sin" xml:space="preserve">
+    <value>You have not published your review yet.</value>
+  </data>
+  <data name="resena_estado_publicada" xml:space="preserve">
+    <value>Review published</value>
+  </data>
+  <data name="resena_estado_sin_etiqueta" xml:space="preserve">
+    <value>Not published</value>
+  </data>
+  <data name="resena_ultima_actualizacion" xml:space="preserve">
+    <value>Last updated: {0}</value>
+  </data>
+  <data name="resena_puntaje" xml:space="preserve">
+    <value>Your rating</value>
+  </data>
+  <data name="resena_puntaje_aria" xml:space="preserve">
+    <value>Rating of your review, from 0 to 5 stars, in half-star steps</value>
+  </data>
+  <data name="resena_puntaje_detalle" xml:space="preserve">
+    <value>Choose from 0 to 5 stars, in half-star steps. You can drag or use the arrow keys.</value>
+  </data>
+  <data name="resena_puntaje_valor" xml:space="preserve">
+    <value>{0} of 5 stars</value>
+  </data>
+  <data name="resena_datos_titulo" xml:space="preserve">
+    <value>Which of your details are shown</value>
+  </data>
+  <data name="resena_datos_detalle" xml:space="preserve">
+    <value>Tick what you want to appear next to your review. If you tick nothing, it is shown as anonymous and is still used for statistics.</value>
+  </data>
+  <data name="resena_mostrar_nombre" xml:space="preserve">
+    <value>My first and last name</value>
+  </data>
+  <data name="resena_mostrar_empresa" xml:space="preserve">
+    <value>My company</value>
+  </data>
+  <data name="resena_inicio_titulo" xml:space="preserve">
+    <value>Where it is shown</value>
+  </data>
+  <data name="resena_mostrar_inicio" xml:space="preserve">
+    <value>Show my review on the home page</value>
+  </data>
+  <data name="resena_texto" xml:space="preserve">
+    <value>Your comment</value>
+  </data>
+  <data name="resena_texto_ayuda" xml:space="preserve">
+    <value>Tell us about your experience with Falke (up to {0} characters).</value>
+  </data>
+  <data name="resena_contador" xml:space="preserve">
+    <value>{0} of {1} characters</value>
+  </data>
+  <data name="resena_publicar" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+  <data name="resena_actualizar" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="resena_publicada" xml:space="preserve">
+    <value>Your review was published. Thank you for your feedback!</value>
+  </data>
+  <data name="resena_actualizada" xml:space="preserve">
+    <value>Your review was updated.</value>
+  </data>
+  <data name="resena_error_guardar" xml:space="preserve">
+    <value>Your review could not be saved. Please try again.</value>
+  </data>
+  <data name="resena_error_cargar" xml:space="preserve">
+    <value>Your review could not be loaded.</value>
+  </data>
+  <data name="resena_error_puntaje" xml:space="preserve">
+    <value>The rating must be between 0 and 5, in half-star steps.</value>
+  </data>
+  <data name="resena_error_texto_vacio" xml:space="preserve">
+    <value>Write a comment for your review.</value>
+  </data>
+  <data name="resena_error_texto_largo" xml:space="preserve">
+    <value>The comment cannot exceed {0} characters.</value>
+  </data>
+  <data name="resena_error_usuario" xml:space="preserve">
+    <value>Your user could not be found.</value>
+  </data>
+  <data name="resena_emergencia" xml:space="preserve">
+    <value>The emergency access has no user profile, so it cannot leave a review.</value>
+  </data>
+  <data name="bitacora_ev_resena_alta" xml:space="preserve">
+    <value>Review published</value>
+  </data>
+  <data name="bitacora_ev_resena_modificacion" xml:space="preserve">
+    <value>Review updated</value>
+  </data>
+  <data name="bitacora_mod_resenas" xml:space="preserve">
+    <value>Reviews</value>
+  </data>
+  <data name="ayuda_miresena" xml:space="preserve">
+    <value>This is the screen to leave your review of Falke.
+Your review has a rating, a comment and the options for which of your details are shown. Each user has a single review, and you can update it whenever you like.
+- With the stars you choose the rating from 0 to 5, in half-star steps. You can click, drag or use the arrow keys.
+- With "My first and last name" and "My company" you choose what is shown next to your review. If you tick none, it is shown as anonymous, but it is still used for statistics.
+- With "Show my review on the home page" you decide whether it appears there. If you untick it, it stays saved but hidden.
+- The button says "Publish" the first time and "Update" once you already have a published review.
+To leave your review:
+1. Choose the rating with the stars.
+2. Write your comment.
+3. Tick which of your details are shown and whether it goes on the home page.
+4. Press "Publish" (or "Update").</value>
+  </data>
+  <data name="app_opiniones" xml:space="preserve">
+    <value>Feedback</value>
+  </data>
+  <data name="resena_vista_previa_titulo" xml:space="preserve">
+    <value>This is how it will look on the home page</value>
+  </data>
+  <data name="resena_vista_previa_vacia" xml:space="preserve">
+    <value>Your comment will appear here.</value>
+  </data>
+  <data name="resena_anonimo" xml:space="preserve">
+    <value>Anonymous user</value>
+  </data>
+  <data name="resena_vista_previa_oculta" xml:space="preserve">
+    <value>Your review will not be shown on the home page because the box is unticked.</value>
+  </data>
+  <data name="default_opiniones_titulo" xml:space="preserve">
+    <value>What our users say</value>
+  </data>
+  <data name="default_opiniones_basado" xml:space="preserve">
+    <value>Based on {0} reviews</value>
+  </data>
+  <data name="default_opiniones_basado_una" xml:space="preserve">
+    <value>Based on 1 review</value>
+  </data>
+  <data name="default_opiniones_promedio_aria" xml:space="preserve">
+    <value>Average rating: {0} out of 5 stars</value>
+  </data>
+  <data name="default_opiniones_anterior" xml:space="preserve">
+    <value>Previous reviews</value>
+  </data>
+  <data name="default_opiniones_siguiente" xml:space="preserve">
+    <value>Next reviews</value>
+  </data>
+  <data name="default_opiniones_lista" xml:space="preserve">
+    <value>User reviews</value>
+  </data>
+  <data name="resena_borrar" xml:space="preserve">
+    <value>Delete my review</value>
+  </data>
+  <data name="resena_borrar_titulo" xml:space="preserve">
+    <value>Delete your review</value>
+  </data>
+  <data name="resena_borrar_detalle" xml:space="preserve">
+    <value>Your review is permanently deleted and no longer counts toward the average. If you want to share your opinion again later, you can publish a new one.</value>
+  </data>
+  <data name="resena_borrar_confirmar" xml:space="preserve">
+    <value>Delete review</value>
+  </data>
+  <data name="resena_borrada" xml:space="preserve">
+    <value>Your review was deleted.</value>
+  </data>
+  <data name="resena_error_borrar" xml:space="preserve">
+    <value>Your review could not be deleted. Please try again.</value>
+  </data>
+  <data name="bitacora_ev_resena_baja" xml:space="preserve">
+    <value>Review deleted</value>
+  </data>
 </root>

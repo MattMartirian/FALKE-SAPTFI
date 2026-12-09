@@ -20,6 +20,7 @@ namespace ORM
         Backup,
         Idioma,
         Permiso,
-        RelacionPermisos
+        RelacionPermisos,
+        Resena
     }
 }

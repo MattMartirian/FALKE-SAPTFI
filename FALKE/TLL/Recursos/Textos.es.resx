@@ -4958,4 +4958,176 @@ Para cambiar la contraseña:
   <data name="vis_sin_empresa" xml:space="preserve">
     <value>Esta cuenta no está asociada a ninguna empresa, por eso no tiene sesiones para mostrar. Las sesiones pertenecen a cada empresa cliente y se ven desde sus cuentas.</value>
   </data>
+  <data name="app_mi_resena" xml:space="preserve">
+    <value>Tu reseña</value>
+  </data>
+  <data name="resena_subtitulo" xml:space="preserve">
+    <value>Contanos qué te parece Falke. Si querés, tu opinión se muestra en la página de inicio.</value>
+  </data>
+  <data name="resena_tarjeta_titulo" xml:space="preserve">
+    <value>Tu opinión sobre Falke</value>
+  </data>
+  <data name="resena_estado_sin" xml:space="preserve">
+    <value>Todavía no publicaste tu reseña.</value>
+  </data>
+  <data name="resena_estado_publicada" xml:space="preserve">
+    <value>Reseña publicada</value>
+  </data>
+  <data name="resena_estado_sin_etiqueta" xml:space="preserve">
+    <value>Sin publicar</value>
+  </data>
+  <data name="resena_ultima_actualizacion" xml:space="preserve">
+    <value>Última actualización: {0}</value>
+  </data>
+  <data name="resena_puntaje" xml:space="preserve">
+    <value>Tu puntaje</value>
+  </data>
+  <data name="resena_puntaje_aria" xml:space="preserve">
+    <value>Puntaje de tu reseña, de 0 a 5 estrellas, de a media estrella</value>
+  </data>
+  <data name="resena_puntaje_detalle" xml:space="preserve">
+    <value>Elegí de 0 a 5 estrellas, de a media estrella. Podés arrastar o usar las flechas del teclado.</value>
+  </data>
+  <data name="resena_puntaje_valor" xml:space="preserve">
+    <value>{0} de 5 estrellas</value>
+  </data>
+  <data name="resena_datos_titulo" xml:space="preserve">
+    <value>Qué datos tuyos se muestran</value>
+  </data>
+  <data name="resena_datos_detalle" xml:space="preserve">
+    <value>Marcá lo que querés que se vea junto a tu reseña. Si no marcás nada, se muestra como anónima y se usa igualmente para estadísticas.</value>
+  </data>
+  <data name="resena_mostrar_nombre" xml:space="preserve">
+    <value>Mi nombre y apellido</value>
+  </data>
+  <data name="resena_mostrar_empresa" xml:space="preserve">
+    <value>Mi empresa</value>
+  </data>
+  <data name="resena_inicio_titulo" xml:space="preserve">
+    <value>Dónde se muestra</value>
+  </data>
+  <data name="resena_mostrar_inicio" xml:space="preserve">
+    <value>Mostrar mi reseña en la página de inicio</value>
+  </data>
+  <data name="resena_texto" xml:space="preserve">
+    <value>Tu comentario</value>
+  </data>
+  <data name="resena_texto_ayuda" xml:space="preserve">
+    <value>Contá cómo fue tu experiencia con Falke (hasta {0} caracteres).</value>
+  </data>
+  <data name="resena_contador" xml:space="preserve">
+    <value>{0} de {1} caracteres</value>
+  </data>
+  <data name="resena_publicar" xml:space="preserve">
+    <value>Publicar</value>
+  </data>
+  <data name="resena_actualizar" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="resena_publicada" xml:space="preserve">
+    <value>Tu reseña se publicó. ¡Gracias por tu opinión!</value>
+  </data>
+  <data name="resena_actualizada" xml:space="preserve">
+    <value>Tu reseña se actualizó.</value>
+  </data>
+  <data name="resena_error_guardar" xml:space="preserve">
+    <value>No se pudo guardar tu reseña. Intentá de nuevo.</value>
+  </data>
+  <data name="resena_error_cargar" xml:space="preserve">
+    <value>No se pudo cargar tu reseña.</value>
+  </data>
+  <data name="resena_error_puntaje" xml:space="preserve">
+    <value>El puntaje debe estar entre 0 y 5, de a media estrella.</value>
+  </data>
+  <data name="resena_error_texto_vacio" xml:space="preserve">
+    <value>Escribí un comentario para tu reseña.</value>
+  </data>
+  <data name="resena_error_texto_largo" xml:space="preserve">
+    <value>El comentario no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="resena_error_usuario" xml:space="preserve">
+    <value>No se encontró tu usuario.</value>
+  </data>
+  <data name="resena_emergencia" xml:space="preserve">
+    <value>El acceso de emergencia no tiene un perfil de usuario, por eso no puede dejar una reseña.</value>
+  </data>
+  <data name="bitacora_ev_resena_alta" xml:space="preserve">
+    <value>Reseña publicada</value>
+  </data>
+  <data name="bitacora_ev_resena_modificacion" xml:space="preserve">
+    <value>Reseña actualizada</value>
+  </data>
+  <data name="bitacora_mod_resenas" xml:space="preserve">
+    <value>Reseñas</value>
+  </data>
+  <data name="ayuda_miresena" xml:space="preserve">
+    <value>Esta es la pantalla para dejar tu reseña sobre Falke.
+Tu reseña tiene un puntaje, un comentario y las opciones de qué datos tuyos se muestran. Cada usuario tiene una sola reseña, y podés actualizarla cuando quieras.
+- Con las estrellas elegís el puntaje de 0 a 5, de a media estrella. Podés hacer clic, arrastrar o usar las flechas del teclado.
+- Con "Mi nombre y apellido" y "Mi empresa" elegís qué se ve junto a tu reseña. Si no marcás ninguno, se muestra como anónima, pero igualmente se usa para estadísticas.
+- Con "Mostrar mi reseña en la página de inicio" decidís si aparece allí. Si la desmarcás, queda guardada pero oculta.
+- El botón dice "Publicar" la primera vez y "Actualizar" cuando ya tenés una reseña publicada.
+Para dejar tu reseña:
+1. Elegí el puntaje con las estrellas.
+2. Escribí tu comentario.
+3. Marcá qué datos tuyos se muestran y si va a la página de inicio.
+4. Presioná "Publicar" (o "Actualizar").</value>
+  </data>
+  <data name="app_opiniones" xml:space="preserve">
+    <value>Opiniones</value>
+  </data>
+  <data name="resena_vista_previa_titulo" xml:space="preserve">
+    <value>Así se verá en la página de inicio</value>
+  </data>
+  <data name="resena_vista_previa_vacia" xml:space="preserve">
+    <value>Tu comentario va a aparecer acá.</value>
+  </data>
+  <data name="resena_anonimo" xml:space="preserve">
+    <value>Usuario anónimo</value>
+  </data>
+  <data name="resena_vista_previa_oculta" xml:space="preserve">
+    <value>Tu reseña no se va a mostrar en la página de inicio porque la casilla está desmarcada.</value>
+  </data>
+  <data name="default_opiniones_titulo" xml:space="preserve">
+    <value>Lo que opinan nuestros usuarios</value>
+  </data>
+  <data name="default_opiniones_basado" xml:space="preserve">
+    <value>Basado en {0} opiniones</value>
+  </data>
+  <data name="default_opiniones_basado_una" xml:space="preserve">
+    <value>Basado en 1 opinión</value>
+  </data>
+  <data name="default_opiniones_promedio_aria" xml:space="preserve">
+    <value>Puntaje promedio: {0} de 5 estrellas</value>
+  </data>
+  <data name="default_opiniones_anterior" xml:space="preserve">
+    <value>Opiniones anteriores</value>
+  </data>
+  <data name="default_opiniones_siguiente" xml:space="preserve">
+    <value>Opiniones siguientes</value>
+  </data>
+  <data name="default_opiniones_lista" xml:space="preserve">
+    <value>Opiniones de usuarios</value>
+  </data>
+  <data name="resena_borrar" xml:space="preserve">
+    <value>Borrar mi reseña</value>
+  </data>
+  <data name="resena_borrar_titulo" xml:space="preserve">
+    <value>Borrar tu reseña</value>
+  </data>
+  <data name="resena_borrar_detalle" xml:space="preserve">
+    <value>Tu reseña se elimina definitivamente y deja de contar en el promedio. Si más adelante querés opinar de nuevo, podés publicar una nueva.</value>
+  </data>
+  <data name="resena_borrar_confirmar" xml:space="preserve">
+    <value>Borrar reseña</value>
+  </data>
+  <data name="resena_borrada" xml:space="preserve">
+    <value>Tu reseña se borró.</value>
+  </data>
+  <data name="resena_error_borrar" xml:space="preserve">
+    <value>No se pudo borrar tu reseña. Intentá de nuevo.</value>
+  </data>
+  <data name="bitacora_ev_resena_baja" xml:space="preserve">
+    <value>Reseña eliminada</value>
+  </data>
 </root>

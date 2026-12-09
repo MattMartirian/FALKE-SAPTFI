@@ -50,6 +50,9 @@ namespace TLL
         public const string ROL_COMPOSICION = "bitacora_ev_rol_composicion";
         public const string ROL_BAJA = "bitacora_ev_rol_baja";
         public const string ROL_ALTA = "bitacora_ev_rol_alta";
+        public const string RESENA_ALTA = "bitacora_ev_resena_alta";
+        public const string RESENA_MODIFICACION = "bitacora_ev_resena_modificacion";
+        public const string RESENA_BAJA = "bitacora_ev_resena_baja";
         public const string IDIOMA_ALTA = "bitacora_ev_idioma_alta";
         public const string IDIOMA_SINCRONIZACION = "bitacora_ev_idioma_sincronizacion";
         public const string IDIOMA_HABILITADO = "bitacora_ev_idioma_habilitado";

@@ -61,13 +61,13 @@ namespace TLL
         private static readonly HashSet<string> EVENTOS_ALTA = new HashSet<string>
         {
             EventosBitacora_TLL.USUARIO_ALTA, EventosBitacora_TLL.EMPRESA_ALTA, EventosBitacora_TLL.CATEGORIA_ALTA, EventosBitacora_TLL.MODELO_ALTA,
-            EventosBitacora_TLL.DISPOSITIVO_ALTA, EventosBitacora_TLL.ROL_ALTA, EventosBitacora_TLL.IDIOMA_ALTA
+            EventosBitacora_TLL.DISPOSITIVO_ALTA, EventosBitacora_TLL.ROL_ALTA, EventosBitacora_TLL.IDIOMA_ALTA, EventosBitacora_TLL.RESENA_ALTA
         };
 
         private static readonly HashSet<string> EVENTOS_BAJA = new HashSet<string>
         {
             EventosBitacora_TLL.USUARIO_BAJA, EventosBitacora_TLL.EMPRESA_BAJA, EventosBitacora_TLL.CATEGORIA_BAJA, EventosBitacora_TLL.CATEGORIA_DESACTIVADA, EventosBitacora_TLL.MODELO_BAJA,
-            EventosBitacora_TLL.DISPOSITIVO_BAJA, EventosBitacora_TLL.ROL_BAJA, EventosBitacora_TLL.IDIOMA_BAJA
+            EventosBitacora_TLL.DISPOSITIVO_BAJA, EventosBitacora_TLL.ROL_BAJA, EventosBitacora_TLL.IDIOMA_BAJA, EventosBitacora_TLL.RESENA_BAJA
         };
 
         private static readonly HashSet<string> EVENTOS_MODIFICACION = new HashSet<string>
@@ -77,7 +77,7 @@ namespace TLL
             EventosBitacora_TLL.CATEGORIA_MODIFICACION, EventosBitacora_TLL.MODELO_MODIFICACION, EventosBitacora_TLL.MODELO_REACTIVADO,
             EventosBitacora_TLL.DISPOSITIVO_MODIFICACION, EventosBitacora_TLL.ROL_DESCRIPCION, EventosBitacora_TLL.ROL_COMPOSICION,
             EventosBitacora_TLL.IDIOMA_TRADUCCION, EventosBitacora_TLL.IDIOMA_SINCRONIZACION, EventosBitacora_TLL.IDIOMA_HABILITADO,
-            EventosBitacora_TLL.IDIOMA_DESHABILITADO
+            EventosBitacora_TLL.IDIOMA_DESHABILITADO, EventosBitacora_TLL.RESENA_MODIFICACION
         };
 
         public static string ActorSinUsuario()

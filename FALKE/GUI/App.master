@@ -157,6 +157,15 @@
                         </a>
                     </div>
 
+                    <div id="grupoOpiniones" runat="server" class="sidebar-grupo">
+                        <p class="sidebar-titulo">[[app_opiniones]]</p>
+
+                        <a id="navMiResena" runat="server" class="sidebar-item" href="~/MiResena.aspx">
+                            <svg aria-hidden="true"><use href="#i-estrella" /></svg>
+                            <span class="sidebar-texto">[[app_mi_resena]]</span>
+                        </a>
+                    </div>
+
                 </nav>
 
                 <div class="sidebar-pie">

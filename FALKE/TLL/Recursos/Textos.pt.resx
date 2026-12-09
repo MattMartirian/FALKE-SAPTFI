@@ -4958,4 +4958,176 @@ Para alterar a senha:
   <data name="vis_sin_empresa" xml:space="preserve">
     <value>Esta conta não está associada a nenhuma empresa, por isso não há sessões para mostrar. As sessões pertencem a cada empresa cliente e são vistas a partir das suas contas.</value>
   </data>
+  <data name="app_mi_resena" xml:space="preserve">
+    <value>Sua avaliação</value>
+  </data>
+  <data name="resena_subtitulo" xml:space="preserve">
+    <value>Conte-nos o que você acha do Falke. Se quiser, sua opinião aparece na página inicial.</value>
+  </data>
+  <data name="resena_tarjeta_titulo" xml:space="preserve">
+    <value>Sua opinião sobre o Falke</value>
+  </data>
+  <data name="resena_estado_sin" xml:space="preserve">
+    <value>Você ainda não publicou sua avaliação.</value>
+  </data>
+  <data name="resena_estado_publicada" xml:space="preserve">
+    <value>Avaliação publicada</value>
+  </data>
+  <data name="resena_estado_sin_etiqueta" xml:space="preserve">
+    <value>Não publicada</value>
+  </data>
+  <data name="resena_ultima_actualizacion" xml:space="preserve">
+    <value>Última atualização: {0}</value>
+  </data>
+  <data name="resena_puntaje" xml:space="preserve">
+    <value>Sua nota</value>
+  </data>
+  <data name="resena_puntaje_aria" xml:space="preserve">
+    <value>Nota da sua avaliação, de 0 a 5 estrelas, de meia em meia estrela</value>
+  </data>
+  <data name="resena_puntaje_detalle" xml:space="preserve">
+    <value>Escolha de 0 a 5 estrelas, de meia em meia estrela. Você pode arrastar ou usar as setas do teclado.</value>
+  </data>
+  <data name="resena_puntaje_valor" xml:space="preserve">
+    <value>{0} de 5 estrelas</value>
+  </data>
+  <data name="resena_datos_titulo" xml:space="preserve">
+    <value>Quais dos seus dados são exibidos</value>
+  </data>
+  <data name="resena_datos_detalle" xml:space="preserve">
+    <value>Marque o que você quer que apareça junto à sua avaliação. Se não marcar nada, ela aparece como anônima e é usada do mesmo modo para estatísticas.</value>
+  </data>
+  <data name="resena_mostrar_nombre" xml:space="preserve">
+    <value>Meu nome e sobrenome</value>
+  </data>
+  <data name="resena_mostrar_empresa" xml:space="preserve">
+    <value>Minha empresa</value>
+  </data>
+  <data name="resena_inicio_titulo" xml:space="preserve">
+    <value>Onde é exibida</value>
+  </data>
+  <data name="resena_mostrar_inicio" xml:space="preserve">
+    <value>Mostrar minha avaliação na página inicial</value>
+  </data>
+  <data name="resena_texto" xml:space="preserve">
+    <value>Seu comentário</value>
+  </data>
+  <data name="resena_texto_ayuda" xml:space="preserve">
+    <value>Conte como foi sua experiência com o Falke (até {0} caracteres).</value>
+  </data>
+  <data name="resena_contador" xml:space="preserve">
+    <value>{0} de {1} caracteres</value>
+  </data>
+  <data name="resena_publicar" xml:space="preserve">
+    <value>Publicar</value>
+  </data>
+  <data name="resena_actualizar" xml:space="preserve">
+    <value>Atualizar</value>
+  </data>
+  <data name="resena_publicada" xml:space="preserve">
+    <value>Sua avaliação foi publicada. Obrigado pela sua opinião!</value>
+  </data>
+  <data name="resena_actualizada" xml:space="preserve">
+    <value>Sua avaliação foi atualizada.</value>
+  </data>
+  <data name="resena_error_guardar" xml:space="preserve">
+    <value>Não foi possível salvar sua avaliação. Tente novamente.</value>
+  </data>
+  <data name="resena_error_cargar" xml:space="preserve">
+    <value>Não foi possível carregar sua avaliação.</value>
+  </data>
+  <data name="resena_error_puntaje" xml:space="preserve">
+    <value>A nota deve estar entre 0 e 5, de meia em meia estrela.</value>
+  </data>
+  <data name="resena_error_texto_vacio" xml:space="preserve">
+    <value>Escreva um comentário para a sua avaliação.</value>
+  </data>
+  <data name="resena_error_texto_largo" xml:space="preserve">
+    <value>O comentário não pode ultrapassar {0} caracteres.</value>
+  </data>
+  <data name="resena_error_usuario" xml:space="preserve">
+    <value>Não foi possível encontrar seu usuário.</value>
+  </data>
+  <data name="resena_emergencia" xml:space="preserve">
+    <value>O acesso de emergência não tem perfil de usuário, por isso não pode deixar uma avaliação.</value>
+  </data>
+  <data name="bitacora_ev_resena_alta" xml:space="preserve">
+    <value>Avaliação publicada</value>
+  </data>
+  <data name="bitacora_ev_resena_modificacion" xml:space="preserve">
+    <value>Avaliação atualizada</value>
+  </data>
+  <data name="bitacora_mod_resenas" xml:space="preserve">
+    <value>Avaliações</value>
+  </data>
+  <data name="ayuda_miresena" xml:space="preserve">
+    <value>Esta é a tela para deixar sua avaliação sobre o Falke.
+Sua avaliação tem uma nota, um comentário e as opções de quais dos seus dados são exibidos. Cada usuário tem uma única avaliação, e você pode atualizá-la quando quiser.
+- Com as estrelas você escolhe a nota de 0 a 5, de meia em meia estrela. Você pode clicar, arrastar ou usar as setas do teclado.
+- Com "Meu nome e sobrenome" e "Minha empresa" você escolhe o que aparece junto à sua avaliação. Se não marcar nenhum, ela aparece como anônima, mas continua sendo usada para estatísticas.
+- Com "Mostrar minha avaliação na página inicial" você decide se ela aparece lá. Se desmarcar, ela fica salva, mas oculta.
+- O botão diz "Publicar" na primeira vez e "Atualizar" quando você já tem uma avaliação publicada.
+Para deixar sua avaliação:
+1. Escolha a nota com as estrelas.
+2. Escreva seu comentário.
+3. Marque quais dos seus dados são exibidos e se ela vai para a página inicial.
+4. Pressione "Publicar" (ou "Atualizar").</value>
+  </data>
+  <data name="app_opiniones" xml:space="preserve">
+    <value>Opiniões</value>
+  </data>
+  <data name="resena_vista_previa_titulo" xml:space="preserve">
+    <value>Assim ela aparecerá na página inicial</value>
+  </data>
+  <data name="resena_vista_previa_vacia" xml:space="preserve">
+    <value>Seu comentário vai aparecer aqui.</value>
+  </data>
+  <data name="resena_anonimo" xml:space="preserve">
+    <value>Usuário anônimo</value>
+  </data>
+  <data name="resena_vista_previa_oculta" xml:space="preserve">
+    <value>Sua avaliação não será exibida na página inicial porque a caixa está desmarcada.</value>
+  </data>
+  <data name="default_opiniones_titulo" xml:space="preserve">
+    <value>O que dizem nossos usuários</value>
+  </data>
+  <data name="default_opiniones_basado" xml:space="preserve">
+    <value>Com base em {0} avaliações</value>
+  </data>
+  <data name="default_opiniones_basado_una" xml:space="preserve">
+    <value>Com base em 1 avaliação</value>
+  </data>
+  <data name="default_opiniones_promedio_aria" xml:space="preserve">
+    <value>Nota média: {0} de 5 estrelas</value>
+  </data>
+  <data name="default_opiniones_anterior" xml:space="preserve">
+    <value>Avaliações anteriores</value>
+  </data>
+  <data name="default_opiniones_siguiente" xml:space="preserve">
+    <value>Próximas avaliações</value>
+  </data>
+  <data name="default_opiniones_lista" xml:space="preserve">
+    <value>Avaliações de usuários</value>
+  </data>
+  <data name="resena_borrar" xml:space="preserve">
+    <value>Excluir minha avaliação</value>
+  </data>
+  <data name="resena_borrar_titulo" xml:space="preserve">
+    <value>Excluir sua avaliação</value>
+  </data>
+  <data name="resena_borrar_detalle" xml:space="preserve">
+    <value>Sua avaliação será excluída definitivamente e deixará de contar na média. Se quiser opinar novamente mais tarde, poderá publicar uma nova.</value>
+  </data>
+  <data name="resena_borrar_confirmar" xml:space="preserve">
+    <value>Excluir avaliação</value>
+  </data>
+  <data name="resena_borrada" xml:space="preserve">
+    <value>Sua avaliação foi excluída.</value>
+  </data>
+  <data name="resena_error_borrar" xml:space="preserve">
+    <value>Não foi possível excluir sua avaliação. Tente novamente.</value>
+  </data>
+  <data name="bitacora_ev_resena_baja" xml:space="preserve">
+    <value>Avaliação excluída</value>
+  </data>
 </root>

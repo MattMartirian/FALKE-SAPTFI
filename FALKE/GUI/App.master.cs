@@ -23,7 +23,7 @@ namespace GUI
 
         private static readonly HashSet<string> PaginasConAyuda = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            "panel", "visualizaciones", "nuevagrabacion", "descargas", "categorias", "analisismultiple", "mistobiis", "usuarios", "miempresa", "empresas", "empresanueva", "dispositivos", "bitacora", "integridad", "roles", "respaldos", "idiomas", "miperfil", "miclave"
+            "panel", "visualizaciones", "nuevagrabacion", "descargas", "categorias", "analisismultiple", "mistobiis", "usuarios", "miempresa", "empresas", "empresanueva", "dispositivos", "bitacora", "integridad", "roles", "respaldos", "idiomas", "miperfil", "miclave", "miresena"
         };
 
         private string paginaActual;
@@ -134,6 +134,8 @@ namespace GUI
             navDescargas.Visible = operaAnalisis;
             navAnalisisMultiple.Visible = operaAnalisis;
             navMisTobiis.Visible = operaAnalisis;
+            navMiResena.Visible = SesionActual_GUI.HayUsuario && !SesionActual_GUI.EsEmergencia;
+            grupoOpiniones.Visible = navMiResena.Visible;
 
             navUsuarios.Visible = Puede(Patentes_TLL.VER_USUARIOS);
             navMiEmpresa.Visible = Puede(Patentes_TLL.VER_DATOS_EMPRESA) && SesionActual_GUI.IdEmpresa > 0 && !Puede(Patentes_TLL.VER_USUARIOS_TODAS_EMPRESAS);
@@ -168,6 +170,7 @@ namespace GUI
             Marcar(navDescargas, archivo, "Descargas.aspx");
             Marcar(navAnalisisMultiple, archivo, "AnalisisMultiple.aspx");
             Marcar(navMisTobiis, archivo, "MisTobiis.aspx");
+            Marcar(navMiResena, archivo, "MiResena.aspx");
             Marcar(navUsuarios, archivo, "Usuarios.aspx");
             Marcar(navMiEmpresa, archivo, "MiEmpresa.aspx");
             Marcar(navEmpresas, archivo, "Empresas.aspx");

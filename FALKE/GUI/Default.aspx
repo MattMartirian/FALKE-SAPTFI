@@ -320,6 +320,211 @@
             .comparativa > div + div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(252, 252, 247, .14); }
             .cierre { padding: 44px 28px; }
         }
+
+        .opiniones-cabecera
+        {
+            display: flex;
+            align-items: center;
+            gap: 20px 40px;
+            flex-wrap: wrap;
+            margin: 0 0 40px;
+        }
+
+        .opiniones-cabecera h2
+        {
+            margin: 0;
+            font-size: 2.2rem;
+            line-height: 1.15;
+            text-wrap: balance;
+        }
+
+        .opiniones-estrellas
+        {
+            flex: 1 1 320px;
+            min-width: 0;
+        }
+
+        .opiniones-resumen
+        {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px;
+        }
+
+        .opiniones-resumen .numero
+        {
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .opiniones-resumen .cantidad
+        {
+            color: var(--texto-suave);
+            font-size: .8rem;
+        }
+
+        .estrellas-fila
+        {
+            display: inline-flex;
+            gap: 4px;
+            --e-tam: 18px;
+        }
+
+        .estrellas-fila.enorme
+        {
+            display: flex;
+            justify-content: space-between;
+            gap: 0;
+            --e-tam: clamp(38px, 5.4vw, 68px);
+        }
+
+        .estrellas-fila .estrella
+        {
+            position: relative;
+            display: inline-block;
+            width: var(--e-tam);
+            height: var(--e-tam);
+        }
+
+        .estrellas-fila svg
+        {
+            display: block;
+            width: var(--e-tam);
+            height: var(--e-tam);
+        }
+
+        .estrellas-fila .e-base
+        {
+            fill: var(--borde-fuerte);
+        }
+
+        .estrellas-fila .e-llena
+        {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .estrellas-fila .e-llena svg
+        {
+            fill: var(--marca-dorado);
+        }
+
+        .opiniones-ventana
+        {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+        }
+
+        .opiniones-ventana:focus-visible
+        {
+            outline: 2px solid var(--acento);
+            outline-offset: 4px;
+        }
+
+        .opiniones-pista
+        {
+            display: flex;
+            width: max-content;
+            animation: opiniones-desplazar 60s linear infinite;
+        }
+
+        .opiniones-grupo
+        {
+            display: flex;
+            flex: none;
+        }
+
+        @keyframes opiniones-desplazar
+        {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(var(--ancho-grupo, 0px) * -1)); }
+        }
+
+        .opinion
+        {
+            flex: none;
+            width: 380px;
+            margin: 0 24px 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 22px 24px 18px;
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: var(--radio);
+        }
+
+        .opinion-cabecera
+        {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .opinion .autor
+        {
+            font-weight: 700;
+            font-size: .98rem;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .opinion blockquote
+        {
+            flex: 1;
+            margin: 0;
+            font-size: .94rem;
+            color: var(--texto-suave);
+            overflow-wrap: anywhere;
+        }
+
+        .opinion figcaption
+        {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--borde-fuerte);
+            font-size: .82rem;
+        }
+
+        .opinion .empresa
+        {
+            font-weight: 600;
+        }
+
+        .opinion .fecha
+        {
+            margin-left: auto;
+            color: var(--texto-suave);
+        }
+
+        @media (prefers-reduced-motion: reduce)
+        {
+            .opiniones-ventana
+            {
+                overflow-x: auto;
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+
+            .opiniones-pista { animation: none; }
+            .opiniones-grupo[data-clon] { display: none; }
+        }
+
+        @media (max-width: 700px)
+        {
+            .opiniones-cabecera h2 { font-size: 1.7rem; }
+            .opinion { width: 290px; }
+        }
     </style>
 </asp:Content>
 
@@ -588,6 +793,100 @@
 
         </div>
     </section>
+
+    <asp:PlaceHolder ID="phOpiniones" runat="server" Visible="false">
+        <section class="seccion" style="padding-top: 52px; border-top: 1px solid var(--borde);">
+            <div class="contenedor">
+
+                <div class="opiniones-cabecera">
+                    <h2>[[default_opiniones_titulo]]</h2>
+                    <div class="opiniones-estrellas" role="img" aria-label="<%: TextoPromedioAria %>">
+                        <span class="estrellas-fila enorme" aria-hidden="true"><%= HtmlEstrellasPromedio %></span>
+                    </div>
+                    <div class="opiniones-resumen">
+                        <span class="numero" aria-hidden="true"><%: TextoPromedio %></span>
+                        <span class="cantidad"><%: TextoCantidad %></span>
+                    </div>
+                </div>
+
+                <div class="opiniones-ventana" id="opinionesVentana" role="region" tabindex="0" aria-label="[[default_opiniones_lista]]">
+                    <div class="opiniones-pista" id="opinionesPista">
+                        <div class="opiniones-grupo" id="opinionesGrupo">
+                            <asp:Repeater ID="rptOpiniones" runat="server" EnableViewState="false">
+                                <ItemTemplate>
+                                    <figure class="opinion">
+                                        <div class="opinion-cabecera">
+                                            <span class="autor"><%#: Nombre(Container.DataItem) %></span>
+                                            <span class="estrellas-fila" role="img" aria-label="<%#: TextoPuntaje(Container.DataItem) %>"><%# HtmlEstrellas(((BE.ResenaPublica_BE)Container.DataItem).Puntaje) %></span>
+                                        </div>
+                                        <blockquote><%#: ((BE.ResenaPublica_BE)Container.DataItem).Texto %></blockquote>
+                                        <figcaption>
+                                            <span class="empresa"><%#: ((BE.ResenaPublica_BE)Container.DataItem).Empresa %></span>
+                                            <time class="fecha" datetime="<%#: ((BE.ResenaPublica_BE)Container.DataItem).Fecha.ToString("yyyy-MM-dd") %>"><%#: ((BE.ResenaPublica_BE)Container.DataItem).Fecha.ToString("d", GUI.IdiomaActual_GUI.Cultura) %></time>
+                                        </figcaption>
+                                    </figure>
+                                </ItemTemplate>
+                            </asp:Repeater>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <script>
+            (function () {
+                var VELOCIDAD = 35; // píxeles por segundo, fija
+                var ventana = document.getElementById("opinionesVentana");
+                var pista = document.getElementById("opinionesPista");
+                var grupo = document.getElementById("opinionesGrupo");
+
+                if (!ventana || !pista || !grupo || grupo.children.length === 0) return;
+
+                var originales = Array.prototype.slice.call(grupo.children).map(function (n) { return n.cloneNode(true); });
+                var anchoVentana = 0;
+
+                function armar() {
+                    var viejo = pista.querySelector(".opiniones-grupo[data-clon]");
+                    if (viejo) pista.removeChild(viejo);
+
+                    grupo.innerHTML = "";
+                    originales.forEach(function (n) { grupo.appendChild(n.cloneNode(true)); });
+
+                    // Si las tarjetas no cubren la ventana, se repiten dentro del grupo para que el giro no deje huecos.
+                    var vuelta = 0;
+                    while (grupo.getBoundingClientRect().width < ventana.clientWidth && vuelta < 10) {
+                        originales.forEach(function (n) {
+                            var copia = n.cloneNode(true);
+                            copia.setAttribute("aria-hidden", "true");
+                            grupo.appendChild(copia);
+                        });
+                        vuelta++;
+                    }
+
+                    var ancho = grupo.getBoundingClientRect().width;
+                    var clon = grupo.cloneNode(true);
+                    clon.removeAttribute("id");
+                    clon.setAttribute("data-clon", "1");
+                    clon.setAttribute("aria-hidden", "true");
+                    pista.appendChild(clon);
+
+                    pista.style.setProperty("--ancho-grupo", ancho + "px");
+                    pista.style.animationDuration = (ancho / VELOCIDAD) + "s";
+                    anchoVentana = ventana.clientWidth;
+                }
+
+                var pendiente = null;
+                window.addEventListener("resize", function () {
+                    if (ventana.clientWidth === anchoVentana) return;
+                    clearTimeout(pendiente);
+                    pendiente = setTimeout(armar, 200);
+                });
+
+                armar();
+            })();
+        </script>
+    </asp:PlaceHolder>
 
     <section class="contenedor">
         <div class="cierre marco-pieza">
