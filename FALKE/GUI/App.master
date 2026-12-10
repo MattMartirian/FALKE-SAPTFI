@@ -166,6 +166,15 @@
                         </a>
                     </div>
 
+                    <div class="sidebar-grupo">
+                        <p class="sidebar-titulo">[[manual_menu_grupo]]</p>
+
+                        <a id="navManual" runat="server" class="sidebar-item" href="~/ManualDeUso.aspx">
+                            <svg aria-hidden="true"><use href="#i-libro" /></svg>
+                            <span class="sidebar-texto">[[manual_menu]]</span>
+                        </a>
+                    </div>
+
                 </nav>
 
                 <div class="sidebar-pie">

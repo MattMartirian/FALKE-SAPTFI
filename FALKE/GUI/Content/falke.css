@@ -1680,11 +1680,6 @@ html[data-tema="noche"] .chip[aria-pressed="true"]
     {
         padding: 20px 16px 48px;
     }
-
-    .nav-links
-    {
-        display: none;
-    }
 }
 
 @media (max-width: 560px)
@@ -1847,4 +1842,169 @@ html[data-tema="noche"] .chip[aria-pressed="true"]
 {
     line-height: 1.6;
     margin-bottom: 7px;
+}
+
+/* Ayuda rapida en paginas sin barra superior */
+.ayuda-flotante
+{
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 30;
+}
+
+/* Manual de uso */
+.manual
+{
+    max-width: 880px;
+    margin: 0 auto -36px;
+}
+
+.manual-cabecera h1
+{
+    margin-bottom: 2px;
+}
+
+.manual-cabecera p
+{
+    color: var(--texto-suave);
+    max-width: 62ch;
+    margin: 0 0 18px;
+}
+
+.manual-buscador
+{
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 16px;
+}
+
+.manual-cabecera .chips
+{
+    margin-bottom: 26px;
+}
+
+.manual-grupo
+{
+    margin: 0 0 30px;
+}
+
+.manual-grupo > h2
+{
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+}
+
+.manual-pie
+{
+    color: var(--texto-suave);
+    margin-top: 28px;
+}
+
+.manual .ayuda-texto p:last-child,
+.manual .ayuda-texto ul:last-child,
+.manual .ayuda-texto ol:last-child
+{
+    margin-bottom: 0;
+}
+
+/* Barra publica: menu desplegable cuando los enlaces no entran */
+.nav-links,
+.nav-acciones
+{
+    flex: none;
+    white-space: nowrap;
+}
+
+.nav-menu
+{
+    display: none;
+    position: relative;
+    margin-left: 12px;
+}
+
+.nav-publica.nav-colapsada .nav-links
+{
+    display: none;
+}
+
+.nav-publica.nav-colapsada .nav-menu
+{
+    display: block;
+}
+
+.nav-menu-boton
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: var(--radio);
+    background: rgba(232, 175, 82, .12);
+    color: var(--marca-dorado);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.nav-menu-boton:hover
+{
+    background: rgba(232, 175, 82, .2);
+}
+
+.nav-menu-boton svg
+{
+    flex: none;
+    transition: transform .15s ease;
+}
+
+.nav-menu-boton[aria-expanded="true"] svg
+{
+    transform: rotate(180deg);
+}
+
+.nav-menu-panel
+{
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 60;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px;
+    background: var(--marca-azul);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: var(--radio);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+}
+
+.nav-menu-panel[hidden]
+{
+    display: none;
+}
+
+.nav-menu-panel a
+{
+    display: block;
+    padding: 9px 14px;
+    border-radius: var(--radio);
+    color: rgba(252, 252, 247, .82);
+    font-weight: 500;
+}
+
+.nav-menu-panel a:hover
+{
+    background: rgba(255, 255, 255, .09);
+    color: var(--marca-perla);
+    text-decoration: none;
+}
+
+.nav-menu-panel a[aria-current="page"]
+{
+    color: var(--marca-dorado);
+    background: rgba(232, 175, 82, .12);
 }

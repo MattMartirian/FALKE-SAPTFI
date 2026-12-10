@@ -50,48 +50,7 @@ namespace GUI
 
         public string HtmlAyuda
         {
-            get
-            {
-                StringBuilder html = new StringBuilder();
-                string listaAbierta = null;
-
-                foreach (string cruda in (TextoAyuda ?? string.Empty).Replace("\r", string.Empty).Split('\n'))
-                {
-                    string linea = cruda.Trim();
-
-                    if (linea.Length == 0) continue;
-
-                    string tipo = null;
-                    string contenido = linea;
-                    int punto = linea.IndexOf(". ", StringComparison.Ordinal);
-
-                    if (linea.StartsWith("- ", StringComparison.Ordinal))
-                    {
-                        tipo = "ul";
-                        contenido = linea.Substring(2);
-                    }
-                    else if (punto > 0 && punto <= 2 && char.IsDigit(linea[0]))
-                    {
-                        tipo = "ol";
-                        contenido = linea.Substring(punto + 2);
-                    }
-
-                    if (tipo != listaAbierta)
-                    {
-                        if (listaAbierta != null) html.Append("</").Append(listaAbierta).Append(">");
-                        if (tipo != null) html.Append("<").Append(tipo).Append(">");
-
-                        listaAbierta = tipo;
-                    }
-
-                    if (tipo != null) html.Append("<li>").Append(HttpUtility.HtmlEncode(contenido)).Append("</li>");
-                    else html.Append(linea.EndsWith(":", StringComparison.Ordinal) ? "<p class=\"ayuda-intro\">" : "<p>").Append(HttpUtility.HtmlEncode(linea)).Append("</p>");
-                }
-
-                if (listaAbierta != null) html.Append("</").Append(listaAbierta).Append(">");
-
-                return html.ToString();
-            }
+            get { return AyudaRapida_GUI.Html(TextoAyuda); }
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -180,6 +139,7 @@ namespace GUI
             Marcar(navRoles, archivo, "Roles.aspx");
             Marcar(navRespaldos, archivo, "Respaldos.aspx");
             Marcar(navIdiomas, archivo, "Idiomas.aspx");
+            Marcar(navManual, archivo, "ManualDeUso.aspx");
         }
 
         private static void Marcar(HtmlAnchor link, string archivoActual, string archivoDelLink)

@@ -4903,7 +4903,6 @@ Eine Rolle fasst Gruppen und Berechtigungen zusammen. Gruppen ordnen Berechtigun
 - Mit "Neue Rolle" legen Sie eine Rolle an und mit "Neue Gruppe" eine Gruppe.
 - Mit "Löschen" entfernen Sie die ausgewählte Rolle oder Gruppe.
 - Wenn Sie ein Element auswählen, sehen Sie, was es enthält, seine wirksamen Berechtigungen und wo es sonst enthalten ist.
-- Gestor und Webmaster sind feste Rollen: Ihre Zusammensetzung lässt sich nicht bearbeiten und sie lassen sich nicht löschen.
 So legen Sie eine Rolle an:
 1. Klicken Sie auf "Neue Rolle".
 2. Geben Sie den Namen ein und wählen Sie die Rollenart.
@@ -5560,5 +5559,390 @@ So geben Sie Ihre Bewertung ab:
   </data>
   <data name="inst_privacidad_35" xml:space="preserve">
     <value>Wir können diese Erklärung aktualisieren. Maßgeblich ist die auf dieser Seite veröffentlichte Fassung mit dem Datum der letzten Aktualisierung.</value>
+  </data>
+  <data name="manual_titulo" xml:space="preserve">
+    <value>Benutzerhandbuch</value>
+  </data>
+  <data name="manual_menu" xml:space="preserve">
+    <value>Benutzerhandbuch</value>
+  </data>
+  <data name="manual_menu_grupo" xml:space="preserve">
+    <value>Hilfe</value>
+  </data>
+  <data name="manual_bajada" xml:space="preserve">
+    <value>Wähle einen Bereich, um mehr zu erfahren</value>
+  </data>
+  <data name="manual_buscar_etiqueta" xml:space="preserve">
+    <value>Im Handbuch suchen</value>
+  </data>
+  <data name="manual_buscar_placeholder" xml:space="preserve">
+    <value>Thema suchen</value>
+  </data>
+  <data name="manual_todas" xml:space="preserve">
+    <value>Alles</value>
+  </data>
+  <data name="manual_sin_resultados" xml:space="preserve">
+    <value>Zu dieser Suche gibt es keine Treffer. Versuche ein anderes Wort oder wähle einen anderen Bereich.</value>
+  </data>
+  <data name="manual_pie" xml:space="preserve">
+    <value>Jeder Bildschirm hat außerdem oben rechts ein Fragezeichen-Symbol mit einer kurzen Hilfe.</value>
+  </data>
+  <data name="manual_sec_inicio" xml:space="preserve">
+    <value>Erste Schritte</value>
+  </data>
+  <data name="manual_sec_grabar" xml:space="preserve">
+    <value>Aufnehmen und analysieren</value>
+  </data>
+  <data name="manual_sec_equipo" xml:space="preserve">
+    <value>Team und Unternehmen</value>
+  </data>
+  <data name="manual_sec_cuenta" xml:space="preserve">
+    <value>Mein Konto</value>
+  </data>
+  <data name="manual_sec_sistema" xml:space="preserve">
+    <value>Verwaltung</value>
+  </data>
+  <data name="manual_sec_faq" xml:space="preserve">
+    <value>Häufige Fragen</value>
+  </data>
+  <data name="manual_queesfalke_t" xml:space="preserve">
+    <value>Was ist Falke?</value>
+  </data>
+  <data name="manual_queesfalke_c" xml:space="preserve">
+    <value>Falke ist eine Plattform zur Analyse von Blickverläufen. Mit einem Tobii-Eyetracker erfasst du, wohin eine Person beim Nutzen einer App, einer Website oder eines Videospiels schaut, und siehst diese Daten danach als Heatmaps, Blickpfade und Kennzahlen.
+Dein Team nutzt es, um ein digitales Produkt mit echten Testern zu bewerten. Jede Sitzung wird im Konto deines Unternehmens gespeichert und kann geprüft, mit anderen verglichen und als PDF exportiert werden.</value>
+  </data>
+  <data name="manual_primerospasos_t" xml:space="preserve">
+    <value>Erste Schritte</value>
+  </data>
+  <data name="manual_primerospasos_c" xml:space="preserve">
+    <value>So kommst du von null zur ersten Analyse:
+1. Installiere den Tobii-Treiber und den Falke-Agenten unter "Installation". Das ist pro PC nur einmal nötig.
+2. Schließe den Tobii Eye Tracker 5 an und kalibriere ihn unter "Meine Tobiis".
+3. Lege eine Kategorie für das Produkt an, das du bewerten willst.
+4. Öffne "Neue Aufnahme" und zeichne die Sitzung des Testers auf.
+5. Gehe zu "Visualisierungen" und öffne die Sitzung, um die Ergebnisse zu sehen.</value>
+  </data>
+  <data name="manual_menu_t" xml:space="preserve">
+    <value>Orientierung in der Anwendung</value>
+  </data>
+  <data name="manual_menu_c" xml:space="preserve">
+    <value>- Das Menü links enthält alle Bildschirme. Mit der Schaltfläche unten kannst du es einklappen.
+- Das Fragezeichen oben rechts öffnet eine kurze Hilfe zum aktuellen Bildschirm.
+- Mit dem Sonnen- oder Mondsymbol wechselst du zwischen Tag- und Nachtmodus.
+- Die Sprachauswahl ändert die Sprache der Oberfläche.
+- Das Personensymbol öffnet dein Profil, das Pfeilsymbol beendet die Sitzung.
+- Das Falke-Logo führt dich immer zurück zum Dashboard.</value>
+  </data>
+  <data name="manual_roles_t" xml:space="preserve">
+    <value>Was ich mit meiner Rolle tun kann</value>
+  </data>
+  <data name="manual_roles_c" xml:space="preserve">
+    <value>Die Bildschirme im Menü hängen von deiner Rolle ab, daher können zwei Personen im selben Unternehmen unterschiedliche Dinge sehen. Fehlt ein Bildschirm, enthält deine Rolle diese Berechtigung nicht.
+Wer das Konto deines Unternehmens verwaltet, lädt unter "Benutzer" Personen ein und ändert Rollen und Status.</value>
+  </data>
+  <data name="manual_instalar_t" xml:space="preserve">
+    <value>Das Nötige auf dem PC installieren</value>
+  </data>
+  <data name="manual_instalar_c" xml:space="preserve">
+    <value>Falke braucht auf dem Aufnahme-PC zwei Programme: den Tobii-Experience-Treiber und den Falke-Agenten. Beide lädst du unter "Installation" herunter und installierst sie nur einmal.
+Voraussetzungen: Windows 10 oder 11 (64 Bit) und der per USB angeschlossene Tobii Eye Tracker 5.
+1. Lade die .zip-Datei mit "Alles herunterladen (.zip)" herunter.
+2. Installiere Tobii Experience und starte den PC neu, falls verlangt.
+3. Schließe den Eyetracker an und schließe seine Kalibrierung ab.
+4. Starte AgenteMirada.exe. Das Programm installiert sich selbst und startet bei jedem Windows-Start.</value>
+  </data>
+  <data name="manual_calibrar_t" xml:space="preserve">
+    <value>Den Tobii kalibrieren</value>
+  </data>
+  <data name="manual_calibrar_c" xml:space="preserve">
+    <value>Unter "Meine Tobiis" siehst du die Eyetracker deines Unternehmens und die Werkzeuge, um sie vor der Aufnahme vorzubereiten.
+- "Tobii neu kalibrieren" verbessert die Kalibrierung des Geräts.
+- "Bildschirm kalibrieren" richtet es auf deinen Monitor ein. Mache das, wenn du den Monitor wechselst.
+- "Blick-Vorschau" zeigt, wo das Gerät deinen Blick erfasst. Der Punkt muss deinen Augen folgen.</value>
+  </data>
+  <data name="manual_grabar_t" xml:space="preserve">
+    <value>Eine Sitzung aufnehmen</value>
+  </data>
+  <data name="manual_grabar_c" xml:space="preserve">
+    <value>Unter "Neue Aufnahme" erfasst du, was der Tester anschaut, während er das zu bewertende Produkt nutzt.
+1. Wähle Kategorie und Gerät, benenne die Sitzung und gib die anonymen Daten des Testers ein.
+2. Tippe auf "Weiter" und prüfe, ob die Pflichtpunkte grün sind.
+3. Wähle den aufzunehmenden Bildschirm und tippe auf "Aufnahme starten".
+4. Wechsle zur Anwendung, die du bewertest, und arbeite wie gewohnt. Wenn du anhalten musst, nutze "Pause".
+5. Tippe auf "Beenden", sieh dir das Video an und tippe auf "Speichern".
+"Verwerfen" speichert nichts. Mit "Weiteren Teil aufnehmen" setzt du denselben Test fort.</value>
+  </data>
+  <data name="manual_categorias_t" xml:space="preserve">
+    <value>Kategorien</value>
+  </data>
+  <data name="manual_categorias_c" xml:space="preserve">
+    <value>Eine Kategorie steht für ein digitales Produkt deines Unternehmens, etwa eine App oder ein Videospiel, und fasst die dazu aufgenommenen Sitzungen zusammen. Du brauchst eine, bevor du aufnimmst.
+- "Neue Kategorie" öffnet das Formular. Wir fragen nach Name und Produkttyp sowie ein paar typspezifischen Feldern.
+- "Sitzungen anzeigen" führt zu den aufgenommenen Sitzungen dieser Kategorie.
+- Löschst du eine Kategorie mit Sitzungen, wird sie nicht entfernt, sondern deaktiviert. Mit "Deaktivierte anzeigen" siehst du sie wieder.</value>
+  </data>
+  <data name="manual_analizar_t" xml:space="preserve">
+    <value>Eine Sitzung ansehen und analysieren</value>
+  </data>
+  <data name="manual_analizar_c" xml:space="preserve">
+    <value>"Visualisierungen" listet die aufgenommenen Sitzungen auf. Öffnest du eine, siehst du die allgemeinen Kennzahlen, das Video mit Blickverfolgung, die Heatmap, Interessens- und Blindzonen, die Streuung, Aufmerksamkeit gegenüber Ablenkung und den Blickverlauf.
+- "Filter" sucht nach Name, Kategorie und Datum.
+- "Details anzeigen" öffnet jedes Diagramm groß.
+- "Bericht herunterladen" erzeugt ein PDF. Du wählst Abschnitte und Sprache und bestätigst mit "Bericht exportieren".</value>
+  </data>
+  <data name="manual_multiple_t" xml:space="preserve">
+    <value>Mehrfachanalyse</value>
+  </data>
+  <data name="manual_multiple_c" xml:space="preserve">
+    <value>Sie kombiniert mehrere Sitzungen, mittelt die Ergebnisse und zeigt, welche Muster sich bei mehreren Testern wiederholen. Du brauchst mindestens zwei Sitzungen derselben Kategorie.
+1. Wähle eine Sitzung aus der Liste. Sitzungen anderer Kategorien sind deaktiviert.
+2. Füge eine weitere hinzu oder nutze "Alle dieser Kategorie auswählen".
+3. Tippe auf "Analyse erstellen".
+4. Um eine Sitzung auszuschließen, entferne das Häkchen und tippe auf "Daten neu erzeugen".</value>
+  </data>
+  <data name="manual_usuarios_t" xml:space="preserve">
+    <value>Benutzer einladen und verwalten</value>
+  </data>
+  <data name="manual_usuarios_c" xml:space="preserve">
+    <value>"Benutzer" listet die Personen deines Unternehmens mit Rolle und Status auf. Wenn du das Konto verwaltest, lädst du sie dort ein und verwaltest sie.
+1. Tippe auf "Benutzer einladen" und fülle die Daten aus, einschließlich der E-Mail-Adresse.
+2. Sende die Einladung. Die Person erhält einen Link, um ihr Passwort festzulegen und das Konto zu aktivieren.
+- "Einladung erneut senden" schickt einen neuen Link an Personen, die noch nicht aktiviert haben.
+- "Verwalten" ändert Status oder Rolle eines Benutzers.
+Dein Unternehmen muss immer mindestens einen Administrator haben, ob aktiv oder noch nicht aktiviert.</value>
+  </data>
+  <data name="manual_empresa_t" xml:space="preserve">
+    <value>Mein Unternehmen</value>
+  </data>
+  <data name="manual_empresa_c" xml:space="preserve">
+    <value>Hier siehst du die Daten deines Unternehmens und die Geräte, die es geliehen hat. Mit "Kontakt bearbeiten" kannst du Branche, Adresse und Telefonnummer aktualisieren.
+Firmenname, CUIT, Tarif und Abrechnung verwaltet Pattern Blue. Hat sich eines davon geändert, gib dort Bescheid, dann wird es aktualisiert.</value>
+  </data>
+  <data name="manual_dispositivos_t" xml:space="preserve">
+    <value>Geliehene Geräte</value>
+  </data>
+  <data name="manual_dispositivos_c" xml:space="preserve">
+    <value>Der Eyetracker wird nicht gekauft: Pattern Blue verleiht ihn an dein Unternehmen, und die Anzahl der Geräte hängt vom Tarif ab. Das Team von Pattern Blue führt das Inventar unter "Geräte", übergibt die Geräte und erfasst Rückgaben. Kommt ein Gerät defekt zurück, geht es in die Wartung.
+Dein Unternehmen sieht die geliehenen Geräte unter "Mein Unternehmen".</value>
+  </data>
+  <data name="manual_perfil_t" xml:space="preserve">
+    <value>Dein Profil</value>
+  </data>
+  <data name="manual_perfil_c" xml:space="preserve">
+    <value>Unter "Mein Profil" kannst du Vorname, Nachname und Sprache der Oberfläche ändern. Deine E-Mail-Adresse ist deine Anmeldekennung und lässt sich dort nicht ändern. Wenn du sie ändern musst, wende dich an die Person, die dein Konto verwaltet.
+Vom Profil aus erreichst du auch "Mein Passwort ändern".</value>
+  </data>
+  <data name="manual_clave_t" xml:space="preserve">
+    <value>Das Passwort ändern</value>
+  </data>
+  <data name="manual_clave_c" xml:space="preserve">
+    <value>Gib dein aktuelles Passwort und das neue zweimal ein. Das neue braucht mindestens 8 Zeichen mit Groß- und Kleinbuchstabe, Zahl und Sonderzeichen.
+Beim Ändern werden Sitzungen auf anderen Geräten beendet, und du musst dich dort neu anmelden.</value>
+  </data>
+  <data name="manual_resena_t" xml:space="preserve">
+    <value>Eine Bewertung abgeben</value>
+  </data>
+  <data name="manual_resena_c" xml:space="preserve">
+    <value>Unter "Meine Bewertung" sagst du mit einer Note von 0 bis 5 und einem Kommentar, was du von Falke hältst. Jeder Benutzer hat nur eine Bewertung und kann sie jederzeit aktualisieren.
+Du wählst, was daneben angezeigt wird: dein Name, dein Unternehmen oder nichts, dann bleibt sie anonym. Außerdem entscheidest du, ob sie auf der Startseite erscheint. "Meine Bewertung löschen" entfernt sie endgültig.</value>
+  </data>
+  <data name="manual_acceso_t" xml:space="preserve">
+    <value>Anmelden und Zugang wiederherstellen</value>
+  </data>
+  <data name="manual_acceso_c" xml:space="preserve">
+    <value>Du meldest dich mit E-Mail-Adresse und Passwort an. Hast du dein Konto noch nicht aktiviert, nutze den Link aus der Einladung, die du per E-Mail erhalten hast.
+- Wenn du dein Passwort vergessen hast, tippe auf dem Anmeldebildschirm auf "Passwort vergessen". Du erhältst einen Link, der nach zwei Stunden abläuft und nur einmal verwendbar ist.
+- Nach fünf fehlgeschlagenen Versuchen wird das Konto aus Sicherheitsgründen vorübergehend gesperrt.
+- Wurde dein Konto deaktiviert oder streng gesperrt, wird kein Link verschickt. Das klärt der Administrator deines Unternehmens.</value>
+  </data>
+  <data name="manual_bitacora_t" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="manual_bitacora_c" xml:space="preserve">
+    <value>Es erfasst die relevanten Aktionen im System: wer sie ausgeführt hat, wann, in welchem Modul und mit welcher Kritikalität. Einträge lassen sich weder bearbeiten noch löschen.
+Filtere nach Datum und Uhrzeit, Modul, Aktion, Benutzer, Unternehmen oder Kritikalität und blättere mit "Zurück" und "Weiter" durch die Ergebnisse.</value>
+  </data>
+  <data name="manual_integridad_t" xml:space="preserve">
+    <value>Integrität der Datenbank</value>
+  </data>
+  <data name="manual_integridad_c" xml:space="preserve">
+    <value>Dieser Bildschirm prüft, ob Daten verändert wurden, indem er die Prüfziffern jedes Datensatzes (DVH) und jeder Tabelle (DVV) vergleicht. Das System führt diese Prüfung bei der Anmeldung durch.
+Gibt es Unstimmigkeiten, öffne "Details anzeigen", um zu sehen, welche Datensätze nicht übereinstimmen. Beim Neuberechnen gelten die aktuellen Daten als gültig, deshalb solltest du es erst nach der Prüfung der Änderungen tun.
+Solange Unstimmigkeiten bestehen, können sich die anderen Benutzer nicht anmelden.</value>
+  </data>
+  <data name="manual_rolesperm_t" xml:space="preserve">
+    <value>Rollen und Berechtigungen</value>
+  </data>
+  <data name="manual_rolesperm_c" xml:space="preserve">
+    <value>Eine Rolle fasst Gruppen und Berechtigungen zusammen. Gruppen ordnen Berechtigungen und können weitere Gruppen enthalten. Die Berechtigungen legt das System fest, unter "Rollen" werden sie nur kombiniert.
+- "Neue Rolle" und "Neue Gruppe" legen jeweils eine an.
+- Wählst du ein Element aus, siehst du, was es enthält, seine effektiven Berechtigungen und in welchen anderen es enthalten ist.</value>
+  </data>
+  <data name="manual_respaldos_t" xml:space="preserve">
+    <value>Sicherungen</value>
+  </data>
+  <data name="manual_respaldos_c" xml:space="preserve">
+    <value>Das sind Sicherungskopien der Datenbank, die auf dem Server gespeichert bleiben. "Sicherung erstellen" legt sofort eine an.
+Beim Wiederherstellen wird die gesamte Datenbank durch den Stand der Kopie ersetzt, und alles, was danach hinzukam, geht verloren. Mit der Bestätigung werden alle Sitzungen beendet, auch deine. Melde dich nach der Wiederherstellung neu an und prüfe den Integritätsbildschirm.</value>
+  </data>
+  <data name="manual_idiomas_t" xml:space="preserve">
+    <value>Sprachen und Übersetzungen</value>
+  </data>
+  <data name="manual_idiomas_c" xml:space="preserve">
+    <value>Unter "Sprachen" fügst du Sprachen hinzu, bearbeitest Übersetzungen und aktivierst oder deaktivierst jede Sprache in der Anwendung. Eine bearbeitete Übersetzung wird als manuell markiert.
+Mit "Nur ausstehende" siehst du die unübersetzten Texte. Lässt du eine Übersetzung leer, bleibt sie ausstehend und der Basistext wird angezeigt. Behalte Platzhalter wie {0} und {1} bei.</value>
+  </data>
+  <data name="manual_empresas_t" xml:space="preserve">
+    <value>Kundenunternehmen</value>
+  </data>
+  <data name="manual_empresas_c" xml:space="preserve">
+    <value>Das ist das Portfolio der Unternehmen, die Falke beauftragt haben, mit Tarif und Status. Es wird vom Team von Pattern Blue genutzt.
+- "Neues Unternehmen" registriert das Unternehmen und seinen ersten Administrator, der eine E-Mail zur Kontoaktivierung erhält.
+- Eine Änderung des Status eines Unternehmens oder seines Firmennamens, der CUIT oder des Tarifs erfordert eine Begründung und wird im Protokoll festgehalten.</value>
+  </data>
+  <data name="manual_fmenu_t" xml:space="preserve">
+    <value>Ich sehe einen Bildschirm im Menü nicht</value>
+  </data>
+  <data name="manual_fmenu_c" xml:space="preserve">
+    <value>Das Menü zeigt nur, was deine Rolle erlaubt. Bitte die Person, die dein Konto verwaltet, unter "Benutzer" deine Rolle zu prüfen.</value>
+  </data>
+  <data name="manual_fagente_t" xml:space="preserve">
+    <value>"Neue Aufnahme" meldet, dass der Falke-Agent nicht gefunden wird</value>
+  </data>
+  <data name="manual_fagente_c" xml:space="preserve">
+    <value>Prüfe, ob der Agent installiert ist und läuft. Falls nicht, starte AgenteMirada.exe, das du unter "Installation" herunterlädst. Öffne danach "Neue Aufnahme" erneut, dort wird es noch einmal geprüft.</value>
+  </data>
+  <data name="manual_fpunto_t" xml:space="preserve">
+    <value>Der Blickpunkt folgt meinen Augen nicht</value>
+  </data>
+  <data name="manual_fpunto_c" xml:space="preserve">
+    <value>Öffne "Meine Tobiis" und tippe auf "Tobii neu kalibrieren". Hast du den Monitor gewechselt, tippe außerdem auf "Bildschirm kalibrieren". Prüfe danach mit "Blick-Vorschau".</value>
+  </data>
+  <data name="manual_fcorreo_t" xml:space="preserve">
+    <value>Ich möchte meine E-Mail-Adresse ändern</value>
+  </data>
+  <data name="manual_fcorreo_c" xml:space="preserve">
+    <value>Deine E-Mail-Adresse ist deine Anmeldekennung und wird nicht im Profil geändert. Bitte die Person, die dein Konto verwaltet, um die Änderung.</value>
+  </data>
+  <data name="manual_folvide_t" xml:space="preserve">
+    <value>Ich habe mein Passwort vergessen</value>
+  </data>
+  <data name="manual_folvide_c" xml:space="preserve">
+    <value>Tippe auf dem Anmeldebildschirm auf "Passwort vergessen" und gib die E-Mail-Adresse deines Kontos ein. Existiert sie, erhältst du einen Link zum Festlegen eines neuen Passworts. Der Link läuft nach zwei Stunden ab.</value>
+  </data>
+  <data name="manual_fbloqueada_t" xml:space="preserve">
+    <value>Mein Konto wurde gesperrt</value>
+  </data>
+  <data name="manual_fbloqueada_c" xml:space="preserve">
+    <value>Das passiert nach fünf fehlgeschlagenen Anmeldeversuchen und ist vorübergehend. Wird die Sperre nicht aufgehoben, kann die Person, die dein Unternehmen verwaltet, den Status deines Kontos unter "Benutzer" mit "Verwalten" prüfen.</value>
+  </data>
+  <data name="manual_fcategoria_t" xml:space="preserve">
+    <value>Ich habe eine Kategorie gelöscht und sie erscheint weiterhin</value>
+  </data>
+  <data name="manual_fcategoria_c" xml:space="preserve">
+    <value>Hatte die Kategorie aufgenommene Sitzungen, wird sie nicht gelöscht, sondern deaktiviert. Aktiviere unter "Kategorien" die Option "Deaktivierte anzeigen", um sie zu sehen.</value>
+  </data>
+  <data name="manual_fintegridad_t" xml:space="preserve">
+    <value>Niemand kann sich im System anmelden</value>
+  </data>
+  <data name="manual_fintegridad_c" xml:space="preserve">
+    <value>Möglicherweise hat die Integritätsprüfung veränderte Daten entdeckt. Solange Unstimmigkeiten bestehen, können sich die anderen Benutzer nicht anmelden. Wer Zugriff auf den Integritätsbildschirm hat, sieht, welche Tabelle und welche Datensätze nicht übereinstimmen.</value>
+  </data>
+  <data name="ayuda_ingresar" xml:space="preserve">
+    <value>Das ist der Anmeldebildschirm von Falke.
+Du meldest dich mit E-Mail-Adresse und Passwort deines Kontos an. Konten werden per Einladung erstellt: Hast du deines noch nicht aktiviert, nutze den Link aus der E-Mail.
+- Mit "Auf diesem Gerät merken" musst du dich beim nächsten Mal nicht neu anmelden.
+- Das Augensymbol zeigt oder verbirgt das Passwort.
+- Mit "Passwort vergessen" forderst du einen Link zum Festlegen eines neuen Passworts an.
+Nach fünf fehlgeschlagenen Versuchen wird das Konto aus Sicherheitsgründen vorübergehend gesperrt.</value>
+  </data>
+  <data name="ayuda_recuperarclave" xml:space="preserve">
+    <value>Das ist der Bildschirm zum Wiederherstellen deines Passworts.
+Gib die E-Mail-Adresse ein, mit der du registriert wurdest, und wir senden dir einen Link zum Festlegen eines neuen Passworts. Der Link läuft nach zwei Stunden ab und ist nur einmal verwendbar.
+Wurde dein Konto deaktiviert oder streng gesperrt, wird kein Link verschickt. Das klärt der Administrator deines Unternehmens.
+So stellst du den Zugang wieder her:
+1. Gib die E-Mail-Adresse deines Kontos ein.
+2. Tippe auf "Link senden".
+3. Öffne die E-Mail und folge dem Link, um das neue Passwort festzulegen.</value>
+  </data>
+  <data name="ayuda_definirclave" xml:space="preserve">
+    <value>Das ist der Bildschirm zum Festlegen deines Passworts.
+Du öffnest ihn über den Link aus der E-Mail, sei es eine Einladung oder eine Wiederherstellung. Mit dem Speichern ist das Konto aktiv.
+- Das Passwort braucht mindestens 8 Zeichen mit Groß- und Kleinbuchstabe, Zahl und Sonderzeichen.
+- Du musst es zweimal eingeben, und beide Eingaben müssen übereinstimmen.
+Ist der Link abgelaufen, fordere unter "Mein Passwort wiederherstellen" einen neuen an.</value>
+  </data>
+  <data name="contacto_titulo" xml:space="preserve">
+    <value>Kontakt</value>
+  </data>
+  <data name="contacto_bajada" xml:space="preserve">
+    <value>Sag uns, was du brauchst, und wir antworten dir per E-Mail.</value>
+  </data>
+  <data name="contacto_motivo" xml:space="preserve">
+    <value>Grund deiner Anfrage</value>
+  </data>
+  <data name="contacto_motivo_contratar" xml:space="preserve">
+    <value>Ich möchte Falke beauftragen</value>
+  </data>
+  <data name="contacto_motivo_plan" xml:space="preserve">
+    <value>Frage zu einem Tarif</value>
+  </data>
+  <data name="contacto_motivo_soporte" xml:space="preserve">
+    <value>Technischer Support</value>
+  </data>
+  <data name="contacto_motivo_otro" xml:space="preserve">
+    <value>Anderes Thema</value>
+  </data>
+  <data name="contacto_nombre" xml:space="preserve">
+    <value>Vorname</value>
+  </data>
+  <data name="contacto_apellido" xml:space="preserve">
+    <value>Nachname</value>
+  </data>
+  <data name="contacto_empresa" xml:space="preserve">
+    <value>Unternehmen (optional)</value>
+  </data>
+  <data name="contacto_email" xml:space="preserve">
+    <value>E-Mail-Adresse</value>
+  </data>
+  <data name="contacto_telefono" xml:space="preserve">
+    <value>Telefon (optional)</value>
+  </data>
+  <data name="contacto_mensaje" xml:space="preserve">
+    <value>Nachricht</value>
+  </data>
+  <data name="contacto_consentimiento" xml:space="preserve">
+    <value>Ich stimme zu, dass Pattern Blue diese Daten verwendet, um meine Anfrage zu beantworten.</value>
+  </data>
+  <data name="contacto_enviar" xml:space="preserve">
+    <value>Anfrage senden</value>
+  </data>
+  <data name="contacto_exito" xml:space="preserve">
+    <value>Wir haben deine Anfrage erhalten. Wir antworten dir per E-Mail.</value>
+  </data>
+  <data name="contacto_error_campos" xml:space="preserve">
+    <value>Fülle Vorname, Nachname, E-Mail-Adresse und Nachricht aus.</value>
+  </data>
+  <data name="contacto_error_email" xml:space="preserve">
+    <value>Die E-Mail-Adresse scheint nicht gültig zu sein.</value>
+  </data>
+  <data name="contacto_error_consentimiento" xml:space="preserve">
+    <value>Um die Anfrage zu senden, musst du der Verwendung deiner Daten zustimmen.</value>
+  </data>
+  <data name="contacto_error_espera" xml:space="preserve">
+    <value>Du hast gerade eine Anfrage gesendet. Warte ein paar Sekunden und versuche es erneut.</value>
+  </data>
+  <data name="contacto_error_envio" xml:space="preserve">
+    <value>Die Anfrage konnte nicht gesendet werden. Versuche es später erneut.</value>
+  </data>
+  <data name="contacto_otras_vias" xml:space="preserve">
+    <value>Du kannst auch an contacto@patternblue.com.ar schreiben.</value>
+  </data>
+  <data name="contacto_escribinos" xml:space="preserve">
+    <value>Schreib uns</value>
+  </data>
+  <data name="nav_menu" xml:space="preserve">
+    <value>Menü</value>
   </data>
 </root>

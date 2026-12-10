@@ -218,6 +218,32 @@
 
         <falke:Iconos runat="server" ID="ucIconos" />
 
+        <button type="button" class="icono-boton ayuda-flotante" data-abre-modal="modalAyuda"
+                aria-haspopup="dialog" title="[[ayuda_boton]]">
+            <span class="solo-lectores">[[ayuda_boton]]</span>
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-ayuda" /></svg>
+        </button>
+
+        <div class="modal-fondo" id="modalAyuda" role="dialog" aria-modal="true" aria-labelledby="ayudaTitulo" hidden>
+            <div class="modal ancho">
+                <div class="modal-cabecera">
+                    <div>
+                        <h2 id="ayudaTitulo">[[ingresar_iniciar_sesion]]</h2>
+                        <p class="subtitulo sin-margen">[[ayuda_subtitulo]]</p>
+                    </div>
+                    <button type="button" class="modal-cerrar" data-cierra-modal aria-label="[[categorias_cerrar]]">
+                        <svg width="18" height="18" aria-hidden="true"><use href="#i-cerrar" /></svg>
+                    </button>
+                </div>
+                <div class="modal-cuerpo">
+                    <div class="ayuda-texto"><%= GUI.AyudaRapida_GUI.Html(GUI.IdiomaActual_GUI.Texto("ayuda_ingresar")) %></div>
+                </div>
+                <div class="modal-pie">
+                    <button type="button" class="btn btn-secundario" data-cierra-modal data-foco-inicial>[[categorias_cerrar]]</button>
+                </div>
+            </div>
+        </div>
+
         <main class="login-pagina">
             <div class="ingreso-caja">
 

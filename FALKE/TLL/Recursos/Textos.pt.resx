@@ -4903,7 +4903,6 @@ Uma função reúne grupos e permissões. Os grupos organizam permissões e pode
 - Com "Nova função" você cria uma função e com "Novo grupo" você cria um grupo.
 - Com "Excluir" você remove a função ou o grupo selecionado.
 - Ao selecionar um elemento, você vê o que ele inclui, suas permissões efetivas e em que outros está incluído.
-- Gestor e Webmaster são funções fixas: sua composição não pode ser editada e elas não podem ser excluídas.
 Para criar uma função:
 1. Clique em "Nova função".
 2. Digite o nome e escolha o tipo de função.
@@ -5560,5 +5559,390 @@ Para deixar sua avaliação:
   </data>
   <data name="inst_privacidad_35" xml:space="preserve">
     <value>Podemos atualizar esta política. A versão vigente é a publicada nesta página, com a data da última atualização.</value>
+  </data>
+  <data name="manual_titulo" xml:space="preserve">
+    <value>Manual de uso</value>
+  </data>
+  <data name="manual_menu" xml:space="preserve">
+    <value>Manual de uso</value>
+  </data>
+  <data name="manual_menu_grupo" xml:space="preserve">
+    <value>Ajuda</value>
+  </data>
+  <data name="manual_bajada" xml:space="preserve">
+    <value>Escolha uma seção para saber mais</value>
+  </data>
+  <data name="manual_buscar_etiqueta" xml:space="preserve">
+    <value>Buscar no manual</value>
+  </data>
+  <data name="manual_buscar_placeholder" xml:space="preserve">
+    <value>Buscar um tema</value>
+  </data>
+  <data name="manual_todas" xml:space="preserve">
+    <value>Tudo</value>
+  </data>
+  <data name="manual_sin_resultados" xml:space="preserve">
+    <value>Não encontramos nada com essa busca. Tente outra palavra ou escolha outra seção.</value>
+  </data>
+  <data name="manual_pie" xml:space="preserve">
+    <value>Cada tela também tem um ícone de ponto de interrogação, no canto superior direito, com uma ajuda breve.</value>
+  </data>
+  <data name="manual_sec_inicio" xml:space="preserve">
+    <value>Começar</value>
+  </data>
+  <data name="manual_sec_grabar" xml:space="preserve">
+    <value>Gravar e analisar</value>
+  </data>
+  <data name="manual_sec_equipo" xml:space="preserve">
+    <value>Equipe e empresa</value>
+  </data>
+  <data name="manual_sec_cuenta" xml:space="preserve">
+    <value>Minha conta</value>
+  </data>
+  <data name="manual_sec_sistema" xml:space="preserve">
+    <value>Administração</value>
+  </data>
+  <data name="manual_sec_faq" xml:space="preserve">
+    <value>Dúvidas frequentes</value>
+  </data>
+  <data name="manual_queesfalke_t" xml:space="preserve">
+    <value>O que é o Falke?</value>
+  </data>
+  <data name="manual_queesfalke_c" xml:space="preserve">
+    <value>O Falke é uma plataforma de análise do olhar. Com um eye tracker Tobii você registra para onde uma pessoa olha enquanto usa um app, um site ou um videogame, e depois vê esses dados como mapas de calor, trajetos e métricas.
+Sua equipe o usa para avaliar um ativo digital com testers reais. Cada sessão fica salva na conta da sua empresa e pode ser revisada, comparada com outras e exportada para PDF.</value>
+  </data>
+  <data name="manual_primerospasos_t" xml:space="preserve">
+    <value>Primeiros passos</value>
+  </data>
+  <data name="manual_primerospasos_c" xml:space="preserve">
+    <value>Para ir do zero à sua primeira análise:
+1. Instale o driver da Tobii e o agente do Falke em "Instalação". Isso é feito uma única vez por PC.
+2. Conecte o Tobii Eye Tracker 5 e calibre-o em "Meus Tobiis".
+3. Crie uma categoria para o ativo que você vai avaliar.
+4. Abra "Nova gravação" e grave a sessão do tester.
+5. Entre em "Visualizações" e abra a sessão para ver os resultados.</value>
+  </data>
+  <data name="manual_menu_t" xml:space="preserve">
+    <value>Como se mover pelo aplicativo</value>
+  </data>
+  <data name="manual_menu_c" xml:space="preserve">
+    <value>- O menu à esquerda reúne todas as telas. Pode ser recolhido com o botão de baixo.
+- O ícone de ponto de interrogação, no canto superior direito, abre uma ajuda breve da tela em que você está.
+- Com o ícone do sol ou da lua você alterna entre modo dia e modo noite.
+- O seletor de idioma muda o idioma da interface.
+- Com o ícone da pessoa você entra no seu perfil, e com o da seta encerra a sessão.
+- O logo do Falke sempre leva você ao painel.</value>
+  </data>
+  <data name="manual_roles_t" xml:space="preserve">
+    <value>O que posso fazer conforme meu papel</value>
+  </data>
+  <data name="manual_roles_c" xml:space="preserve">
+    <value>As telas do menu dependem do seu papel, então duas pessoas da mesma empresa podem ver coisas diferentes. Se falta uma tela, seu papel não inclui essa permissão.
+Quem administra a conta da sua empresa convida usuários e altera papéis e estados em "Usuários".</value>
+  </data>
+  <data name="manual_instalar_t" xml:space="preserve">
+    <value>Instalar o necessário no PC</value>
+  </data>
+  <data name="manual_instalar_c" xml:space="preserve">
+    <value>O Falke precisa de dois programas no PC onde se grava: o driver Tobii Experience e o agente do Falke. Os dois são baixados em "Instalação" e instalados uma única vez.
+Requisitos: Windows 10 ou 11 de 64 bits e o Tobii Eye Tracker 5 conectado por USB.
+1. Baixe o .zip com "Baixar tudo (.zip)".
+2. Instale o Tobii Experience e reinicie o PC se for solicitado.
+3. Conecte o eye tracker e conclua a calibração.
+4. Execute AgenteMirada.exe. Ele se instala sozinho e fica ativo a cada inicialização do Windows.</value>
+  </data>
+  <data name="manual_calibrar_t" xml:space="preserve">
+    <value>Calibrar o Tobii</value>
+  </data>
+  <data name="manual_calibrar_c" xml:space="preserve">
+    <value>Em "Meus Tobiis" você vê os eye trackers da sua empresa e as ferramentas para prepará-los antes de gravar.
+- "Recalibrar Tobii" melhora a calibração do dispositivo.
+- "Calibrar tela" o configura para o seu monitor. Faça isso quando trocar de monitor.
+- "Pré-visualizar olhar" mostra onde o equipamento registra o olhar. O ponto deve acompanhar seus olhos.</value>
+  </data>
+  <data name="manual_grabar_t" xml:space="preserve">
+    <value>Gravar uma sessão</value>
+  </data>
+  <data name="manual_grabar_c" xml:space="preserve">
+    <value>Em "Nova gravação" você registra o que o tester olha enquanto usa o ativo que está avaliando.
+1. Escolha a categoria e o dispositivo, dê um nome à sessão e informe os dados anônimos do tester.
+2. Toque em "Continuar" e verifique se os itens obrigatórios estão em verde.
+3. Escolha a tela a gravar e toque em "Iniciar gravação".
+4. Passe para o aplicativo que vai avaliar e trabalhe normalmente. Se precisar parar, use "Pausar".
+5. Toque em "Finalizar", revise o vídeo e toque em "Salvar".
+"Descartar" não salva nada. "Gravar outra parte" continua o mesmo teste.</value>
+  </data>
+  <data name="manual_categorias_t" xml:space="preserve">
+    <value>Categorias</value>
+  </data>
+  <data name="manual_categorias_c" xml:space="preserve">
+    <value>Uma categoria representa um ativo digital da sua empresa, como um app ou um videogame, e agrupa as sessões gravadas sobre ele. Você precisa de uma antes de gravar.
+- "Nova categoria" abre o formulário de cadastro. Pedimos o nome e o tipo de ativo, além de alguns campos próprios de cada tipo.
+- "Ver sessões" leva às sessões gravadas dessa categoria.
+- Se você excluir uma categoria que já tem sessões, ela não é apagada: fica desativada. Com "Mostrar desativadas" você volta a vê-la.</value>
+  </data>
+  <data name="manual_analizar_t" xml:space="preserve">
+    <value>Ver e analisar uma sessão</value>
+  </data>
+  <data name="manual_analizar_c" xml:space="preserve">
+    <value>"Visualizações" lista as sessões gravadas. Ao abrir uma você vê as métricas gerais, o vídeo com rastreamento, o mapa de calor, as zonas de interesse e cegas, a dispersão, a atenção versus a distração e o trajeto.
+- "Filtros" busca por nome, categoria e datas.
+- "Ver detalhe" abre cada gráfico em tamanho maior.
+- "Baixar relatório" gera um PDF. Você escolhe as seções e o idioma e confirma com "Exportar relatório".</value>
+  </data>
+  <data name="manual_multiple_t" xml:space="preserve">
+    <value>Análise múltipla</value>
+  </data>
+  <data name="manual_multiple_c" xml:space="preserve">
+    <value>Combina várias sessões para tirar a média dos resultados e ver quais padrões se repetem entre testers. Você precisa de pelo menos duas sessões da mesma categoria.
+1. Escolha uma sessão da lista. As de outras categorias ficam desabilitadas.
+2. Adicione outra, ou use "Selecionar todos desta categoria".
+3. Toque em "Gerar análise".
+4. Para excluir uma sessão, desmarque-a e toque em "Regenerar dados".</value>
+  </data>
+  <data name="manual_usuarios_t" xml:space="preserve">
+    <value>Convidar e gerenciar usuários</value>
+  </data>
+  <data name="manual_usuarios_c" xml:space="preserve">
+    <value>"Usuários" lista as pessoas da sua empresa com seu papel e estado. Se você administra a conta, é de lá que as convida e gerencia.
+1. Toque em "Convidar usuário" e preencha os dados, incluindo o e-mail.
+2. Envie o convite. A pessoa recebe um link para definir a senha e ativar a conta.
+- "Reenviar convite" manda um novo link a quem ainda não ativou.
+- "Gerenciar" altera o estado ou o papel de um usuário.
+Sua empresa precisa ter sempre pelo menos um administrador, ativo ou pendente de ativação.</value>
+  </data>
+  <data name="manual_empresa_t" xml:space="preserve">
+    <value>Minha empresa</value>
+  </data>
+  <data name="manual_empresa_c" xml:space="preserve">
+    <value>Mostra os dados da sua empresa e os dispositivos que ela tem emprestados. Com "Editar contato" você pode atualizar o ramo, o endereço e o telefone.
+A razão social, o CUIT, o plano e o faturamento são administrados pela Pattern Blue. Se algum mudou, avise-os e eles atualizam.</value>
+  </data>
+  <data name="manual_dispositivos_t" xml:space="preserve">
+    <value>Dispositivos emprestados</value>
+  </data>
+  <data name="manual_dispositivos_c" xml:space="preserve">
+    <value>O eye tracker não é comprado: a Pattern Blue o empresta à sua empresa e a quantidade de equipamentos depende do plano. A equipe da Pattern Blue mantém o inventário em "Dispositivos", entrega os equipamentos e registra as devoluções. Se um equipamento volta com falhas, vai para manutenção.
+Sua empresa vê os equipamentos emprestados em "Minha empresa".</value>
+  </data>
+  <data name="manual_perfil_t" xml:space="preserve">
+    <value>Seu perfil</value>
+  </data>
+  <data name="manual_perfil_c" xml:space="preserve">
+    <value>Em "Meu perfil" você pode alterar seu nome, sobrenome e o idioma da interface. O e-mail é seu identificador de acesso e não é alterado ali. Se precisar mudá-lo, peça a quem administra sua conta.
+Do perfil você também chega a "Alterar minha senha".</value>
+  </data>
+  <data name="manual_clave_t" xml:space="preserve">
+    <value>Alterar a senha</value>
+  </data>
+  <data name="manual_clave_c" xml:space="preserve">
+    <value>Digite a senha atual e a nova duas vezes. A nova precisa ter pelo menos 8 caracteres, com maiúscula, minúscula, número e um caractere especial.
+Ao alterá-la, as sessões abertas em outros equipamentos são encerradas e é preciso entrar de novo neles.</value>
+  </data>
+  <data name="manual_resena_t" xml:space="preserve">
+    <value>Deixar uma avaliação</value>
+  </data>
+  <data name="manual_resena_c" xml:space="preserve">
+    <value>Em "Minha avaliação" você conta o que acha do Falke com uma nota de 0 a 5 e um comentário. Cada usuário tem uma única avaliação e pode atualizá-la quando quiser.
+Você escolhe o que aparece junto dela: seu nome, sua empresa, ou nada e ela fica anônima. Também decide se aparece na página inicial. "Apagar minha avaliação" a remove de forma definitiva.</value>
+  </data>
+  <data name="manual_acceso_t" xml:space="preserve">
+    <value>Entrar e recuperar o acesso</value>
+  </data>
+  <data name="manual_acceso_c" xml:space="preserve">
+    <value>Você entra com seu e-mail e sua senha. Se ainda não ativou a conta, use o link do convite que chegou por e-mail.
+- Se esqueceu a senha, toque em "Esqueci minha senha" na tela de login. Chega um link que expira em duas horas e só pode ser usado uma vez.
+- Após cinco tentativas falhas, a conta é bloqueada temporariamente por segurança.
+- Se sua conta foi desativada ou tem bloqueio estrito, nenhum link é enviado. Quem resolve é o administrador da sua empresa.</value>
+  </data>
+  <data name="manual_bitacora_t" xml:space="preserve">
+    <value>Bitácora</value>
+  </data>
+  <data name="manual_bitacora_c" xml:space="preserve">
+    <value>Registra as ações relevantes do sistema: quem as fez, quando, em qual módulo e com que criticidade. Os registros não podem ser editados nem excluídos.
+Filtre por datas e horas, módulo, ação, usuário, empresa ou criticidade, e percorra os resultados com "Anterior" e "Próximo".</value>
+  </data>
+  <data name="manual_integridad_t" xml:space="preserve">
+    <value>Integridade do banco de dados</value>
+  </data>
+  <data name="manual_integridad_c" xml:space="preserve">
+    <value>Esta tela verifica se os dados foram alterados, comparando os dígitos verificadores de cada registro (DVH) e de cada tabela (DVV). O sistema faz esse controle ao iniciar a sessão.
+Se houver inconsistências, abra "Ver detalhe" para ver quais registros não coincidem. Recalcular considera válidos os dados atuais, por isso convém fazê-lo só depois de revisar o que mudou.
+Enquanto existirem inconsistências, os demais usuários não conseguem entrar.</value>
+  </data>
+  <data name="manual_rolesperm_t" xml:space="preserve">
+    <value>Papéis e permissões</value>
+  </data>
+  <data name="manual_rolesperm_c" xml:space="preserve">
+    <value>Um papel reúne grupos e permissões. Os grupos organizam permissões e podem conter outros grupos. As permissões são definidas pelo sistema e, em "Papéis", elas só são combinadas.
+- "Novo papel" e "Novo grupo" criam cada um.
+- Ao selecionar um elemento você vê o que ele inclui, suas permissões efetivas e em quais outros está incluído.</value>
+  </data>
+  <data name="manual_respaldos_t" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="manual_respaldos_c" xml:space="preserve">
+    <value>São cópias de segurança do banco de dados e ficam guardadas no servidor. "Gerar backup" cria uma na hora.
+Restaurar substitui todo o banco pelo estado da cópia, e o que foi carregado depois se perde. Ao confirmar, todas as sessões são encerradas, inclusive a sua. Depois de restaurar, entre de novo e revise a tela de integridade.</value>
+  </data>
+  <data name="manual_idiomas_t" xml:space="preserve">
+    <value>Idiomas e traduções</value>
+  </data>
+  <data name="manual_idiomas_c" xml:space="preserve">
+    <value>Em "Idiomas" você adiciona idiomas, edita traduções e habilita ou desabilita cada idioma no aplicativo. Uma tradução editada fica marcada como manual.
+Com "Somente pendentes" você vê os textos sem tradução. Se deixar uma tradução vazia, ela fica pendente e o texto base é mostrado. Mantenha marcadores como {0} e {1}.</value>
+  </data>
+  <data name="manual_empresas_t" xml:space="preserve">
+    <value>Empresas clientes</value>
+  </data>
+  <data name="manual_empresas_c" xml:space="preserve">
+    <value>É a carteira de empresas que contrataram o Falke, com seu plano e estado. É usada pela equipe da Pattern Blue.
+- "Nova empresa" cadastra a empresa e seu administrador inicial, que recebe um e-mail para ativar a conta.
+- Alterar o estado de uma empresa, ou sua razão social, CUIT ou plano, exige informar um motivo e fica registrado na bitácora.</value>
+  </data>
+  <data name="manual_fmenu_t" xml:space="preserve">
+    <value>Não vejo uma tela no menu</value>
+  </data>
+  <data name="manual_fmenu_c" xml:space="preserve">
+    <value>O menu mostra apenas o que o seu papel permite. Peça a quem administra sua conta que revise seu papel em "Usuários".</value>
+  </data>
+  <data name="manual_fagente_t" xml:space="preserve">
+    <value>"Nova gravação" diz que não encontra o agente do Falke</value>
+  </data>
+  <data name="manual_fagente_c" xml:space="preserve">
+    <value>Verifique se o agente está instalado e em execução. Se não estiver, execute AgenteMirada.exe, que é baixado em "Instalação". Depois abra "Nova gravação" de novo, que faz a verificação outra vez.</value>
+  </data>
+  <data name="manual_fpunto_t" xml:space="preserve">
+    <value>O ponto do olhar não acompanha meus olhos</value>
+  </data>
+  <data name="manual_fpunto_c" xml:space="preserve">
+    <value>Abra "Meus Tobiis" e toque em "Recalibrar Tobii". Se trocou de monitor, toque também em "Calibrar tela". Depois use "Pré-visualizar olhar" para conferir.</value>
+  </data>
+  <data name="manual_fcorreo_t" xml:space="preserve">
+    <value>Quero alterar meu e-mail</value>
+  </data>
+  <data name="manual_fcorreo_c" xml:space="preserve">
+    <value>O e-mail é seu identificador de acesso e não é alterado no perfil. Peça a mudança a quem administra sua conta.</value>
+  </data>
+  <data name="manual_folvide_t" xml:space="preserve">
+    <value>Esqueci minha senha</value>
+  </data>
+  <data name="manual_folvide_c" xml:space="preserve">
+    <value>Na tela de login toque em "Esqueci minha senha" e digite o e-mail da sua conta. Se ele existir, chega um link para definir uma nova. O link expira em duas horas.</value>
+  </data>
+  <data name="manual_fbloqueada_t" xml:space="preserve">
+    <value>Minha conta foi bloqueada</value>
+  </data>
+  <data name="manual_fbloqueada_c" xml:space="preserve">
+    <value>Acontece após cinco tentativas de login falhas e é temporário. Se não for liberado, quem administra sua empresa pode revisar o estado da sua conta em "Usuários", com "Gerenciar".</value>
+  </data>
+  <data name="manual_fcategoria_t" xml:space="preserve">
+    <value>Excluí uma categoria e ela continua aparecendo</value>
+  </data>
+  <data name="manual_fcategoria_c" xml:space="preserve">
+    <value>Se a categoria tinha sessões gravadas, ela não é apagada, e sim desativada. Ative "Mostrar desativadas" em "Categorias" para vê-la.</value>
+  </data>
+  <data name="manual_fintegridad_t" xml:space="preserve">
+    <value>Ninguém consegue entrar no sistema</value>
+  </data>
+  <data name="manual_fintegridad_c" xml:space="preserve">
+    <value>Pode ser que o controle de integridade tenha detectado dados modificados. Enquanto existirem inconsistências, os demais usuários não conseguem entrar. Quem tem acesso à tela de integridade pode ver qual tabela e quais registros não coincidem.</value>
+  </data>
+  <data name="ayuda_ingresar" xml:space="preserve">
+    <value>Esta é a tela de login do Falke.
+Você entra com o e-mail e a senha da sua conta. As contas são criadas por convite: se ainda não ativou a sua, use o link que chegou por e-mail.
+- Com "Lembrar neste equipamento" você não precisa entrar de novo da próxima vez.
+- Com o ícone do olho você mostra ou oculta a senha.
+- Com "Esqueci minha senha" você pede um link para definir uma nova.
+Após cinco tentativas falhas, a conta é bloqueada temporariamente por segurança.</value>
+  </data>
+  <data name="ayuda_recuperarclave" xml:space="preserve">
+    <value>Esta é a tela para recuperar sua senha.
+Digite o e-mail com o qual você foi cadastrado e enviaremos um link para definir uma nova senha. O link expira em duas horas e só pode ser usado uma vez.
+Se sua conta foi desativada ou tem bloqueio estrito, nenhum link é enviado. Quem resolve é o administrador da sua empresa.
+Para recuperar o acesso:
+1. Digite o e-mail da sua conta.
+2. Toque em "Enviar o link".
+3. Abra o e-mail e siga o link para definir a nova senha.</value>
+  </data>
+  <data name="ayuda_definirclave" xml:space="preserve">
+    <value>Esta é a tela para definir sua senha.
+Você a abre pelo link que chegou por e-mail, seja um convite ou uma recuperação. Ao salvá-la, a conta fica ativa.
+- A senha precisa ter pelo menos 8 caracteres, com maiúscula, minúscula, número e um caractere especial.
+- Você precisa digitá-la duas vezes e as duas devem coincidir.
+Se o link expirou, peça um novo em "Recuperar minha senha".</value>
+  </data>
+  <data name="contacto_titulo" xml:space="preserve">
+    <value>Contato</value>
+  </data>
+  <data name="contacto_bajada" xml:space="preserve">
+    <value>Conte o que você precisa e respondemos por e-mail.</value>
+  </data>
+  <data name="contacto_motivo" xml:space="preserve">
+    <value>Motivo da consulta</value>
+  </data>
+  <data name="contacto_motivo_contratar" xml:space="preserve">
+    <value>Quero contratar o Falke</value>
+  </data>
+  <data name="contacto_motivo_plan" xml:space="preserve">
+    <value>Dúvida sobre um plano</value>
+  </data>
+  <data name="contacto_motivo_soporte" xml:space="preserve">
+    <value>Suporte técnico</value>
+  </data>
+  <data name="contacto_motivo_otro" xml:space="preserve">
+    <value>Outro assunto</value>
+  </data>
+  <data name="contacto_nombre" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="contacto_apellido" xml:space="preserve">
+    <value>Sobrenome</value>
+  </data>
+  <data name="contacto_empresa" xml:space="preserve">
+    <value>Empresa (opcional)</value>
+  </data>
+  <data name="contacto_email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="contacto_telefono" xml:space="preserve">
+    <value>Telefone (opcional)</value>
+  </data>
+  <data name="contacto_mensaje" xml:space="preserve">
+    <value>Mensagem</value>
+  </data>
+  <data name="contacto_consentimiento" xml:space="preserve">
+    <value>Aceito que a Pattern Blue use estes dados para responder à minha consulta.</value>
+  </data>
+  <data name="contacto_enviar" xml:space="preserve">
+    <value>Enviar consulta</value>
+  </data>
+  <data name="contacto_exito" xml:space="preserve">
+    <value>Recebemos sua consulta. Vamos responder por e-mail.</value>
+  </data>
+  <data name="contacto_error_campos" xml:space="preserve">
+    <value>Preencha nome, sobrenome, e-mail e mensagem.</value>
+  </data>
+  <data name="contacto_error_email" xml:space="preserve">
+    <value>O e-mail não parece válido.</value>
+  </data>
+  <data name="contacto_error_consentimiento" xml:space="preserve">
+    <value>Para enviar a consulta você precisa aceitar o uso dos seus dados.</value>
+  </data>
+  <data name="contacto_error_espera" xml:space="preserve">
+    <value>Você acabou de enviar uma consulta. Aguarde alguns segundos e tente de novo.</value>
+  </data>
+  <data name="contacto_error_envio" xml:space="preserve">
+    <value>Não foi possível enviar a consulta. Tente novamente mais tarde.</value>
+  </data>
+  <data name="contacto_otras_vias" xml:space="preserve">
+    <value>Você também pode escrever para contacto@patternblue.com.ar.</value>
+  </data>
+  <data name="contacto_escribinos" xml:space="preserve">
+    <value>Escreva para nós</value>
+  </data>
+  <data name="nav_menu" xml:space="preserve">
+    <value>Menu</value>
   </data>
 </root>

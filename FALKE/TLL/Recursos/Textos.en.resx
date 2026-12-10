@@ -4903,7 +4903,6 @@ A role gathers groups and permissions. Groups organize permissions and can conta
 - With "New role" you create a role and with "New group" you create a group.
 - With "Delete" you remove the selected role or group.
 - When you select an item you see what it includes, its effective permissions and where else it is included.
-- Gestor and Webmaster are fixed roles: their composition cannot be edited and they cannot be deleted.
 To create a role:
 1. Click "New role".
 2. Type the name and choose the role type.
@@ -5560,5 +5559,390 @@ To leave your review:
   </data>
   <data name="inst_privacidad_35" xml:space="preserve">
     <value>We may update this policy. The current version is the one published on this page, with its date of last update.</value>
+  </data>
+  <data name="manual_titulo" xml:space="preserve">
+    <value>User manual</value>
+  </data>
+  <data name="manual_menu" xml:space="preserve">
+    <value>User manual</value>
+  </data>
+  <data name="manual_menu_grupo" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="manual_bajada" xml:space="preserve">
+    <value>Pick a section to learn more</value>
+  </data>
+  <data name="manual_buscar_etiqueta" xml:space="preserve">
+    <value>Search the manual</value>
+  </data>
+  <data name="manual_buscar_placeholder" xml:space="preserve">
+    <value>Search for a topic</value>
+  </data>
+  <data name="manual_todas" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="manual_sin_resultados" xml:space="preserve">
+    <value>We found nothing for that search. Try another word or pick another section.</value>
+  </data>
+  <data name="manual_pie" xml:space="preserve">
+    <value>Every screen also has a question mark icon at the top right with short help for that screen.</value>
+  </data>
+  <data name="manual_sec_inicio" xml:space="preserve">
+    <value>Getting started</value>
+  </data>
+  <data name="manual_sec_grabar" xml:space="preserve">
+    <value>Record and analyze</value>
+  </data>
+  <data name="manual_sec_equipo" xml:space="preserve">
+    <value>Team and company</value>
+  </data>
+  <data name="manual_sec_cuenta" xml:space="preserve">
+    <value>My account</value>
+  </data>
+  <data name="manual_sec_sistema" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="manual_sec_faq" xml:space="preserve">
+    <value>Common questions</value>
+  </data>
+  <data name="manual_queesfalke_t" xml:space="preserve">
+    <value>What is Falke?</value>
+  </data>
+  <data name="manual_queesfalke_c" xml:space="preserve">
+    <value>Falke is a gaze analysis platform. With a Tobii eye tracker you record where a person looks while using an app, a website or a video game, and then you see that data as heat maps, gaze paths and metrics.
+Your team uses it to evaluate a digital asset with real testers. Every session is saved in your company account and can be reviewed, compared with others and exported to PDF.</value>
+  </data>
+  <data name="manual_primerospasos_t" xml:space="preserve">
+    <value>First steps</value>
+  </data>
+  <data name="manual_primerospasos_c" xml:space="preserve">
+    <value>To go from zero to your first analysis:
+1. Install the Tobii driver and the Falke agent from "Installation". You only do this once per PC.
+2. Connect the Tobii Eye Tracker 5 and calibrate it from "My Tobiis".
+3. Create a category for the asset you are going to evaluate.
+4. Open "New recording" and record the tester's session.
+5. Go to "Visualizations" and open the session to see the results.</value>
+  </data>
+  <data name="manual_menu_t" xml:space="preserve">
+    <value>Finding your way around</value>
+  </data>
+  <data name="manual_menu_c" xml:space="preserve">
+    <value>- The menu on the left lists all the screens. You can collapse it with the button at the bottom.
+- The question mark icon at the top right opens short help for the screen you are on.
+- The sun or moon icon switches between day and night mode.
+- The language selector changes the interface language.
+- The person icon opens your profile, and the arrow icon ends your session.
+- The Falke logo always takes you back to the dashboard.</value>
+  </data>
+  <data name="manual_roles_t" xml:space="preserve">
+    <value>What I can do depending on my role</value>
+  </data>
+  <data name="manual_roles_c" xml:space="preserve">
+    <value>The screens in the menu depend on your role, so two people at the same company can see different things. If a screen is missing, your role does not include that permission.
+Whoever administers your company account invites users and changes roles and statuses from "Users".</value>
+  </data>
+  <data name="manual_instalar_t" xml:space="preserve">
+    <value>Installing what the PC needs</value>
+  </data>
+  <data name="manual_instalar_c" xml:space="preserve">
+    <value>Falke needs two programs on the PC used for recording: the Tobii Experience driver and the Falke agent. Both are downloaded from "Installation" and installed only once.
+Requirements: 64-bit Windows 10 or 11 and the Tobii Eye Tracker 5 connected by USB.
+1. Download the .zip with "Download all (.zip)".
+2. Install Tobii Experience and restart the PC if it asks you to.
+3. Connect the eye tracker and complete its calibration.
+4. Run AgenteMirada.exe. It installs itself and starts with every Windows boot.</value>
+  </data>
+  <data name="manual_calibrar_t" xml:space="preserve">
+    <value>Calibrating the Tobii</value>
+  </data>
+  <data name="manual_calibrar_c" xml:space="preserve">
+    <value>In "My Tobiis" you see your company's eye trackers and the tools to prepare them before recording.
+- "Recalibrate Tobii" improves the device calibration.
+- "Calibrate screen" sets it up for your monitor. Do it whenever you change monitors.
+- "Preview gaze" shows where the device is registering your gaze. The dot should follow your eyes.</value>
+  </data>
+  <data name="manual_grabar_t" xml:space="preserve">
+    <value>Recording a session</value>
+  </data>
+  <data name="manual_grabar_c" xml:space="preserve">
+    <value>In "New recording" you capture what the tester looks at while using the asset you are evaluating.
+1. Choose the category and the device, name the session and enter the tester's anonymous data.
+2. Tap "Continue" and check that the required items are green.
+3. Choose the screen to record and tap "Start recording".
+4. Switch to the application you are evaluating and work as usual. If you need to stop, use "Pause".
+5. Tap "Finish", review the video and tap "Save".
+"Discard" saves nothing. "Record another part" continues the same test.</value>
+  </data>
+  <data name="manual_categorias_t" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="manual_categorias_c" xml:space="preserve">
+    <value>A category represents a digital asset of your company, such as an app or a video game, and groups the sessions recorded about it. You need one before recording.
+- "New category" opens the creation form. We ask for the name and the asset type, plus a few fields specific to each type.
+- "View sessions" takes you to the sessions recorded for that category.
+- If you delete a category that already has sessions, it is not erased: it is deactivated. "Show deactivated" brings it back into view.</value>
+  </data>
+  <data name="manual_analizar_t" xml:space="preserve">
+    <value>Viewing and analyzing a session</value>
+  </data>
+  <data name="manual_analizar_c" xml:space="preserve">
+    <value>"Visualizations" lists the recorded sessions. When you open one you see the general metrics, the video with gaze tracking, the heat map, areas of interest and blind areas, the scatter plot, attention versus distraction and the gaze path.
+- "Filters" searches by name, category and dates.
+- "View detail" opens each chart in full.
+- "Download report" generates a PDF. You choose the sections and the language, and confirm with "Export report".</value>
+  </data>
+  <data name="manual_multiple_t" xml:space="preserve">
+    <value>Multiple analysis</value>
+  </data>
+  <data name="manual_multiple_c" xml:space="preserve">
+    <value>It combines several sessions to average the results and show which patterns repeat across testers. You need at least two sessions from the same category.
+1. Pick a session from the list. Sessions from other categories are disabled.
+2. Add another one, or use "Select all in this category".
+3. Tap "Generate analysis".
+4. To exclude a session, uncheck it and tap "Regenerate data".</value>
+  </data>
+  <data name="manual_usuarios_t" xml:space="preserve">
+    <value>Inviting and managing users</value>
+  </data>
+  <data name="manual_usuarios_c" xml:space="preserve">
+    <value>"Users" lists the people in your company with their role and status. If you administer the account, you invite and manage them from there.
+1. Tap "Invite user" and fill in the details, including the email.
+2. Send the invitation. The person receives a link to set their password and activate the account.
+- "Resend invitation" sends a new link to someone who has not activated yet.
+- "Manage" changes a user's status or role.
+Your company must always have at least one administrator, whether active or pending activation.</value>
+  </data>
+  <data name="manual_empresa_t" xml:space="preserve">
+    <value>My company</value>
+  </data>
+  <data name="manual_empresa_c" xml:space="preserve">
+    <value>It shows your company's details and the devices it has on loan. With "Edit contact" you can update the industry, the address and the phone number.
+The company name, the CUIT, the plan and the billing are managed by Pattern Blue. If any of them changed, let them know and they will update it.</value>
+  </data>
+  <data name="manual_dispositivos_t" xml:space="preserve">
+    <value>Devices on loan</value>
+  </data>
+  <data name="manual_dispositivos_c" xml:space="preserve">
+    <value>The eye tracker is not purchased: Pattern Blue lends it to your company, and the number of devices depends on the plan. The Pattern Blue team keeps the inventory in "Devices", hands out the devices and records returns. If a device comes back faulty, it goes to maintenance.
+Your company sees the devices it has on loan in "My company".</value>
+  </data>
+  <data name="manual_perfil_t" xml:space="preserve">
+    <value>Your profile</value>
+  </data>
+  <data name="manual_perfil_c" xml:space="preserve">
+    <value>In "My profile" you can change your first name, last name and the interface language. Your email is your login identifier and cannot be changed there. If you need to change it, ask whoever administers your account.
+From the profile you can also reach "Change my password".</value>
+  </data>
+  <data name="manual_clave_t" xml:space="preserve">
+    <value>Changing your password</value>
+  </data>
+  <data name="manual_clave_c" xml:space="preserve">
+    <value>Enter your current password and the new one twice. The new one needs at least 8 characters, with an uppercase letter, a lowercase letter, a number and a special character.
+When you change it, sessions open on other devices are closed and you have to sign in again on them.</value>
+  </data>
+  <data name="manual_resena_t" xml:space="preserve">
+    <value>Leaving a review</value>
+  </data>
+  <data name="manual_resena_c" xml:space="preserve">
+    <value>In "My review" you say what you think of Falke with a score from 0 to 5 and a comment. Each user has a single review and can update it whenever they like.
+You choose what is shown next to it: your name, your company, or nothing and it stays anonymous. You also decide whether it appears on the home page. "Delete my review" removes it permanently.</value>
+  </data>
+  <data name="manual_acceso_t" xml:space="preserve">
+    <value>Signing in and recovering access</value>
+  </data>
+  <data name="manual_acceso_c" xml:space="preserve">
+    <value>You sign in with your email and password. If you have not activated your account yet, use the link in the invitation you received by email.
+- If you forgot your password, tap "I forgot my password" on the sign-in screen. You get a link that expires after two hours and can be used only once.
+- After five failed attempts, the account is temporarily locked for security.
+- If your account was deactivated or has a strict lock, no link is sent. Your company administrator handles it.</value>
+  </data>
+  <data name="manual_bitacora_t" xml:space="preserve">
+    <value>Audit log</value>
+  </data>
+  <data name="manual_bitacora_c" xml:space="preserve">
+    <value>It records the relevant actions in the system: who did them, when, in which module and with what criticality. Records cannot be edited or deleted.
+Filter by dates and times, module, action, user, company or criticality, and page through the results with "Previous" and "Next".</value>
+  </data>
+  <data name="manual_integridad_t" xml:space="preserve">
+    <value>Database integrity</value>
+  </data>
+  <data name="manual_integridad_c" xml:space="preserve">
+    <value>This screen checks that the data has not been altered by comparing the check digits of each record (DVH) and each table (DVV). The system runs this check at sign-in.
+If there are inconsistencies, open "View detail" to see which records do not match. Recalculating treats the current data as valid, so it is best done only after reviewing what changed.
+While inconsistencies exist, the other users cannot sign in.</value>
+  </data>
+  <data name="manual_rolesperm_t" xml:space="preserve">
+    <value>Roles and permissions</value>
+  </data>
+  <data name="manual_rolesperm_c" xml:space="preserve">
+    <value>A role brings together groups and permissions. Groups organize permissions and can contain other groups. The system defines the permissions, and from "Roles" you only combine them.
+- "New role" and "New group" create each one.
+- When you select an item you see what it includes, its effective permissions and which others include it.</value>
+  </data>
+  <data name="manual_respaldos_t" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="manual_respaldos_c" xml:space="preserve">
+    <value>They are backup copies of the database and stay stored on the server. "Generate backup" creates one right away.
+Restoring replaces the whole database with the state of the copy, and anything loaded afterwards is lost. When you confirm, all sessions are closed, including yours. After restoring, sign in again and check the integrity screen.</value>
+  </data>
+  <data name="manual_idiomas_t" xml:space="preserve">
+    <value>Languages and translations</value>
+  </data>
+  <data name="manual_idiomas_c" xml:space="preserve">
+    <value>From "Languages" you add languages, edit translations and enable or disable each language in the application. A translation you edit is marked as manual.
+With "Pending only" you see the untranslated texts. If you leave a translation empty, it stays pending and the base text is shown. Keep placeholders such as {0} and {1}.</value>
+  </data>
+  <data name="manual_empresas_t" xml:space="preserve">
+    <value>Client companies</value>
+  </data>
+  <data name="manual_empresas_c" xml:space="preserve">
+    <value>It is the portfolio of companies that contracted Falke, with their plan and status. The Pattern Blue team uses it.
+- "New company" registers the company and its initial administrator, who receives an email to activate the account.
+- Changing a company's status, or its company name, CUIT or plan, requires a reason and is recorded in the audit log.</value>
+  </data>
+  <data name="manual_fmenu_t" xml:space="preserve">
+    <value>I do not see a screen in the menu</value>
+  </data>
+  <data name="manual_fmenu_c" xml:space="preserve">
+    <value>The menu only shows what your role allows. Ask whoever administers your account to check your role in "Users".</value>
+  </data>
+  <data name="manual_fagente_t" xml:space="preserve">
+    <value>"New recording" says it cannot find the Falke agent</value>
+  </data>
+  <data name="manual_fagente_c" xml:space="preserve">
+    <value>Check that the agent is installed and running. If it is not, run AgenteMirada.exe, which you download from "Installation". Then reopen "New recording", which checks it again.</value>
+  </data>
+  <data name="manual_fpunto_t" xml:space="preserve">
+    <value>The gaze dot does not follow my eyes</value>
+  </data>
+  <data name="manual_fpunto_c" xml:space="preserve">
+    <value>Open "My Tobiis" and tap "Recalibrate Tobii". If you changed monitors, also tap "Calibrate screen". Then use "Preview gaze" to check it.</value>
+  </data>
+  <data name="manual_fcorreo_t" xml:space="preserve">
+    <value>I want to change my email</value>
+  </data>
+  <data name="manual_fcorreo_c" xml:space="preserve">
+    <value>Your email is your login identifier and is not changed from your profile. Ask whoever administers your account to change it.</value>
+  </data>
+  <data name="manual_folvide_t" xml:space="preserve">
+    <value>I forgot my password</value>
+  </data>
+  <data name="manual_folvide_c" xml:space="preserve">
+    <value>On the sign-in screen tap "I forgot my password" and enter your account email. If it exists, you get a link to set a new one. The link expires after two hours.</value>
+  </data>
+  <data name="manual_fbloqueada_t" xml:space="preserve">
+    <value>My account got locked</value>
+  </data>
+  <data name="manual_fbloqueada_c" xml:space="preserve">
+    <value>It happens after five failed sign-in attempts and it is temporary. If it does not lift, whoever administers your company can check your account status from "Users", with "Manage".</value>
+  </data>
+  <data name="manual_fcategoria_t" xml:space="preserve">
+    <value>I deleted a category and it still shows up</value>
+  </data>
+  <data name="manual_fcategoria_c" xml:space="preserve">
+    <value>If the category had recorded sessions, it is not erased but deactivated. Turn on "Show deactivated" in "Categories" to see it.</value>
+  </data>
+  <data name="manual_fintegridad_t" xml:space="preserve">
+    <value>Nobody can sign in to the system</value>
+  </data>
+  <data name="manual_fintegridad_c" xml:space="preserve">
+    <value>The integrity check may have detected modified data. While inconsistencies exist, the other users cannot sign in. Whoever has access to the integrity screen can see which table and which records do not match.</value>
+  </data>
+  <data name="ayuda_ingresar" xml:space="preserve">
+    <value>This is the Falke sign-in screen.
+You sign in with your account email and password. Accounts are created by invitation: if you have not activated yours yet, use the link you received by email.
+- With "Remember me on this device" you do not have to sign in again next time.
+- The eye icon shows or hides the password.
+- "I forgot my password" requests a link to set a new one.
+After five failed attempts, the account is temporarily locked for security.</value>
+  </data>
+  <data name="ayuda_recuperarclave" xml:space="preserve">
+    <value>This is the screen to recover your password.
+Enter the email you were registered with and we send you a link to set a new password. The link expires after two hours and can be used only once.
+If your account was deactivated or has a strict lock, no link is sent. Your company administrator handles it.
+To recover access:
+1. Enter your account email.
+2. Tap "Send me the link".
+3. Open the email and follow the link to set the new password.</value>
+  </data>
+  <data name="ayuda_definirclave" xml:space="preserve">
+    <value>This is the screen to set your password.
+You open it from the link you received by email, either an invitation or a recovery. Once you save it, the account is active.
+- The password needs at least 8 characters, with an uppercase letter, a lowercase letter, a number and a special character.
+- You have to type it twice and both entries must match.
+If the link expired, request a new one from "Recover my password".</value>
+  </data>
+  <data name="contacto_titulo" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="contacto_bajada" xml:space="preserve">
+    <value>Tell us what you need and we will reply by email.</value>
+  </data>
+  <data name="contacto_motivo" xml:space="preserve">
+    <value>Reason for your message</value>
+  </data>
+  <data name="contacto_motivo_contratar" xml:space="preserve">
+    <value>I want to sign up for Falke</value>
+  </data>
+  <data name="contacto_motivo_plan" xml:space="preserve">
+    <value>Question about a plan</value>
+  </data>
+  <data name="contacto_motivo_soporte" xml:space="preserve">
+    <value>Technical support</value>
+  </data>
+  <data name="contacto_motivo_otro" xml:space="preserve">
+    <value>Something else</value>
+  </data>
+  <data name="contacto_nombre" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="contacto_apellido" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="contacto_empresa" xml:space="preserve">
+    <value>Company (optional)</value>
+  </data>
+  <data name="contacto_email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="contacto_telefono" xml:space="preserve">
+    <value>Phone (optional)</value>
+  </data>
+  <data name="contacto_mensaje" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="contacto_consentimiento" xml:space="preserve">
+    <value>I agree that Pattern Blue uses this data to answer my message.</value>
+  </data>
+  <data name="contacto_enviar" xml:space="preserve">
+    <value>Send message</value>
+  </data>
+  <data name="contacto_exito" xml:space="preserve">
+    <value>We received your message. We will reply by email.</value>
+  </data>
+  <data name="contacto_error_campos" xml:space="preserve">
+    <value>Fill in first name, last name, email and message.</value>
+  </data>
+  <data name="contacto_error_email" xml:space="preserve">
+    <value>The email address does not look valid.</value>
+  </data>
+  <data name="contacto_error_consentimiento" xml:space="preserve">
+    <value>To send the message you need to accept the use of your data.</value>
+  </data>
+  <data name="contacto_error_espera" xml:space="preserve">
+    <value>You just sent a message. Wait a few seconds and try again.</value>
+  </data>
+  <data name="contacto_error_envio" xml:space="preserve">
+    <value>We could not send the message. Try again later.</value>
+  </data>
+  <data name="contacto_otras_vias" xml:space="preserve">
+    <value>You can also write to contacto@patternblue.com.ar.</value>
+  </data>
+  <data name="contacto_escribinos" xml:space="preserve">
+    <value>Write to us</value>
+  </data>
+  <data name="nav_menu" xml:space="preserve">
+    <value>Menu</value>
   </data>
 </root>

@@ -4903,7 +4903,6 @@ Un rol reúne grupos y permisos. Los grupos ordenan permisos y pueden contener o
 - Con "Nuevo rol" creás un rol y con "Nuevo grupo" creás un grupo.
 - Con "Eliminar" borrás el rol o grupo seleccionado.
 - Al seleccionar un elemento ves qué incluye, sus permisos efectivos y en qué otros está incluido.
-- Gestor y Webmaster son roles fijos: no se puede editar su composición ni eliminarlos.
 Para crear un rol:
 1. Tocá "Nuevo rol".
 2. Escribí el nombre y elegí el tipo de rol.
@@ -5560,5 +5559,390 @@ Para dejar tu reseña:
   </data>
   <data name="inst_privacidad_35" xml:space="preserve">
     <value>Podemos actualizar esta política. La versión vigente es la publicada en esta página, con su fecha de última actualización.</value>
+  </data>
+  <data name="manual_titulo" xml:space="preserve">
+    <value>Manual de uso</value>
+  </data>
+  <data name="manual_menu" xml:space="preserve">
+    <value>Manual de uso</value>
+  </data>
+  <data name="manual_menu_grupo" xml:space="preserve">
+    <value>Ayuda</value>
+  </data>
+  <data name="manual_bajada" xml:space="preserve">
+    <value>Elegí una sección para saber más</value>
+  </data>
+  <data name="manual_buscar_etiqueta" xml:space="preserve">
+    <value>Buscar en el manual</value>
+  </data>
+  <data name="manual_buscar_placeholder" xml:space="preserve">
+    <value>Buscar un tema</value>
+  </data>
+  <data name="manual_todas" xml:space="preserve">
+    <value>Todo</value>
+  </data>
+  <data name="manual_sin_resultados" xml:space="preserve">
+    <value>No encontramos nada con esa búsqueda. Probá con otra palabra o elegí otra sección.</value>
+  </data>
+  <data name="manual_pie" xml:space="preserve">
+    <value>Cada pantalla también tiene un ícono de signo de pregunta, arriba a la derecha, con una ayuda breve.</value>
+  </data>
+  <data name="manual_sec_inicio" xml:space="preserve">
+    <value>Empezar</value>
+  </data>
+  <data name="manual_sec_grabar" xml:space="preserve">
+    <value>Grabar y analizar</value>
+  </data>
+  <data name="manual_sec_equipo" xml:space="preserve">
+    <value>Equipo y empresa</value>
+  </data>
+  <data name="manual_sec_cuenta" xml:space="preserve">
+    <value>Mi cuenta</value>
+  </data>
+  <data name="manual_sec_sistema" xml:space="preserve">
+    <value>Administración</value>
+  </data>
+  <data name="manual_sec_faq" xml:space="preserve">
+    <value>Dudas frecuentes</value>
+  </data>
+  <data name="manual_queesfalke_t" xml:space="preserve">
+    <value>¿Qué es Falke?</value>
+  </data>
+  <data name="manual_queesfalke_c" xml:space="preserve">
+    <value>Falke es una plataforma de análisis de la mirada. Con un eye tracker Tobii registrás hacia dónde mira una persona mientras usa una app, un sitio o un videojuego, y después ves esos datos como mapas de calor, recorridos y métricas.
+Lo usa tu equipo para evaluar un activo digital con testers reales. Cada sesión queda guardada en la cuenta de tu empresa y se puede revisar, comparar con otras y exportar a PDF.</value>
+  </data>
+  <data name="manual_primerospasos_t" xml:space="preserve">
+    <value>Primeros pasos</value>
+  </data>
+  <data name="manual_primerospasos_c" xml:space="preserve">
+    <value>Para pasar de cero a tu primer análisis:
+1. Instalá el controlador de Tobii y el agente de Falke desde "Instalación". Se hace una sola vez por PC.
+2. Conectá el Tobii Eye Tracker 5 y calibralo desde "Mis Tobiis".
+3. Creá una categoría para el activo que vas a evaluar.
+4. Abrí "Nueva grabación" y grabá la sesión del tester.
+5. Entrá a "Visualizaciones" y abrí la sesión para ver los resultados.</value>
+  </data>
+  <data name="manual_menu_t" xml:space="preserve">
+    <value>Cómo moverte por la aplicación</value>
+  </data>
+  <data name="manual_menu_c" xml:space="preserve">
+    <value>- El menú de la izquierda reúne todas las pantallas. Se puede plegar con el botón de abajo.
+- El ícono del signo de pregunta, arriba a la derecha, abre una ayuda breve de la pantalla en la que estás.
+- Con el ícono del sol o la luna cambiás entre modo día y modo noche.
+- El selector de idioma cambia el idioma de la interfaz.
+- Con el ícono de la persona entrás a tu perfil, y con el de la flecha cerrás la sesión.
+- El logo de Falke te lleva siempre al panel.</value>
+  </data>
+  <data name="manual_roles_t" xml:space="preserve">
+    <value>Qué puedo hacer según mi rol</value>
+  </data>
+  <data name="manual_roles_c" xml:space="preserve">
+    <value>Las pantallas del menú dependen de tu rol, así que dos personas de la misma empresa pueden ver cosas distintas. Si te falta una pantalla, tu rol no incluye ese permiso.
+Quien administra la cuenta de tu empresa invita usuarios y cambia roles y estados desde "Usuarios".</value>
+  </data>
+  <data name="manual_instalar_t" xml:space="preserve">
+    <value>Instalar lo necesario en la PC</value>
+  </data>
+  <data name="manual_instalar_c" xml:space="preserve">
+    <value>Falke necesita dos programas en la PC donde se graba: el controlador Tobii Experience y el agente de Falke. Los dos se bajan de "Instalación" y se instalan una sola vez.
+Requisitos: Windows 10 u 11 de 64 bits y el Tobii Eye Tracker 5 conectado por USB.
+1. Descargá el .zip con "Descargar todo (.zip)".
+2. Instalá Tobii Experience y reiniciá la PC si lo pide.
+3. Conectá el eye tracker y completá su calibración.
+4. Ejecutá AgenteMirada.exe. Se instala solo y queda activo en cada inicio de Windows.</value>
+  </data>
+  <data name="manual_calibrar_t" xml:space="preserve">
+    <value>Calibrar el Tobii</value>
+  </data>
+  <data name="manual_calibrar_c" xml:space="preserve">
+    <value>En "Mis Tobiis" ves los eye trackers de tu empresa y las herramientas para prepararlos antes de grabar.
+- "Recalibrar Tobii" mejora la calibración del dispositivo.
+- "Calibrar pantalla" lo configura para tu monitor. Hacelo cuando cambies de monitor.
+- "Previsualizar mirada" muestra dónde registra la mirada el equipo. El punto tiene que acompañar tus ojos.</value>
+  </data>
+  <data name="manual_grabar_t" xml:space="preserve">
+    <value>Grabar una sesión</value>
+  </data>
+  <data name="manual_grabar_c" xml:space="preserve">
+    <value>En "Nueva grabación" registrás lo que mira el tester mientras usa el activo que evaluás.
+1. Elegí la categoría y el dispositivo, nombrá la sesión y cargá los datos anónimos del tester.
+2. Tocá "Continuar" y verificá que los puntos obligatorios estén en verde.
+3. Elegí la pantalla a grabar y tocá "Iniciar la grabación".
+4. Pasá a la aplicación que vas a evaluar y trabajá con normalidad. Si necesitás frenar, usá "Pausar".
+5. Tocá "Finalizar", revisá el video y tocá "Guardar".
+Con "Descartar" no se guarda nada. Con "Grabar otra parte" seguís la misma prueba.</value>
+  </data>
+  <data name="manual_categorias_t" xml:space="preserve">
+    <value>Categorías</value>
+  </data>
+  <data name="manual_categorias_c" xml:space="preserve">
+    <value>Una categoría representa un activo digital de tu empresa, como una app o un videojuego, y agrupa las sesiones grabadas sobre él. Necesitás una antes de grabar.
+- "Nueva categoría" abre el formulario de alta. Pedimos el nombre y el tipo de activo, más algunos campos propios de cada tipo.
+- "Ver sesiones" lleva a las sesiones grabadas de esa categoría.
+- Si eliminás una categoría que ya tiene sesiones, no se borra: queda desactivada. Con "Mostrar desactivadas" la volvés a ver.</value>
+  </data>
+  <data name="manual_analizar_t" xml:space="preserve">
+    <value>Ver y analizar una sesión</value>
+  </data>
+  <data name="manual_analizar_c" xml:space="preserve">
+    <value>"Visualizaciones" lista las sesiones grabadas. Al abrir una ves las métricas generales, el video con seguimiento, el mapa de calor, las zonas de interés y ciegas, la dispersión, la atención frente a la distracción y el recorrido.
+- "Filtros" busca por nombre, categoría y fechas.
+- "Ver detalle" abre cada gráfico en grande.
+- "Descargar reporte" genera un PDF. Elegís las secciones y el idioma, y confirmás con "Exportar reporte".</value>
+  </data>
+  <data name="manual_multiple_t" xml:space="preserve">
+    <value>Análisis múltiple</value>
+  </data>
+  <data name="manual_multiple_c" xml:space="preserve">
+    <value>Combina varias sesiones para promediar resultados y ver qué patrones se repiten entre testers. Necesitás al menos dos sesiones de la misma categoría.
+1. Elegí una sesión del listado. Las de otras categorías se deshabilitan.
+2. Sumá otra, o usá "Seleccionar todos los de esta categoría".
+3. Tocá "Generar análisis".
+4. Para excluir una sesión, desmarcala y tocá "Regenerar datos".</value>
+  </data>
+  <data name="manual_usuarios_t" xml:space="preserve">
+    <value>Invitar y gestionar usuarios</value>
+  </data>
+  <data name="manual_usuarios_c" xml:space="preserve">
+    <value>"Usuarios" lista a las personas de tu empresa con su rol y su estado. Si administrás la cuenta, desde ahí las invitás y las gestionás.
+1. Tocá "Invitar usuario" y completá los datos, incluido el correo.
+2. Enviá la invitación. La persona recibe un enlace para definir su contraseña y activar la cuenta.
+- "Reenviar invitación" manda un enlace nuevo a quien todavía no activó.
+- "Gestionar" cambia el estado o el rol de un usuario.
+Tu empresa siempre tiene que tener al menos un administrador, esté activo o pendiente de activar.</value>
+  </data>
+  <data name="manual_empresa_t" xml:space="preserve">
+    <value>Mi empresa</value>
+  </data>
+  <data name="manual_empresa_c" xml:space="preserve">
+    <value>Muestra los datos de tu empresa y los dispositivos que tiene en préstamo. Con "Editar contacto" podés actualizar el rubro, el domicilio y el teléfono.
+La razón social, el CUIT, el plan y la facturación los administra Pattern Blue. Si alguno cambió, avisales y lo actualizan.</value>
+  </data>
+  <data name="manual_dispositivos_t" xml:space="preserve">
+    <value>Dispositivos en préstamo</value>
+  </data>
+  <data name="manual_dispositivos_c" xml:space="preserve">
+    <value>El eye tracker no se compra: Pattern Blue lo presta a tu empresa y la cantidad de equipos depende del plan. El equipo de Pattern Blue lleva el inventario en "Dispositivos", entrega los equipos y registra las devoluciones. Si un equipo vuelve con fallas, pasa a mantenimiento.
+Tu empresa ve los equipos que tiene prestados en "Mi empresa".</value>
+  </data>
+  <data name="manual_perfil_t" xml:space="preserve">
+    <value>Tu perfil</value>
+  </data>
+  <data name="manual_perfil_c" xml:space="preserve">
+    <value>En "Mi perfil" podés cambiar tu nombre, tu apellido y el idioma de la interfaz. El correo es tu identificador de acceso y no se modifica desde ahí. Si necesitás cambiarlo, pedíselo a quien administra tu cuenta.
+Desde el perfil también llegás a "Cambiar mi contraseña".</value>
+  </data>
+  <data name="manual_clave_t" xml:space="preserve">
+    <value>Cambiar la contraseña</value>
+  </data>
+  <data name="manual_clave_c" xml:space="preserve">
+    <value>Escribí la contraseña actual y la nueva dos veces. La nueva necesita al menos 8 caracteres, con mayúscula, minúscula, número y un carácter especial.
+Al cambiarla se cierran las sesiones abiertas en otros equipos, y hay que volver a ingresar en ellos.</value>
+  </data>
+  <data name="manual_resena_t" xml:space="preserve">
+    <value>Dejar una reseña</value>
+  </data>
+  <data name="manual_resena_c" xml:space="preserve">
+    <value>En "Mi reseña" contás qué te parece Falke con un puntaje de 0 a 5 y un comentario. Cada usuario tiene una sola reseña y puede actualizarla cuando quiera.
+Elegís qué se muestra junto a ella: tu nombre, tu empresa, o nada y queda anónima. También decidís si aparece en la página de inicio. "Borrar mi reseña" la elimina de forma definitiva.</value>
+  </data>
+  <data name="manual_acceso_t" xml:space="preserve">
+    <value>Ingresar y recuperar el acceso</value>
+  </data>
+  <data name="manual_acceso_c" xml:space="preserve">
+    <value>Ingresás con tu correo y tu contraseña. Si todavía no activaste la cuenta, usá el enlace de la invitación que te llegó por correo.
+- Si olvidaste la contraseña, tocá "¿Olvidé mi contraseña?" en la pantalla de ingreso. Te llega un enlace que vence a las dos horas y se usa una sola vez.
+- Después de cinco intentos fallidos, la cuenta se bloquea temporalmente por seguridad.
+- Si tu cuenta fue dada de baja o tiene un bloqueo estricto, no se envía ningún enlace. Lo resuelve el administrador de tu empresa.</value>
+  </data>
+  <data name="manual_bitacora_t" xml:space="preserve">
+    <value>Bitácora</value>
+  </data>
+  <data name="manual_bitacora_c" xml:space="preserve">
+    <value>Registra las acciones relevantes del sistema: quién las hizo, cuándo, en qué módulo y con qué criticidad. Los registros no se pueden editar ni eliminar.
+Filtrá por fechas y horas, módulo, acción, usuario, empresa o criticidad, y recorré los resultados con "Anterior" y "Siguiente".</value>
+  </data>
+  <data name="manual_integridad_t" xml:space="preserve">
+    <value>Integridad de la base de datos</value>
+  </data>
+  <data name="manual_integridad_c" xml:space="preserve">
+    <value>Esta pantalla comprueba que los datos no hayan sido alterados, comparando los dígitos verificadores de cada registro (DVH) y de cada tabla (DVV). El sistema hace este control al iniciar sesión.
+Si hay inconsistencias, abrí "Ver detalle" para ver qué registros no coinciden. Recalcular toma como válidos los datos actuales, así que conviene hacerlo solo después de revisar qué cambió.
+Mientras existan inconsistencias, el resto de los usuarios no puede ingresar.</value>
+  </data>
+  <data name="manual_rolesperm_t" xml:space="preserve">
+    <value>Roles y permisos</value>
+  </data>
+  <data name="manual_rolesperm_c" xml:space="preserve">
+    <value>Un rol reúne grupos y permisos. Los grupos ordenan permisos y pueden contener otros grupos. Los permisos los define el sistema y desde "Roles" solo se combinan.
+- "Nuevo rol" y "Nuevo grupo" crean cada uno.
+- Al seleccionar un elemento ves qué incluye, sus permisos efectivos y en qué otros está incluido.</value>
+  </data>
+  <data name="manual_respaldos_t" xml:space="preserve">
+    <value>Respaldos</value>
+  </data>
+  <data name="manual_respaldos_c" xml:space="preserve">
+    <value>Son copias de seguridad de la base de datos y quedan guardadas en el servidor. "Generar respaldo" crea una en ese momento.
+Restaurar reemplaza toda la base por el estado de la copia, y lo cargado después se pierde. Al confirmar se cierran todas las sesiones, incluida la tuya. Después de restaurar, ingresá de nuevo y revisá la pantalla de integridad.</value>
+  </data>
+  <data name="manual_idiomas_t" xml:space="preserve">
+    <value>Idiomas y traducciones</value>
+  </data>
+  <data name="manual_idiomas_c" xml:space="preserve">
+    <value>Desde "Idiomas" se agregan idiomas, se editan traducciones y se habilita o deshabilita cada idioma en la aplicación. Una traducción que se edita queda marcada como manual.
+Con "Solo pendientes" ves los textos sin traducir. Si dejás una traducción vacía, queda pendiente y se muestra el texto base. Conservá marcadores como {0} y {1}.</value>
+  </data>
+  <data name="manual_empresas_t" xml:space="preserve">
+    <value>Empresas cliente</value>
+  </data>
+  <data name="manual_empresas_c" xml:space="preserve">
+    <value>Es la cartera de empresas que contrataron Falke, con su plan y su estado. La usa el equipo de Pattern Blue.
+- "Nueva empresa" registra a la empresa y a su administrador inicial, que recibe un correo para activar la cuenta.
+- Cambiar el estado de una empresa, o su razón social, CUIT o plan, requiere indicar un motivo y queda en la bitácora.</value>
+  </data>
+  <data name="manual_fmenu_t" xml:space="preserve">
+    <value>No veo una pantalla del menú</value>
+  </data>
+  <data name="manual_fmenu_c" xml:space="preserve">
+    <value>El menú muestra solo lo que tu rol permite. Pedile a quien administra tu cuenta que revise tu rol en "Usuarios".</value>
+  </data>
+  <data name="manual_fagente_t" xml:space="preserve">
+    <value>"Nueva grabación" dice que no encuentra el agente de Falke</value>
+  </data>
+  <data name="manual_fagente_c" xml:space="preserve">
+    <value>Verificá que el agente esté instalado y en ejecución. Si no lo está, ejecutá AgenteMirada.exe, que se descarga desde "Instalación". Después volvé a abrir "Nueva grabación", que lo comprueba de nuevo.</value>
+  </data>
+  <data name="manual_fpunto_t" xml:space="preserve">
+    <value>El punto de mirada no sigue mis ojos</value>
+  </data>
+  <data name="manual_fpunto_c" xml:space="preserve">
+    <value>Abrí "Mis Tobiis" y tocá "Recalibrar Tobii". Si cambiaste de monitor, tocá también "Calibrar pantalla". Después usá "Previsualizar mirada" para comprobarlo.</value>
+  </data>
+  <data name="manual_fcorreo_t" xml:space="preserve">
+    <value>Quiero cambiar mi correo</value>
+  </data>
+  <data name="manual_fcorreo_c" xml:space="preserve">
+    <value>El correo es tu identificador de acceso y no se cambia desde tu perfil. Pedile el cambio a quien administra tu cuenta.</value>
+  </data>
+  <data name="manual_folvide_t" xml:space="preserve">
+    <value>Olvidé mi contraseña</value>
+  </data>
+  <data name="manual_folvide_c" xml:space="preserve">
+    <value>En la pantalla de ingreso tocá "¿Olvidé mi contraseña?" y escribí el correo de tu cuenta. Si existe, te llega un enlace para definir una nueva. El enlace vence a las dos horas.</value>
+  </data>
+  <data name="manual_fbloqueada_t" xml:space="preserve">
+    <value>Mi cuenta quedó bloqueada</value>
+  </data>
+  <data name="manual_fbloqueada_c" xml:space="preserve">
+    <value>Pasa después de cinco intentos fallidos de ingreso y es temporal. Si no se levanta, quien administra tu empresa puede revisar el estado de tu cuenta desde "Usuarios", con "Gestionar".</value>
+  </data>
+  <data name="manual_fcategoria_t" xml:space="preserve">
+    <value>Eliminé una categoría y sigue apareciendo</value>
+  </data>
+  <data name="manual_fcategoria_c" xml:space="preserve">
+    <value>Si la categoría tenía sesiones grabadas, no se borra sino que queda desactivada. Activá "Mostrar desactivadas" en "Categorías" para verla.</value>
+  </data>
+  <data name="manual_fintegridad_t" xml:space="preserve">
+    <value>Nadie puede ingresar al sistema</value>
+  </data>
+  <data name="manual_fintegridad_c" xml:space="preserve">
+    <value>Puede ser que el control de integridad haya detectado datos modificados. Mientras existan inconsistencias, el resto de los usuarios no puede ingresar. Quien tenga acceso a la pantalla de integridad puede ver qué tabla y qué registros no coinciden.</value>
+  </data>
+  <data name="ayuda_ingresar" xml:space="preserve">
+    <value>Esta es la pantalla de ingreso a Falke.
+Ingresás con el correo y la contraseña de tu cuenta. Las cuentas se crean por invitación: si todavía no activaste la tuya, usá el enlace que te llegó por correo.
+- Con "Recordarme en este equipo" no tenés que ingresar de nuevo la próxima vez.
+- Con el ícono del ojo mostrás u ocultás la contraseña.
+- Con "¿Olvidé mi contraseña?" pedís un enlace para definir una nueva.
+Después de cinco intentos fallidos, la cuenta se bloquea temporalmente por seguridad.</value>
+  </data>
+  <data name="ayuda_recuperarclave" xml:space="preserve">
+    <value>Esta es la pantalla para recuperar tu contraseña.
+Escribí el correo con el que te dieron de alta y te enviamos un enlace para definir una nueva. El enlace vence a las dos horas y se usa una sola vez.
+Si tu cuenta fue dada de baja o tiene un bloqueo estricto, no se envía ningún enlace. Lo resuelve el administrador de tu empresa.
+Para recuperar el acceso:
+1. Escribí el correo de tu cuenta.
+2. Tocá "Enviarme el enlace".
+3. Abrí el correo y seguí el enlace para definir la contraseña nueva.</value>
+  </data>
+  <data name="ayuda_definirclave" xml:space="preserve">
+    <value>Esta es la pantalla para definir tu contraseña.
+La abrís desde el enlace que te llegó por correo, ya sea una invitación o una recuperación. Al guardarla, la cuenta queda activa.
+- La contraseña necesita al menos 8 caracteres, con mayúscula, minúscula, número y un carácter especial.
+- Tenés que escribirla dos veces y las dos tienen que coincidir.
+Si el enlace venció, pedí uno nuevo desde "Recuperar mi contraseña".</value>
+  </data>
+  <data name="contacto_titulo" xml:space="preserve">
+    <value>Contacto</value>
+  </data>
+  <data name="contacto_bajada" xml:space="preserve">
+    <value>Contanos qué necesitás y te respondemos por correo.</value>
+  </data>
+  <data name="contacto_motivo" xml:space="preserve">
+    <value>Motivo de la consulta</value>
+  </data>
+  <data name="contacto_motivo_contratar" xml:space="preserve">
+    <value>Quiero contratar Falke</value>
+  </data>
+  <data name="contacto_motivo_plan" xml:space="preserve">
+    <value>Consulta sobre un plan</value>
+  </data>
+  <data name="contacto_motivo_soporte" xml:space="preserve">
+    <value>Soporte técnico</value>
+  </data>
+  <data name="contacto_motivo_otro" xml:space="preserve">
+    <value>Otro tema</value>
+  </data>
+  <data name="contacto_nombre" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="contacto_apellido" xml:space="preserve">
+    <value>Apellido</value>
+  </data>
+  <data name="contacto_empresa" xml:space="preserve">
+    <value>Empresa (opcional)</value>
+  </data>
+  <data name="contacto_email" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
+  <data name="contacto_telefono" xml:space="preserve">
+    <value>Teléfono (opcional)</value>
+  </data>
+  <data name="contacto_mensaje" xml:space="preserve">
+    <value>Mensaje</value>
+  </data>
+  <data name="contacto_consentimiento" xml:space="preserve">
+    <value>Acepto que Pattern Blue use estos datos para responder mi consulta.</value>
+  </data>
+  <data name="contacto_enviar" xml:space="preserve">
+    <value>Enviar consulta</value>
+  </data>
+  <data name="contacto_exito" xml:space="preserve">
+    <value>Recibimos tu consulta. Te vamos a responder por correo.</value>
+  </data>
+  <data name="contacto_error_campos" xml:space="preserve">
+    <value>Completá nombre, apellido, correo y mensaje.</value>
+  </data>
+  <data name="contacto_error_email" xml:space="preserve">
+    <value>El correo no parece válido.</value>
+  </data>
+  <data name="contacto_error_consentimiento" xml:space="preserve">
+    <value>Para enviar la consulta tenés que aceptar el uso de tus datos.</value>
+  </data>
+  <data name="contacto_error_espera" xml:space="preserve">
+    <value>Ya enviaste una consulta hace un momento. Esperá unos segundos y probá de nuevo.</value>
+  </data>
+  <data name="contacto_error_envio" xml:space="preserve">
+    <value>No pudimos enviar la consulta. Probá de nuevo más tarde.</value>
+  </data>
+  <data name="contacto_otras_vias" xml:space="preserve">
+    <value>También podés escribir a contacto@patternblue.com.ar.</value>
+  </data>
+  <data name="contacto_escribinos" xml:space="preserve">
+    <value>Escribinos</value>
+  </data>
+  <data name="nav_menu" xml:space="preserve">
+    <value>Menú</value>
   </data>
 </root>
