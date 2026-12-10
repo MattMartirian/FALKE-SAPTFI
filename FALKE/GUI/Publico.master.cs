@@ -23,6 +23,7 @@ namespace GUI
             Marcar(navInicio, archivo, "Default.aspx");
             Marcar(navPlanes, archivo, "Planes.aspx");
             Marcar(navFaq, archivo, "Faq.aspx");
+            Marcar(navQuienes, archivo, "QuienesSomos.aspx");
         }
 
         private static void Marcar(HtmlAnchor link, string archivoActual, string archivoDelLink)

@@ -166,6 +166,95 @@
             flex: 1;
         }
 
+        .modelos-paginado
+        {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .modelos-paginado .fila
+        {
+            gap: 8px;
+        }
+
+        .importacion-panel
+        {
+            border: 1px solid var(--borde);
+            border-radius: var(--radio-lg);
+            padding: 18px;
+        }
+
+        .importacion-titulo
+        {
+            margin: 0 0 10px;
+            font-weight: 600;
+            font-size: 1.02rem;
+        }
+
+        .importacion-chips
+        {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .importacion-lista
+        {
+            max-height: min(440px, 55vh);
+            overflow: auto;
+        }
+
+        .importacion-lista thead th
+        {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: var(--superficie-2);
+        }
+
+        .ayuda-dato
+        {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            margin-left: 8px;
+            border: 1px solid var(--borde);
+            border-radius: var(--radio-full);
+            color: var(--texto-suave);
+            font-size: .72rem;
+            font-weight: 600;
+            cursor: help;
+        }
+
+        .ayuda-dato:hover,
+        .ayuda-dato:focus
+        {
+            border-color: var(--info);
+            color: var(--info);
+            outline: none;
+        }
+
+        .error-fila
+        {
+            margin-top: 2px;
+            font-size: .8rem;
+            color: var(--peligro);
+        }
+
+        .importacion-acciones
+        {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
         .tabla-modelos .entrada
         {
             min-width: 200px;
@@ -174,6 +263,128 @@
         .tabla-modelos td
         {
             white-space: nowrap;
+        }
+
+        .grilla-exportar
+        {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1px;
+            background: var(--borde);
+            border: 1px solid var(--borde);
+            border-radius: var(--radio-lg);
+            overflow: hidden;
+        }
+
+        .celda-exportar
+        {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 66px;
+            padding: 12px 14px;
+            background: var(--superficie);
+            cursor: pointer;
+            line-height: 1.3;
+        }
+
+        .celda-exportar:hover
+        {
+            background: var(--superficie-2);
+        }
+
+        .celda-exportar:has(input:checked),
+        .celda-exportar:has(input:checked):hover
+        {
+            background: var(--acento-suave);
+        }
+
+        .celda-exportar input
+        {
+            flex: none;
+        }
+
+        .celda-exportar .celda-nombre
+        {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .celda-vacia,
+        .celda-vacia:hover
+        {
+            cursor: default;
+            background: var(--fondo);
+        }
+
+        .exportar-lista
+        {
+            max-height: min(380px, 50vh);
+            overflow: auto;
+        }
+
+        .exportar-barra
+        {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .exportar-barra .texto-chico
+        {
+            margin-left: auto;
+        }
+
+        .exportar-archivo
+        {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exportar-archivo .entrada
+        {
+            flex: 1;
+        }
+
+        .tabla-importacion
+        {
+            table-layout: fixed;
+            width: 100%;
+        }
+
+        .fila-importar
+        {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .fila-importar input
+        {
+            margin-top: 3px;
+            flex: none;
+        }
+
+        .fila-importar input:disabled
+        {
+            cursor: not-allowed;
+        }
+
+        .tabla-importacion .error-fila
+        {
+            margin-left: 26px;
+        }
+
+        .tabla-importacion td
+        {
+            white-space: normal;
+            overflow-wrap: anywhere;
+            vertical-align: middle;
         }
     </style>
 </asp:Content>
@@ -387,7 +598,7 @@
 
     <asp:PlaceHolder ID="phModalModelos" runat="server">
     <div class="modal-fondo" id="modalModelos" role="dialog" aria-modal="true" aria-labelledby="modelosTitulo" hidden>
-        <div class="modal ancho">
+        <div id="divModalModelos" runat="server" class="modal ancho">
             <div class="modal-cabecera">
                 <div>
                     <h2 id="modelosTitulo">[[dispositivos_modelos_de_dispositivo]]</h2>
@@ -400,16 +611,146 @@
                 </button>
             </div>
             <div class="modal-cuerpo">
-                <asp:Panel ID="pnlAvisoModelos" runat="server" CssClass="aviso" Visible="false" role="status">
+                <asp:Panel ID="pnlAvisoModelos" runat="server" CssClass="aviso" Visible="false" role="status" ClientIDMode="Static">
                     <svg width="20" height="20" aria-hidden="true"><use href="#i-info" /></svg>
                     <p class="sin-margen"><asp:Literal ID="litAvisoModelos" runat="server" /></p>
                 </asp:Panel>
 
+                <asp:PlaceHolder ID="phImportarVista" runat="server" Visible="false">
+                    <div class="importacion-panel">
+                        <p class="importacion-titulo">[[modelo_import_titulo]]</p>
+                        <div class="importacion-chips"><asp:Literal ID="litResumenImport" runat="server" /></div>
+
+                        <asp:Panel ID="pnlPasoImport" runat="server" CssClass="aviso aviso-info" role="status">
+                            <svg width="20" height="20" aria-hidden="true"><use href="#i-info" /></svg>
+                            <p class="sin-margen"><asp:Literal ID="litPasoImport" runat="server" /></p>
+                        </asp:Panel>
+
+                        <asp:PlaceHolder ID="phBarraImport" runat="server">
+                            <div class="exportar-barra">
+                                <button type="button" class="btn btn-secundario btn-chico" id="btnImpTodos">[[modelo_export_todo]]</button>
+                                <button type="button" class="btn btn-secundario btn-chico" id="btnImpNinguno">[[modelo_export_nada]]</button>
+                                <span class="texto-chico texto-suave" id="contadorImport" runat="server" clientidmode="Static"></span>
+                            </div>
+                        </asp:PlaceHolder>
+
+                        <div class="tabla-scroll importacion-lista">
+                            <table class="tabla tabla-importacion">
+                                <caption class="solo-lectores">[[modelo_import_titulo]]</caption>
+                                <colgroup>
+                                    <col style="width: 48%" />
+                                    <col style="width: 16%" />
+                                    <col style="width: 18%" />
+                                    <col style="width: 18%" />
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">[[dispositivos_nombre]]</th>
+                                        <th scope="col">[[modelo_import_col_archivo]]</th>
+                                        <th scope="col">[[modelo_import_col_plataforma]]</th>
+                                        <th scope="col">[[modelo_import_col_resultado]]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <asp:Repeater ID="rptImportacion" runat="server">
+                                        <ItemTemplate>
+                                            <tr>
+                                                <td>
+                                                    <label class="fila-importar">
+                                                        <asp:CheckBox ID="chkImportar" runat="server" Enabled='<%# EsNuevo(Container.DataItem) %>' Checked='<%# EsNuevo(Container.DataItem) %>' />
+                                                        <span><%# NombreFila(Container.DataItem) %></span>
+                                                    </label>
+                                                    <asp:HiddenField ID="hfNombreImp" runat="server" Value='<%# Eval("Nombre") %>' />
+                                                    <%# ErrorDebajo(Container.DataItem) %>
+                                                </td>
+                                                <td><%# BadgeArchivo(Container.DataItem) %></td>
+                                                <td><%# BadgePlataforma(Container.DataItem) %></td>
+                                                <td><span class="badge <%#: ClaseResultado(Container.DataItem) %>"><%#: TextoResultado(Container.DataItem) %></span><%# AyudaDetalle(Container.DataItem) %></td>
+                                            </tr>
+                                        </ItemTemplate>
+                                    </asp:Repeater>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="importacion-acciones">
+                            <asp:Button ID="btnDescartarImport" runat="server" CssClass="btn btn-secundario" Text="[[modelo_import_cancelar]]" OnClick="btnDescartarImport_Click" CausesValidation="false" />
+                            <asp:Button ID="btnConfirmarImport" runat="server" CssClass="btn btn-primario" OnClick="btnConfirmarImport_Click" CausesValidation="false" />
+                        </div>
+                    </div>
+                </asp:PlaceHolder>
+
+                <asp:PlaceHolder ID="phExportar" runat="server" Visible="false">
+                    <div class="importacion-panel">
+                        <p class="importacion-titulo">[[modelo_export_titulo]]</p>
+                        <p class="texto-chico texto-suave">[[modelo_export_ayuda]]</p>
+
+                        <div class="exportar-barra">
+                            <asp:Button ID="btnExpTodos" runat="server" CssClass="btn btn-secundario btn-chico" Text="[[modelo_export_todo]]" OnClick="btnExpTodos_Click" CausesValidation="false" />
+                            <asp:Button ID="btnExpNinguno" runat="server" CssClass="btn btn-secundario btn-chico" Text="[[modelo_export_nada]]" OnClick="btnExpNinguno_Click" CausesValidation="false" />
+                            <span class="texto-chico texto-suave" id="contadorExport" runat="server" clientidmode="Static"></span>
+                        </div>
+
+                        <div class="exportar-lista">
+                            <asp:Repeater ID="rptExportar" runat="server">
+                                <HeaderTemplate><div class="grilla-exportar"></HeaderTemplate>
+                                <ItemTemplate>
+                                    <asp:PlaceHolder runat="server" Visible='<%# (int)Eval("IdModelo") > 0 %>'>
+                                        <label class="celda-exportar">
+                                            <asp:CheckBox ID="chkModelo" runat="server" Checked="true" />
+                                            <span class="celda-nombre"><%#: Eval("Nombre") %></span>
+                                            <asp:HiddenField ID="hfIdModelo" runat="server" Value='<%# Eval("IdModelo") %>' />
+                                        </label>
+                                    </asp:PlaceHolder>
+                                    <asp:PlaceHolder runat="server" Visible='<%# (int)Eval("IdModelo") == 0 %>'>
+                                        <div class="celda-exportar celda-vacia" aria-hidden="true"></div>
+                                    </asp:PlaceHolder>
+                                </ItemTemplate>
+                                <FooterTemplate></div></FooterTemplate>
+                            </asp:Repeater>
+                        </div>
+
+                        <asp:PlaceHolder ID="phPaginadoExportar" runat="server" Visible="false">
+                            <div class="modelos-paginado">
+                                <span class="texto-chico texto-suave"><asp:Literal ID="litPaginaExportar" runat="server" /></span>
+                                <div class="fila">
+                                    <asp:Button ID="btnExpAnterior" runat="server" CssClass="btn btn-fantasma btn-chico" Text="[[bitacora_anterior]]" OnClick="btnExpAnterior_Click" CausesValidation="false" />
+                                    <asp:Button ID="btnExpSiguiente" runat="server" CssClass="btn btn-fantasma btn-chico" Text="[[bitacora_siguiente]]" OnClick="btnExpSiguiente_Click" CausesValidation="false" />
+                                </div>
+                            </div>
+                        </asp:PlaceHolder>
+
+                        <div class="campo mt-16">
+                            <label for="txtNombreArchivo">[[modelo_export_nombre_archivo]]</label>
+                            <div class="exportar-archivo">
+                                <asp:TextBox ID="txtNombreArchivo" runat="server" CssClass="entrada" MaxLength="80" ClientIDMode="Static" />
+                                <span class="texto-suave">.xml</span>
+                            </div>
+                        </div>
+
+                        <div class="importacion-acciones">
+                            <asp:Button ID="btnCancelarExport" runat="server" CssClass="btn btn-secundario" Text="[[categorias_cancelar]]" OnClick="btnCancelarExport_Click" CausesValidation="false" />
+                            <asp:Button ID="btnAceptarExport" runat="server" CssClass="btn btn-primario" Text="[[modelo_export_aceptar]]" OnClick="btnAceptarExport_Click" CausesValidation="false" ClientIDMode="Static" />
+                        </div>
+                    </div>
+                </asp:PlaceHolder>
+
+                <asp:PlaceHolder ID="phGestionModelos" runat="server">
                 <div class="campo">
                     <label for="txtNuevoModelo">[[dispositivos_agregar_un_modelo]]</label>
                     <div class="agregar-modelo">
                         <asp:TextBox ID="txtNuevoModelo" runat="server" CssClass="entrada" MaxLength="50" placeholder="Tobii Eye Tracker 5" ClientIDMode="Static" />
                         <asp:Button ID="btnAgregarModelo" runat="server" CssClass="btn btn-primario" Text="[[comun_agregar]]" OnClick="btnAgregarModelo_Click" CausesValidation="false" ClientIDMode="Static" />
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label>[[modelo_catalogo_xml]]</label>
+                    <div class="fila">
+                        <asp:Button ID="btnExportarModelos" runat="server" CssClass="btn btn-secundario" Text="[[modelo_exportar]]" OnClick="btnExportarModelos_Click" CausesValidation="false" ClientIDMode="Static" />
+                        <button type="button" class="btn btn-secundario" id="btnElegirXml">[[modelo_importar]]</button>
+                        <asp:FileUpload ID="fuModelos" runat="server" CssClass="solo-lectores" accept=".xml,application/xml,text/xml" ClientIDMode="Static" />
+                        <asp:Button ID="btnAnalizarModelos" runat="server" style="display:none" Text="[[modelo_importar]]" OnClick="btnAnalizarModelos_Click" CausesValidation="false" ClientIDMode="Static" />
                     </div>
                 </div>
 
@@ -445,8 +786,18 @@
                         </tbody>
                     </table>
                 </div>
+                <asp:PlaceHolder ID="phPaginadoModelos" runat="server" Visible="false">
+                    <div class="modelos-paginado">
+                        <span class="texto-chico texto-suave"><asp:Literal ID="litPaginaModelos" runat="server" /></span>
+                        <div class="fila">
+                            <asp:Button ID="btnModAnterior" runat="server" CssClass="btn btn-fantasma btn-chico" Text="[[bitacora_anterior]]" OnClick="btnModAnterior_Click" CausesValidation="false" />
+                            <asp:Button ID="btnModSiguiente" runat="server" CssClass="btn btn-fantasma btn-chico" Text="[[bitacora_siguiente]]" OnClick="btnModSiguiente_Click" CausesValidation="false" />
+                        </div>
+                    </div>
+                </asp:PlaceHolder>
                 <asp:PlaceHolder ID="phSinModelos" runat="server" Visible="false">
                     <p class="texto-chico texto-suave mt-8 sin-margen">[[dispositivos_todavia_no_hay_modelos_agrega_el]]</p>
+                </asp:PlaceHolder>
                 </asp:PlaceHolder>
             </div>
             <div class="modal-pie">
@@ -674,10 +1025,107 @@
 
                 e.preventDefault();
 
+                if (e.target.id === "txtNombreArchivo") {
+                    var aceptar = porId("btnAceptarExport");
+                    if (aceptar) aceptar.click();
+                    return;
+                }
+
                 var fila = e.target.closest("tr");
                 var accion = fila ? fila.querySelector("[data-guardar]") : porId("btnAgregarModelo");
                 if (accion) accion.click();
             });
+
+            document.addEventListener("click", function (e) {
+                var boton = e.target.closest ? e.target.closest("#btnElegirXml") : null;
+                if (!boton) return;
+
+                var archivo = porId("fuModelos");
+                if (archivo) archivo.click();
+            });
+
+            document.addEventListener("change", function (e) {
+                if (!e.target || e.target.id !== "fuModelos" || !e.target.files || e.target.files.length === 0) return;
+
+                var analizar = porId("btnAnalizarModelos");
+                if (analizar) analizar.click();
+            });
+
+            // Exportar e importar modelos: seleccionar todo / nada y contador. Al aceptar la exportación se espera la descarga para volver a la lista.
+            (function () {
+                var SELECTORES = {
+                    exportar: { casillas: ".grilla-exportar input[type=checkbox]", contador: "contadorExport" },
+                    importar: { casillas: ".tabla-importacion input[type=checkbox]:not(:disabled)", contador: "contadorImport" }
+                };
+
+                function actualizar(grupo) {
+                    var contador = porId(grupo.contador);
+                    if (!contador) return;
+
+                    var todas = document.querySelectorAll(grupo.casillas), marcadas = 0;
+                    for (var i = 0; i < todas.length; i++) if (todas[i].checked) marcadas++;
+
+                    // En exportar la lista va por hojas: se suman los marcados de las otras hojas y el total de modelos.
+                    var fuera = parseInt(contador.getAttribute("data-fuera") || "0", 10);
+                    var total = contador.hasAttribute("data-total") ? parseInt(contador.getAttribute("data-total"), 10) : todas.length;
+
+                    var plantilla = contador.getAttribute("data-plantilla") || "{0} / {1}";
+                    contador.textContent = plantilla.replace("{0}", marcadas + fuera).replace("{1}", total);
+                }
+
+                function marcarTodas(grupo, valor) {
+                    var todas = document.querySelectorAll(grupo.casillas);
+                    for (var i = 0; i < todas.length; i++) todas[i].checked = valor;
+                    actualizar(grupo);
+                }
+
+                document.addEventListener("click", function (e) {
+                    var objetivo = e.target.closest ? e.target.closest("button, input") : null;
+                    if (!objetivo) return;
+
+                    if (objetivo.id === "btnImpTodos") marcarTodas(SELECTORES.importar, true);
+                    else if (objetivo.id === "btnImpNinguno") marcarTodas(SELECTORES.importar, false);
+                    else if (objetivo.id === "btnAceptarExport") esperarDescarga();
+                });
+
+                document.addEventListener("change", function (e) {
+                    if (!e.target || e.target.type !== "checkbox" || !e.target.closest) return;
+
+                    if (e.target.closest(".grilla-exportar")) actualizar(SELECTORES.exportar);
+                    else if (e.target.closest(".tabla-importacion")) actualizar(SELECTORES.importar);
+                });
+
+                // La descarga no recarga la pantalla: cuando el servidor deja su marca, se vuelve a la lista de modelos.
+                function esperarDescarga() {
+                    var intentos = 0;
+                    var reloj = setInterval(function () {
+                        intentos++;
+
+                        if (document.cookie.indexOf("falke_descarga=1") >= 0) {
+                            clearInterval(reloj);
+                            document.cookie = "falke_descarga=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+                            window.location.replace("Dispositivos.aspx?modelos=1");
+                        }
+                        else if (intentos > 200) clearInterval(reloj);
+                    }, 300);
+                }
+
+                window.addEventListener("load", function () {
+                    actualizar(SELECTORES.exportar);
+                    actualizar(SELECTORES.importar);
+                });
+            })();
+
+            // El aviso del modal de modelos es de la acción que acaba de pasar: al cerrar la ventana se oculta.
+            (function () {
+                var modal = porId("modalModelos");
+                if (!modal || !window.MutationObserver) return;
+
+                new MutationObserver(function () {
+                    var aviso = porId("pnlAvisoModelos");
+                    if (modal.hidden && aviso) aviso.hidden = true;
+                }).observe(modal, { attributes: true, attributeFilter: ["hidden"] });
+            })();
 
             window.addEventListener("load", function () {
                 var abierto = document.querySelector(".fila-detalle .acordeon-panel.abierto");

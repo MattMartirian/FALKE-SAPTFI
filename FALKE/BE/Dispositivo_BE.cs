@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace BE
 {
@@ -48,6 +49,45 @@ namespace BE
         public bool Abierto
         {
             get { return !FechaDevolucion.HasValue; }
+        }
+    }
+
+    public enum ResultadoImportacionModelo
+    {
+        Nuevo,
+        SinCambios,
+        Advertencia,
+        Error
+    }
+
+    [Serializable]
+    public class LineaImportacionModelo_BE
+    {
+        public string Nombre { get; set; }
+        public bool Activo { get; set; }
+        public ResultadoImportacionModelo Resultado { get; set; }
+        public string ClaveMensaje { get; set; }
+        public object ParametroMensaje { get; set; }
+
+        // Estado que hay hoy en la plataforma (null si el modelo no existe), para mostrarlo en la vista previa.
+        public bool? ActivoPlataforma { get; set; }
+    }
+
+    [Serializable]
+    public class ImportacionModelos_BE
+    {
+        public List<LineaImportacionModelo_BE> Lineas { get; set; } = new List<LineaImportacionModelo_BE>();
+
+        public int Nuevos { get { return Contar(ResultadoImportacionModelo.Nuevo); } }
+        public int SinCambios { get { return Contar(ResultadoImportacionModelo.SinCambios); } }
+        public int Advertencias { get { return Contar(ResultadoImportacionModelo.Advertencia); } }
+        public int Errores { get { return Contar(ResultadoImportacionModelo.Error); } }
+
+        private int Contar(ResultadoImportacionModelo resultado)
+        {
+            int n = 0;
+            foreach (LineaImportacionModelo_BE l in Lineas) if (l.Resultado == resultado) n++;
+            return n;
         }
     }
 }

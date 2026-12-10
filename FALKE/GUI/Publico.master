@@ -44,6 +44,7 @@
                     <a id="navInicio" runat="server" href="~/Default.aspx" data-i18n="nav.inicio">[[default_inicio]]</a>
                     <a id="navPlanes" runat="server" href="~/Planes.aspx" data-i18n="nav.planes">[[planes_planes]]</a>
                     <a id="navFaq" runat="server" href="~/Faq.aspx" data-i18n="nav.faq">[[faq_preguntas_frecuentes]]</a>
+                    <a id="navQuienes" runat="server" href="~/QuienesSomos.aspx" data-i18n="nav.quienes">[[nav_quienes_somos]]</a>
                     <a id="navPanel" runat="server" href="~/Panel.aspx" data-i18n="nav.panel">[[publico_panel]]</a>
                 </nav>
 
@@ -93,6 +94,15 @@
                             <li><a href="<%: ResolveUrl("~/Planes.aspx") %>" data-i18n="nav.planes">[[planes_planes]]</a></li>
                             <li><a href="<%: ResolveUrl("~/Faq.aspx") %>" data-i18n="nav.faq">[[faq_preguntas_frecuentes]]</a></li>
                             <li><a href="<%: ResolveUrl("~/Registro.aspx") %>" data-i18n="pie.comoContratar">[[publico_como_se_contrata]]</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="pie-col">
+                        <h4>[[pie_empresa]]</h4>
+                        <ul>
+                            <li><a href="<%: ResolveUrl("~/QuienesSomos.aspx") %>">[[nav_quienes_somos]]</a></li>
+                            <li><a href="<%: ResolveUrl("~/Terminos.aspx") %>">[[nav_terminos]]</a></li>
+                            <li><a href="<%: ResolveUrl("~/Privacidad.aspx") %>">[[nav_privacidad]]</a></li>
                         </ul>
                     </div>
 

@@ -1795,3 +1795,56 @@ html[data-tema="noche"] .chip[aria-pressed="true"]
     line-height: 1.5;
     padding-left: 2px;
 }
+
+/* Paginas institucionales */
+.doc-institucional
+{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 0 72px;
+}
+
+.doc-cabecera
+{
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--borde, rgba(128, 128, 128, .25));
+}
+
+.doc-cabecera p
+{
+    color: var(--texto-suave);
+    max-width: 60ch;
+    margin: 0 0 10px;
+}
+
+.doc-fecha
+{
+    font-size: .85rem;
+    color: var(--texto-suave);
+}
+
+.doc-institucional h2
+{
+    font-size: 1.15rem;
+    margin: 32px 0 10px;
+}
+
+.doc-institucional p
+{
+    line-height: 1.65;
+    margin: 0 0 12px;
+}
+
+.doc-institucional ul
+{
+    list-style: disc;
+    padding-left: 22px;
+    margin: 0 0 14px;
+}
+
+.doc-institucional li
+{
+    line-height: 1.6;
+    margin-bottom: 7px;
+}

@@ -39,6 +39,8 @@ namespace TLL
         public const string MODELO_MODIFICACION = "bitacora_ev_modelo_modificacion";
         public const string MODELO_BAJA = "bitacora_ev_modelo_baja";
         public const string MODELO_REACTIVADO = "bitacora_ev_modelo_reactivado";
+        public const string MODELO_EXPORTACION = "bitacora_ev_modelo_exportacion";
+        public const string MODELO_IMPORTACION = "bitacora_ev_modelo_importacion";
         public const string DISPOSITIVO_ALTA = "bitacora_ev_dispositivo_alta";
         public const string DISPOSITIVO_MODIFICACION = "bitacora_ev_dispositivo_modificacion";
         public const string DISPOSITIVO_PRESTAMO = "bitacora_ev_dispositivo_prestamo";

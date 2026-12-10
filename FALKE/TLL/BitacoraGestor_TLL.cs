@@ -60,7 +60,7 @@ namespace TLL
 
         private static readonly HashSet<string> EVENTOS_ALTA = new HashSet<string>
         {
-            EventosBitacora_TLL.USUARIO_ALTA, EventosBitacora_TLL.EMPRESA_ALTA, EventosBitacora_TLL.CATEGORIA_ALTA, EventosBitacora_TLL.MODELO_ALTA,
+            EventosBitacora_TLL.USUARIO_ALTA, EventosBitacora_TLL.EMPRESA_ALTA, EventosBitacora_TLL.CATEGORIA_ALTA, EventosBitacora_TLL.MODELO_ALTA, EventosBitacora_TLL.MODELO_IMPORTACION,
             EventosBitacora_TLL.DISPOSITIVO_ALTA, EventosBitacora_TLL.ROL_ALTA, EventosBitacora_TLL.IDIOMA_ALTA, EventosBitacora_TLL.RESENA_ALTA
         };
 

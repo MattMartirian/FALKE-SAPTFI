@@ -994,7 +994,7 @@
     <value>Um dispositivo baixado não pode ser emprestado nem modificado. O histórico é mantido.</value>
   </data>
   <data name="dispositivos_un_modelo_no_se_borra_al" xml:space="preserve">
-    <value>Um modelo nunca é excluído: ao ser baixado, deixa de ser oferecido para novos dispositivos, e os que já o têm continuam com ele.</value>
+    <value>Ao desativar um modelo, ele deixa de ser oferecido para cadastrar novos dispositivos.</value>
   </data>
   <data name="dispositivos_ver_detalle" xml:space="preserve">
     <value>Ver detalhes</value>
@@ -4862,7 +4862,8 @@ Para cadastrar uma empresa:
   <data name="ayuda_dispositivos" xml:space="preserve">
     <value>Esta é a tela de dispositivos.
 É o inventário de eye trackers e indica a qual empresa cada um está emprestado. Daqui você cadastra equipamentos, empresta, registra devoluções e dá baixa nos que não são mais usados.
-- Com "Modelos" você administra os modelos de dispositivo. Um modelo não é apagado: ao dar baixa, deixa de ser oferecido para equipamentos novos.
+- Com "Modelos" você administra os modelos de dispositivo. Ao desativar um modelo, ele deixa de ser oferecido para cadastrar novos dispositivos.
+- Dentro de "Modelos" você pode exportar o catálogo para um arquivo XML, escolhendo quais modelos incluir, ou importar um. A importação mostra uma prévia e só cria os modelos que faltam. Os que já existem não são modificados.
 - Com "Adicionar dispositivo" você incorpora um equipamento ao inventário como disponível. O número de série é o de fábrica e não é alterado depois.
 - Com "Atribuir a uma empresa" você empresta um dispositivo disponível a uma empresa ativa.
 - Com "Registrar devolução" você encerra o empréstimo. Se o equipamento volta com falhas, marque-o para enviar à manutenção.
@@ -5067,6 +5068,7 @@ Sua avaliação tem uma nota, um comentário e as opções de quais dos seus dad
 - Com "Meu nome e sobrenome" e "Minha empresa" você escolhe o que aparece junto à sua avaliação. Se não marcar nenhum, ela aparece como anônima, mas continua sendo usada para estatísticas.
 - Com "Mostrar minha avaliação na página inicial" você decide se ela aparece lá. Se desmarcar, ela fica salva, mas oculta.
 - O botão diz "Publicar" na primeira vez e "Atualizar" quando você já tem uma avaliação publicada.
+- Com "Excluir minha avaliação" você a remove definitivamente e ela deixa de contar na média. Depois você pode publicar uma nova.
 Para deixar sua avaliação:
 1. Escolha a nota com as estrelas.
 2. Escreva seu comentário.
@@ -5129,5 +5131,434 @@ Para deixar sua avaliação:
   </data>
   <data name="bitacora_ev_resena_baja" xml:space="preserve">
     <value>Avaliação excluída</value>
+  </data>
+  <data name="modelo_catalogo_xml" xml:space="preserve">
+    <value>Catálogo em XML</value>
+  </data>
+  <data name="modelo_exportar" xml:space="preserve">
+    <value>Exportar XML</value>
+  </data>
+  <data name="modelo_importar" xml:space="preserve">
+    <value>Importar XML</value>
+  </data>
+  <data name="modelo_import_titulo" xml:space="preserve">
+    <value>Prévia da importação</value>
+  </data>
+  <data name="modelo_import_resumen" xml:space="preserve">
+    <value>{0} novos, {1} sem alterações, {2} com aviso, {3} com erro.</value>
+  </data>
+  <data name="modelo_import_col_resultado" xml:space="preserve">
+    <value>Resultado</value>
+  </data>
+  <data name="modelo_import_col_detalle" xml:space="preserve">
+    <value>Detalhe</value>
+  </data>
+  <data name="modelo_import_nuevo" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="modelo_import_sin_cambios" xml:space="preserve">
+    <value>Sem alterações</value>
+  </data>
+  <data name="modelo_import_advertencia" xml:space="preserve">
+    <value>Aviso</value>
+  </data>
+  <data name="modelo_import_error" xml:space="preserve">
+    <value>Erro</value>
+  </data>
+  <data name="modelo_import_confirmar" xml:space="preserve">
+    <value>Importar {0} modelos novos</value>
+  </data>
+  <data name="modelo_import_descartar" xml:space="preserve">
+    <value>Descartar</value>
+  </data>
+  <data name="modelo_import_aplicado" xml:space="preserve">
+    <value>Foram importados {0} modelos novos.</value>
+  </data>
+  <data name="modelo_import_con_errores" xml:space="preserve">
+    <value>O arquivo tem erros e nada foi importado. Corrija-o e carregue novamente.</value>
+  </data>
+  <data name="modelo_import_nada" xml:space="preserve">
+    <value>Não há modelos novos para importar.</value>
+  </data>
+  <data name="modelo_import_sin_pendiente" xml:space="preserve">
+    <value>Não há importação pendente. Carregue o arquivo novamente.</value>
+  </data>
+  <data name="modelo_import_archivo_vacio" xml:space="preserve">
+    <value>Escolha um arquivo XML.</value>
+  </data>
+  <data name="modelo_xml_grande" xml:space="preserve">
+    <value>O arquivo ultrapassa {0} KB.</value>
+  </data>
+  <data name="modelo_xml_invalido" xml:space="preserve">
+    <value>O arquivo não é um XML válido para este catálogo (linha {0}).</value>
+  </data>
+  <data name="modelo_import_repetido" xml:space="preserve">
+    <value>O nome está repetido no arquivo.</value>
+  </data>
+  <data name="modelo_import_base_activo" xml:space="preserve">
+    <value>Na plataforma está ativo e continua assim.</value>
+  </data>
+  <data name="modelo_import_base_de_baja" xml:space="preserve">
+    <value>Na plataforma está desativado e continua assim.</value>
+  </data>
+  <data name="bitacora_ev_modelo_exportacion" xml:space="preserve">
+    <value>Exportação de modelos de dispositivo</value>
+  </data>
+  <data name="bitacora_ev_modelo_importacion" xml:space="preserve">
+    <value>Importação de modelos de dispositivo</value>
+  </data>
+  <data name="modelo_import_cancelar" xml:space="preserve">
+    <value>Cancelar importação</value>
+  </data>
+  <data name="modelo_chip_nuevos" xml:space="preserve">
+    <value>{0} novos</value>
+  </data>
+  <data name="modelo_chip_sin_cambios" xml:space="preserve">
+    <value>{0} sem alterações</value>
+  </data>
+  <data name="modelo_chip_advertencias" xml:space="preserve">
+    <value>{0} com aviso</value>
+  </data>
+  <data name="modelo_chip_errores" xml:space="preserve">
+    <value>{0} com erro</value>
+  </data>
+  <data name="modelo_import_paso_errores" xml:space="preserve">
+    <value>O arquivo tem {0} linha(s) com erro e não pode ser importado. Corrija o arquivo e carregue novamente, ou cancele.</value>
+  </data>
+  <data name="modelo_import_paso_confirmar" xml:space="preserve">
+    <value>Tudo certo. Marque os modelos novos que deseja importar e confirme. Os que já existem não são modificados.</value>
+  </data>
+  <data name="modelo_import_paso_nada" xml:space="preserve">
+    <value>Não há modelos novos para importar: tudo do arquivo já existe na plataforma.</value>
+  </data>
+  <data name="modelo_import_ya_existe" xml:space="preserve">
+    <value>Já existe.</value>
+  </data>
+  <data name="modelo_import_ya_existe_como" xml:space="preserve">
+    <value>Já existe com o nome {0} e não é modificado.</value>
+  </data>
+  <data name="modelo_import_col_archivo" xml:space="preserve">
+    <value>No arquivo</value>
+  </data>
+  <data name="modelo_import_col_plataforma" xml:space="preserve">
+    <value>Na plataforma</value>
+  </data>
+  <data name="modelo_import_activo" xml:space="preserve">
+    <value>Ativo</value>
+  </data>
+  <data name="modelo_import_de_baja" xml:space="preserve">
+    <value>Desativado</value>
+  </data>
+  <data name="modelo_import_no_existe" xml:space="preserve">
+    <value>Não existe</value>
+  </data>
+  <data name="modelo_import_sin_nombre" xml:space="preserve">
+    <value>(sem nome)</value>
+  </data>
+  <data name="modelo_export_titulo" xml:space="preserve">
+    <value>Exportar modelos</value>
+  </data>
+  <data name="modelo_export_ayuda" xml:space="preserve">
+    <value>Escolha os modelos que deseja incluir no arquivo.</value>
+  </data>
+  <data name="modelo_export_todo" xml:space="preserve">
+    <value>Selecionar tudo</value>
+  </data>
+  <data name="modelo_export_nada" xml:space="preserve">
+    <value>Desmarcar tudo</value>
+  </data>
+  <data name="modelo_export_contador" xml:space="preserve">
+    <value>{0} de {1} selecionados</value>
+  </data>
+  <data name="modelo_export_nombre_archivo" xml:space="preserve">
+    <value>Nome do arquivo</value>
+  </data>
+  <data name="modelo_export_aceptar" xml:space="preserve">
+    <value>Aceitar</value>
+  </data>
+  <data name="modelo_export_ninguno" xml:space="preserve">
+    <value>Escolha pelo menos um modelo para exportar.</value>
+  </data>
+  <data name="modelo_import_confirmar_sel" xml:space="preserve">
+    <value>Importar selecionados</value>
+  </data>
+  <data name="modelo_import_ninguno" xml:space="preserve">
+    <value>Marque pelo menos um modelo novo para importar.</value>
+  </data>
+  <data name="nav_quienes_somos" xml:space="preserve">
+    <value>Quem somos</value>
+  </data>
+  <data name="pie_empresa" xml:space="preserve">
+    <value>Empresa</value>
+  </data>
+  <data name="nav_terminos" xml:space="preserve">
+    <value>Termos e condições</value>
+  </data>
+  <data name="nav_privacidad" xml:space="preserve">
+    <value>Política de privacidade</value>
+  </data>
+  <data name="inst_actualizado" xml:space="preserve">
+    <value>Última atualização: 9 de dezembro de 2026</value>
+  </data>
+  <data name="inst_quienes_titulo" xml:space="preserve">
+    <value>Quem somos</value>
+  </data>
+  <data name="inst_quienes_bajada" xml:space="preserve">
+    <value>A Pattern Blue é a empresa por trás da Falke, um serviço de análise comportamental biométrica pensado para organizações de médio porte.</value>
+  </data>
+  <data name="inst_quienes_01" xml:space="preserve">
+    <value>O que fazemos</value>
+  </data>
+  <data name="inst_quienes_02" xml:space="preserve">
+    <value>A Falke mostra o que as pessoas realmente olham quando usam um produto digital. Registramos o olhar dos testers com um dispositivo de rastreamento ocular enquanto interagem com um software, um site, um aplicativo móvel, um jogo ou uma peça publicitária, e o sincronizamos com a gravação da tela.</value>
+  </data>
+  <data name="inst_quienes_03" xml:space="preserve">
+    <value>Com essas informações a plataforma gera mapas de calor, zonas de interesse e zonas cegas, percursos visuais e métricas de fixação, para que as equipes de design, marketing e produto decidam com evidências.</value>
+  </data>
+  <data name="inst_quienes_04" xml:space="preserve">
+    <value>Por que Falke</value>
+  </data>
+  <data name="inst_quienes_05" xml:space="preserve">
+    <value>Falke é uma palavra alemã que significa falcão, uma ave conhecida pela visão precisa. O nome resume a ideia do serviço: ver o que as ferramentas convencionais não conseguem perceber. Nossa promessa é descobrir o que seus usuários realmente observam.</value>
+  </data>
+  <data name="inst_quienes_06" xml:space="preserve">
+    <value>Missão</value>
+  </data>
+  <data name="inst_quienes_07" xml:space="preserve">
+    <value>Aproximar a compreensão do comportamento humano das organizações que desenham o mundo digital, colocando dados biométricos de precisão profissional ao alcance de quem precisa deles para tomar melhores decisões.</value>
+  </data>
+  <data name="inst_quienes_08" xml:space="preserve">
+    <value>Visão</value>
+  </data>
+  <data name="inst_quienes_09" xml:space="preserve">
+    <value>Consolidar-nos como a plataforma de referência em análise comportamental biométrica no mercado de língua espanhola, combinando dados de precisão profissional com um modelo de acesso razoável para organizações de médio porte.</value>
+  </data>
+  <data name="inst_quienes_10" xml:space="preserve">
+    <value>Nossos valores</value>
+  </data>
+  <data name="inst_quienes_11" xml:space="preserve">
+    <value>Precisão: medimos com rigor e mostramos os dados como são.</value>
+  </data>
+  <data name="inst_quienes_12" xml:space="preserve">
+    <value>Objetividade: as conclusões vêm das evidências, não das opiniões.</value>
+  </data>
+  <data name="inst_quienes_13" xml:space="preserve">
+    <value>Excelência: cuidamos de cada detalhe do serviço e da plataforma.</value>
+  </data>
+  <data name="inst_quienes_14" xml:space="preserve">
+    <value>Acessibilidade técnica: não é preciso ser especialista em biometria para entender os resultados.</value>
+  </data>
+  <data name="inst_quienes_15" xml:space="preserve">
+    <value>Para quem trabalhamos</value>
+  </data>
+  <data name="inst_quienes_16" xml:space="preserve">
+    <value>Para empresas e equipes que desenvolvem ativos digitais, como software, sites, aplicativos móveis, jogos e campanhas publicitárias, e precisam entender o comportamento visual dos seus usuários sem montar um laboratório próprio.</value>
+  </data>
+  <data name="inst_quienes_17" xml:space="preserve">
+    <value>Contato</value>
+  </data>
+  <data name="inst_quienes_18" xml:space="preserve">
+    <value>Estamos em Buenos Aires, Argentina. Para consultas escreva para contacto@patternblue.com.ar.</value>
+  </data>
+  <data name="inst_terminos_titulo" xml:space="preserve">
+    <value>Termos e condições</value>
+  </data>
+  <data name="inst_terminos_bajada" xml:space="preserve">
+    <value>Regras que regem o uso da plataforma Falke e do serviço prestado pela Pattern Blue.</value>
+  </data>
+  <data name="inst_terminos_01" xml:space="preserve">
+    <value>1. Quem somos e o que oferecemos</value>
+  </data>
+  <data name="inst_terminos_02" xml:space="preserve">
+    <value>A Falke é um serviço da Pattern Blue prestado a empresas por assinatura. Inclui o acesso à plataforma web, a gestão dos usuários da empresa, a gravação de sessões com rastreamento ocular, a visualização dos resultados e o fornecimento de dispositivos de captura conforme o plano contratado.</value>
+  </data>
+  <data name="inst_terminos_03" xml:space="preserve">
+    <value>2. Aceitação</value>
+  </data>
+  <data name="inst_terminos_04" xml:space="preserve">
+    <value>Ao contratar o serviço e usar a plataforma, a empresa e seus usuários aceitam estes termos. Se não concordarem, não devem utilizar o serviço.</value>
+  </data>
+  <data name="inst_terminos_05" xml:space="preserve">
+    <value>3. Contas e usuários</value>
+  </data>
+  <data name="inst_terminos_06" xml:space="preserve">
+    <value>As contas de empresa são criadas com o acompanhamento da Pattern Blue e os usuários entram por convite do administrador da empresa.</value>
+  </data>
+  <data name="inst_terminos_07" xml:space="preserve">
+    <value>Cada pessoa deve usar suas próprias credenciais e mantê-las em sigilo. O que for feito com uma conta é considerado feito por seu titular.</value>
+  </data>
+  <data name="inst_terminos_08" xml:space="preserve">
+    <value>A empresa é responsável pelas permissões que atribui aos seus usuários e por remover quem não deva mais ter acesso.</value>
+  </data>
+  <data name="inst_terminos_09" xml:space="preserve">
+    <value>4. Participantes das sessões</value>
+  </data>
+  <data name="inst_terminos_10" xml:space="preserve">
+    <value>O olhar e a gravação de tela de uma pessoa são dados pessoais. Antes de cada sessão, a empresa deve informar ao participante para que seus dados serão usados e obter seu consentimento. A empresa declara que o faz e mantém essa responsabilidade perante os participantes e a Pattern Blue. A plataforma não guarda o nome, o documento nem o e-mail do participante, apenas um perfil agrupado.</value>
+  </data>
+  <data name="inst_terminos_11" xml:space="preserve">
+    <value>5. Dispositivos</value>
+  </data>
+  <data name="inst_terminos_12" xml:space="preserve">
+    <value>Os dispositivos de rastreamento ocular entregues pela Pattern Blue continuam sendo de sua propriedade. A empresa deve cuidar deles, usá-los somente para o serviço, informar qualquer falha ou perda e devolvê-los quando o contrato terminar ou quando solicitado. A quantidade de dispositivos depende do plano contratado.</value>
+  </data>
+  <data name="inst_terminos_13" xml:space="preserve">
+    <value>6. Planos e pagamentos</value>
+  </data>
+  <data name="inst_terminos_14" xml:space="preserve">
+    <value>Os planos, seus preços e seus limites estão detalhados na página de planos. A assinatura é renovada conforme o período contratado, e as mudanças de plano ou de preço são informadas com antecedência.</value>
+  </data>
+  <data name="inst_terminos_15" xml:space="preserve">
+    <value>7. Uso aceitável</value>
+  </data>
+  <data name="inst_terminos_16" xml:space="preserve">
+    <value>A plataforma não pode ser usada para atividades ilegais nem para tratar dados sem o consentimento exigido por lei.</value>
+  </data>
+  <data name="inst_terminos_17" xml:space="preserve">
+    <value>Não é permitido tentar acessar dados de outras empresas, alterar os controles de segurança nem sobrecarregar o serviço.</value>
+  </data>
+  <data name="inst_terminos_18" xml:space="preserve">
+    <value>Não é permitido copiar, revender nem ceder o acesso a terceiros sem autorização da Pattern Blue.</value>
+  </data>
+  <data name="inst_terminos_19" xml:space="preserve">
+    <value>8. Propriedade intelectual e dados da empresa</value>
+  </data>
+  <data name="inst_terminos_20" xml:space="preserve">
+    <value>A plataforma, seus algoritmos, seu design e a marca Falke pertencem à Pattern Blue. Os ativos que a empresa analisa e os resultados de suas sessões continuam sendo da empresa, que autoriza a Pattern Blue a tratá-los somente para prestar o serviço.</value>
+  </data>
+  <data name="inst_terminos_21" xml:space="preserve">
+    <value>9. Disponibilidade e limites de responsabilidade</value>
+  </data>
+  <data name="inst_terminos_22" xml:space="preserve">
+    <value>Trabalhamos para que o serviço esteja disponível em horário comercial, mas podem ocorrer interrupções por manutenção, cópias de segurança, restaurações ou causas alheias. Os resultados da análise são uma ferramenta de apoio e não substituem o critério profissional da empresa. A Pattern Blue não responde por decisões tomadas com base neles nem por danos indiretos, salvo o que a lei estabelecer.</value>
+  </data>
+  <data name="inst_terminos_23" xml:space="preserve">
+    <value>10. Suspensão e cancelamento</value>
+  </data>
+  <data name="inst_terminos_24" xml:space="preserve">
+    <value>A Pattern Blue pode suspender o acesso em caso de descumprimento destes termos, falta de pagamento ou risco para a segurança do serviço. A empresa pode cancelar a assinatura conforme acordado em seu contrato.</value>
+  </data>
+  <data name="inst_terminos_25" xml:space="preserve">
+    <value>11. Alterações nestes termos</value>
+  </data>
+  <data name="inst_terminos_26" xml:space="preserve">
+    <value>Podemos atualizar estes termos. A versão vigente é a publicada nesta página, com a data da última atualização.</value>
+  </data>
+  <data name="inst_terminos_27" xml:space="preserve">
+    <value>12. Lei aplicável</value>
+  </data>
+  <data name="inst_terminos_28" xml:space="preserve">
+    <value>Estes termos são regidos pelas leis da República Argentina. Qualquer conflito é submetido aos tribunais ordinários da Cidade Autônoma de Buenos Aires.</value>
+  </data>
+  <data name="inst_privacidad_titulo" xml:space="preserve">
+    <value>Política de privacidade</value>
+  </data>
+  <data name="inst_privacidad_bajada" xml:space="preserve">
+    <value>Como tratamos os dados pessoais na Falke, em conformidade com a Lei 25.326 de Proteção dos Dados Pessoais da República Argentina.</value>
+  </data>
+  <data name="inst_privacidad_01" xml:space="preserve">
+    <value>1. Responsável pelo tratamento</value>
+  </data>
+  <data name="inst_privacidad_02" xml:space="preserve">
+    <value>A Pattern Blue, com sede em Buenos Aires, Argentina, é responsável pela plataforma Falke. Para consultas sobre privacidade escreva para contacto@patternblue.com.ar.</value>
+  </data>
+  <data name="inst_privacidad_03" xml:space="preserve">
+    <value>2. Que dados tratamos</value>
+  </data>
+  <data name="inst_privacidad_04" xml:space="preserve">
+    <value>Dos usuários das empresas:</value>
+  </data>
+  <data name="inst_privacidad_05" xml:space="preserve">
+    <value>Nome, sobrenome, e-mail e função dentro da empresa.</value>
+  </data>
+  <data name="inst_privacidad_06" xml:space="preserve">
+    <value>A senha, que é guardada transformada com um resumo criptográfico e nunca em texto legível.</value>
+  </data>
+  <data name="inst_privacidad_07" xml:space="preserve">
+    <value>Um registro das ações realizadas na plataforma, com data e hora, para auditoria e segurança.</value>
+  </data>
+  <data name="inst_privacidad_08" xml:space="preserve">
+    <value>Se o usuário escreve uma avaliação, seu texto e sua nota.</value>
+  </data>
+  <data name="inst_privacidad_09" xml:space="preserve">
+    <value>Dos participantes das sessões:</value>
+  </data>
+  <data name="inst_privacidad_10" xml:space="preserve">
+    <value>Dados de olhar captados pelo dispositivo de rastreamento ocular e a gravação da tela durante a sessão.</value>
+  </data>
+  <data name="inst_privacidad_11" xml:space="preserve">
+    <value>Um perfil agrupado: faixa etária, gênero e familiaridade com o ativo analisado.</value>
+  </data>
+  <data name="inst_privacidad_12" xml:space="preserve">
+    <value>Não guardamos o nome, o documento nem o e-mail dos participantes, de modo que os dados de olhar não se vinculam à sua identidade dentro da plataforma.</value>
+  </data>
+  <data name="inst_privacidad_13" xml:space="preserve">
+    <value>3. Para que os usamos</value>
+  </data>
+  <data name="inst_privacidad_14" xml:space="preserve">
+    <value>Prestar o serviço contratado: acesso, gravação, análise e visualização dos resultados.</value>
+  </data>
+  <data name="inst_privacidad_15" xml:space="preserve">
+    <value>Garantir a segurança e a integridade das informações e auditar o uso da plataforma.</value>
+  </data>
+  <data name="inst_privacidad_16" xml:space="preserve">
+    <value>Enviar mensagens da conta, como convites e recuperação de senha.</value>
+  </data>
+  <data name="inst_privacidad_17" xml:space="preserve">
+    <value>Não vendemos dados nem os usamos para publicidade.</value>
+  </data>
+  <data name="inst_privacidad_18" xml:space="preserve">
+    <value>4. Consentimento dos participantes</value>
+  </data>
+  <data name="inst_privacidad_19" xml:space="preserve">
+    <value>Os dados de olhar são dados biométricos e exigem consentimento informado. A empresa que realiza a sessão deve obtê-lo do participante antes de gravar, explicando a finalidade do estudo, conforme estabelecem os termos e condições.</value>
+  </data>
+  <data name="inst_privacidad_20" xml:space="preserve">
+    <value>5. Com quem são compartilhados</value>
+  </data>
+  <data name="inst_privacidad_21" xml:space="preserve">
+    <value>Os dados de cada empresa só são acessíveis aos usuários dessa empresa, conforme suas funções e permissões. A equipe da Pattern Blue os acessa somente para prestar suporte ou manutenção. Não são cedidos a terceiros, salvo obrigação legal ou requerimento de autoridade competente.</value>
+  </data>
+  <data name="inst_privacidad_22" xml:space="preserve">
+    <value>6. Medidas de segurança</value>
+  </data>
+  <data name="inst_privacidad_23" xml:space="preserve">
+    <value>Separação lógica dos dados de cada empresa e controle de acesso por funções e permissões.</value>
+  </data>
+  <data name="inst_privacidad_24" xml:space="preserve">
+    <value>Senhas armazenadas com resumo criptográfico e bloqueio após tentativas falhas.</value>
+  </data>
+  <data name="inst_privacidad_25" xml:space="preserve">
+    <value>Verificação da integridade das informações armazenadas e registro das ações realizadas.</value>
+  </data>
+  <data name="inst_privacidad_26" xml:space="preserve">
+    <value>Cópias de segurança do banco de dados com possibilidade de restauração.</value>
+  </data>
+  <data name="inst_privacidad_27" xml:space="preserve">
+    <value>Nenhum sistema é invulnerável. Se detectarmos um incidente que afete dados pessoais, o comunicaremos às empresas afetadas.</value>
+  </data>
+  <data name="inst_privacidad_28" xml:space="preserve">
+    <value>7. Cookies e armazenamento do navegador</value>
+  </data>
+  <data name="inst_privacidad_29" xml:space="preserve">
+    <value>Usamos apenas o necessário para que a plataforma funcione: o cookie de sessão, um cookie criptografado se você escolher manter a sessão iniciada e o armazenamento do navegador para lembrar preferências como o tema claro ou escuro e o estado do menu. Não usamos cookies de publicidade nem de rastreamento de terceiros.</value>
+  </data>
+  <data name="inst_privacidad_30" xml:space="preserve">
+    <value>8. Conservação</value>
+  </data>
+  <data name="inst_privacidad_31" xml:space="preserve">
+    <value>Conservamos os dados enquanto a empresa mantiver sua assinatura e pelo tempo que as obrigações legais exigirem. Ao término do contrato, a empresa pode solicitar sua eliminação.</value>
+  </data>
+  <data name="inst_privacidad_32" xml:space="preserve">
+    <value>9. Seus direitos</value>
+  </data>
+  <data name="inst_privacidad_33" xml:space="preserve">
+    <value>Você pode acessar seus dados, retificá-los, atualizá-los e pedir sua supressão, de acordo com a Lei 25.326. Para exercer esses direitos escreva para contacto@patternblue.com.ar. A Agência de Acesso à Informação Pública, como órgão de controle da lei, atende as denúncias e reclamações por descumprimentos.</value>
+  </data>
+  <data name="inst_privacidad_34" xml:space="preserve">
+    <value>10. Alterações nesta política</value>
+  </data>
+  <data name="inst_privacidad_35" xml:space="preserve">
+    <value>Podemos atualizar esta política. A versão vigente é a publicada nesta página, com a data da última atualização.</value>
   </data>
 </root>
