@@ -22,20 +22,15 @@ namespace ORM
             Gestor = GestorBaseDeDatos_DAL.Instancia;
         }
 
-        public void Crear(int idUsuario, string token, string tipo, DateTime creacion, DateTime expiracion)
+        public void Crear(int idUsuario, string token, string tipo, DateTime creacion, DateTime expiracion, bool invalidarAnteriores = false)
         {
-            const string sql = @"
-                INSERT INTO TokenTable
-                    (id_usuario, token, tipo_token, fecha_creacion, fecha_expiracion, usado)
-                VALUES
-                    (@idUsuario, @token, @tipo, @creacion, @expiracion, 0)";
-
-            Gestor.EjecutarNonQuery(sql,
-                new SqlParameter("@idUsuario", idUsuario),
+            Gestor.EjecutarProcedimiento("dbo.sp_Token_Crear",
+                new SqlParameter("@id_usuario", idUsuario),
                 new SqlParameter("@token", token),
                 new SqlParameter("@tipo", (object)Normalizar(tipo) ?? DBNull.Value),
                 new SqlParameter("@creacion", creacion),
-                new SqlParameter("@expiracion", expiracion));
+                new SqlParameter("@expiracion", expiracion),
+                new SqlParameter("@invalidar_anteriores", invalidarAnteriores));
         }
 
         private static string Normalizar(string tipo)

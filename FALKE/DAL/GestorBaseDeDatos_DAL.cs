@@ -186,6 +186,22 @@ namespace DAL
             }
         }
 
+        public int EjecutarProcedimiento(string nombreProcedimiento, params SqlParameter[] parametros)
+        {
+            SqlConnection conexionPropia;
+            var cmd = CrearComando(nombreProcedimiento, parametros, out conexionPropia, CommandType.StoredProcedure);
+
+            try
+            {
+                return cmd.ExecuteNonQuery();
+            }
+            finally
+            {
+                cmd.Dispose();
+                if (conexionPropia != null) conexionPropia.Dispose();
+            }
+        }
+
         public int EjecutarNonQuery(string sql, params SqlParameter[] parametros)
         {
             SqlConnection conexionPropia;
@@ -222,7 +238,7 @@ namespace DAL
             }
         }
 
-        private SqlCommand CrearComando(string sql, SqlParameter[] parametros, out SqlConnection conexionPropia)
+        private SqlCommand CrearComando(string sql, SqlParameter[] parametros, out SqlConnection conexionPropia, CommandType tipoComando = CommandType.Text)
         {
             SqlCommand cmd = null;
             conexionPropia = null;
@@ -239,6 +255,8 @@ namespace DAL
                     conexionPropia.Open();
                     cmd = new SqlCommand(sql, conexionPropia);
                 }
+
+                cmd.CommandType = tipoComando;
 
                 if (parametros != null && parametros.Length > 0) cmd.Parameters.AddRange(parametros);
 

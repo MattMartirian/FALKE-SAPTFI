@@ -146,16 +146,16 @@ namespace TLL
 
         internal void RegistrarIntentoFallido(Usuario_TE usuario, string contexto = CONTEXTO_INICIO_SESION)
         {
-            usuario.IntentosFallidosUsuario++;
-
-            bool seBloqueo = usuario.IntentosFallidosUsuario >= MAX_INTENTOS_FALLIDOS;
-            if (seBloqueo) usuario.Estado = EstadoUsuario.BloqueadoPorIntentos;
-
             Transaccion_ORM.Ejecutar(() =>
             {
-                if (seBloqueo) usuarioRepo.ActualizarEstado(usuario.IdUsuario, (int)usuario.Estado);
+                int intentos;
+                bool seBloqueo;
 
-                usuarioRepo.ActualizarIntentosFallidos(usuario.IdUsuario, usuario.IntentosFallidosUsuario);
+                usuarioRepo.RegistrarIntentoFallido(usuario.IdUsuario, MAX_INTENTOS_FALLIDOS, out intentos, out seBloqueo);
+
+                usuario.IntentosFallidosUsuario = intentos;
+                if (seBloqueo) usuario.Estado = EstadoUsuario.BloqueadoPorIntentos;
+
                 gestorIntegridad.ActualizarDVHRegistro(TablasBD.Usuario, new[] { usuario.IdUsuario.ToString() });
 
                 if (seBloqueo)

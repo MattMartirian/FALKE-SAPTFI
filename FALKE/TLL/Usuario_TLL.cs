@@ -153,8 +153,6 @@ namespace TLL
 
             string motivoLimpio = ValidarMotivo(actor, objetivo.IdEmpresa, motivo);
 
-            if (EsAdministradorActivo(objetivo) && nuevoEstado != EstadoUsuario.Activo) ExigirOtroAdministradorActivo(objetivo);
-
             string evento = nuevoEstado == EstadoUsuario.Activo ? EventosBitacora_TLL.USUARIO_ACTIVACION
                 : nuevoEstado == EstadoUsuario.Inactivo ? EventosBitacora_TLL.USUARIO_BAJA
                 : EventosBitacora_TLL.USUARIO_BLOQUEO;
@@ -196,17 +194,24 @@ namespace TLL
 
             string motivoLimpio = ValidarMotivo(actor, objetivo.IdEmpresa, motivo);
 
-            if (EsAdministradorActivo(objetivo) && nuevoRol != ROL_ADMINISTRADOR) ExigirOtroAdministradorActivo(objetivo);
+            if (EsAdministrador(objetivo) && nuevoRol != ROL_ADMINISTRADOR) ExigirOtroAdministrador(objetivo);
 
-            Transaccion_ORM.Ejecutar(() =>
+            try
             {
-                usuarioRepo.ActualizarRol(objetivo.IdUsuario, nuevoRol);
+                Transaccion_ORM.Ejecutar(() =>
+                {
+                    usuarioRepo.CambiarRol(objetivo.IdUsuario, nuevoRol, ROL_ADMINISTRADOR);
 
-                gestorIntegridad.ActualizarDVHRegistro(TablasBD.Usuario, new[] { objetivo.IdUsuario.ToString() });
+                    gestorIntegridad.ActualizarDVHRegistro(TablasBD.Usuario, new[] { objetivo.IdUsuario.ToString() });
 
-                bitacora.Auditar(actor.IdUsuario, "Usuarios", objetivo.IdEmpresa, EventosBitacora_TLL.USUARIO_CAMBIO_ROL, CriticidadBitacora.Alta,
-                    DetalleBitacora_TLL.Armar(objetivo.EmailUsuario, " → ", nuevoRol, DetalleBitacora_TLL.Motivo(motivoLimpio)));
-            });
+                    bitacora.Auditar(actor.IdUsuario, "Usuarios", objetivo.IdEmpresa, EventosBitacora_TLL.USUARIO_CAMBIO_ROL, CriticidadBitacora.Alta,
+                        DetalleBitacora_TLL.Armar(objetivo.EmailUsuario, " → ", nuevoRol, DetalleBitacora_TLL.Motivo(motivoLimpio)));
+                });
+            }
+            catch (ReglaBaseDatos_ORM ex)
+            {
+                throw new ExcepcionTraducible_TLL(ex.Clave);
+            }
         }
 
         private static void ExigirRolCompatibleConEmpresa(string nombreRol, int idEmpresaDelUsuario)
@@ -312,7 +317,7 @@ namespace TLL
 
                 ExigirRolCompatibleConEmpresa(objetivo.Rol != null ? objetivo.Rol.Nombre : null, idEmpresa);
 
-                if (EsAdministradorActivo(objetivo)) ExigirOtroAdministradorActivo(objetivo);
+                if (EsAdministrador(objetivo)) ExigirOtroAdministrador(objetivo);
             }
 
             var cambios = new List<ParteBitacora_TLL>();
@@ -383,14 +388,14 @@ namespace TLL
             return motivo;
         }
 
-        private static bool EsAdministradorActivo(Usuario_TE usuario)
+        private static bool EsAdministrador(Usuario_TE usuario)
         {
-            return usuario.Estado == EstadoUsuario.Activo && usuario.Rol != null && usuario.Rol.Nombre == ROL_ADMINISTRADOR;
+            return usuario.Rol != null && usuario.Rol.Nombre == ROL_ADMINISTRADOR;
         }
 
-        private void ExigirOtroAdministradorActivo(Usuario_TE objetivo)
+        private void ExigirOtroAdministrador(Usuario_TE objetivo)
         {
-            if (usuarioRepo.ContarAdministradoresActivos(objetivo.IdEmpresa, ROL_ADMINISTRADOR, objetivo.IdUsuario) == 0)
+            if (usuarioRepo.ContarAdministradores(objetivo.IdEmpresa, ROL_ADMINISTRADOR, objetivo.IdUsuario) == 0)
                 throw new ExcepcionTraducible_TLL("usuario_empresa_sin_admin");
         }
 

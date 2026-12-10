@@ -2662,7 +2662,7 @@
     <value>The company indicated does not exist.</value>
   </data>
   <data name="usuario_empresa_sin_admin" xml:space="preserve">
-    <value>Not possible: the company would be left without an active administrator.</value>
+    <value>Not possible: the company would be left without an administrator.</value>
   </data>
   <data name="usuario_estado_no_manual" xml:space="preserve">
     <value>That status is not assigned manually.</value>

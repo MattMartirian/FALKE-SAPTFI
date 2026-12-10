@@ -81,8 +81,7 @@ namespace TLL
 
             Transaccion_ORM.Ejecutar(() =>
             {
-                if (invalidarAnteriores) tokenRepo.InvalidarPendientes(idUsuario, tipo);
-                tokenRepo.Crear(idUsuario, token, tipo, ahora, ahora.Add(vigencia));
+                tokenRepo.Crear(idUsuario, token, tipo, ahora, ahora.Add(vigencia), invalidarAnteriores);
                 gestorIntegridad.RecalcularTabla(TablasBD.Token);
             });
 

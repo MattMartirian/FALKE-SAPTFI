@@ -177,19 +177,39 @@ namespace BLL
                 throw new ExcepcionTraducible_TLL(limite.Value == 1 ? "disp_tope_plan_uno" : "disp_tope_plan_varios", empresa.PlanSuscripcion, empresa.NombreEmpresa, limite.Value, enPrestamo);
 
             var prestamo = new Prestamo_BE { IdDispositivo = idDispositivo, IdEmpresa = idEmpresa, FechaEntrega = DateTime.Now };
-            dispositivo.Estado = EstadoDispositivo.EnUso;
 
-            Transaccion_ORM.Ejecutar(() =>
+            try
             {
-                prestamoRepo.Alta(prestamo);
-                dispositivoRepo.Modificar(dispositivo);
+                Transaccion_ORM.Ejecutar(() =>
+                {
+                    prestamo.IdPrestamo = prestamoRepo.Entregar(idDispositivo, idEmpresa, limite, prestamo.FechaEntrega);
 
-                gestorIntegridad.ActualizarDVHRegistro(TablasBD.Prestamo, new[] { prestamo.IdPrestamo.ToString() });
-                gestorIntegridad.ActualizarDVHRegistro(TablasBD.Dispositivo, new[] { idDispositivo.ToString() });
+                    gestorIntegridad.ActualizarDVHRegistro(TablasBD.Prestamo, new[] { prestamo.IdPrestamo.ToString() });
+                    gestorIntegridad.ActualizarDVHRegistro(TablasBD.Dispositivo, new[] { idDispositivo.ToString() });
 
-                bitacora.Auditar(actor, "Dispositivos", idEmpresa, EventosBitacora_TLL.DISPOSITIVO_PRESTAMO, CriticidadBitacora.Media,
-                    DetalleBitacora_TLL.Armar(dispositivo.NumeroSerie));
-            });
+                    bitacora.Auditar(actor, "Dispositivos", idEmpresa, EventosBitacora_TLL.DISPOSITIVO_PRESTAMO, CriticidadBitacora.Media,
+                        DetalleBitacora_TLL.Armar(dispositivo.NumeroSerie));
+                });
+            }
+            catch (ReglaBaseDatos_ORM ex)
+            {
+                throw TraducirReglaDeEntrega(ex, idDispositivo, empresa, limite);
+            }
+        }
+
+        private Exception TraducirReglaDeEntrega(ReglaBaseDatos_ORM ex, int idDispositivo, Empresa_BE empresa, int? limite)
+        {
+            if (ex.Clave == "disp_tope_plan" && limite.HasValue)
+                return new ExcepcionTraducible_TLL(limite.Value == 1 ? "disp_tope_plan_uno" : "disp_tope_plan_varios",
+                    empresa.PlanSuscripcion, empresa.NombreEmpresa, limite.Value, prestamoRepo.ContarAbiertosDeEmpresa(empresa.IdEmpresa));
+
+            if (ex.Clave == "disp_solo_prestar_disponible")
+            {
+                Dispositivo_BE actual = dispositivoRepo.ObtenerPorPK(idDispositivo);
+                if (actual != null) return new ExcepcionTraducible_TLL(ex.Clave, new ClaveTexto_TLL(ClaveEstado(actual.Estado), true));
+            }
+
+            return new ExcepcionTraducible_TLL(ex.Clave);
         }
 
         public void RegistrarDevolucion(ActorUsuario_TE actor, int idDispositivo, bool requiereMantenimiento)
@@ -202,22 +222,25 @@ namespace BLL
             if (dispositivo.Estado != EstadoDispositivo.EnUso || prestamo == null)
                 throw new ExcepcionTraducible_TLL("disp_no_esta_prestado");
 
-            string empresa = prestamo.NombreEmpresa;
-
-            prestamo.FechaDevolucion = DateTime.Now;
             dispositivo.Estado = requiereMantenimiento ? EstadoDispositivo.EnMantenimiento : EstadoDispositivo.Disponible;
 
-            Transaccion_ORM.Ejecutar(() =>
+            try
             {
-                prestamoRepo.Modificar(prestamo);
-                dispositivoRepo.Modificar(dispositivo);
+                Transaccion_ORM.Ejecutar(() =>
+                {
+                    int idPrestamoCerrado = prestamoRepo.Devolver(idDispositivo, requiereMantenimiento, DateTime.Now);
 
-                gestorIntegridad.ActualizarDVHRegistro(TablasBD.Prestamo, new[] { prestamo.IdPrestamo.ToString() });
-                gestorIntegridad.ActualizarDVHRegistro(TablasBD.Dispositivo, new[] { idDispositivo.ToString() });
+                    gestorIntegridad.ActualizarDVHRegistro(TablasBD.Prestamo, new[] { idPrestamoCerrado.ToString() });
+                    gestorIntegridad.ActualizarDVHRegistro(TablasBD.Dispositivo, new[] { idDispositivo.ToString() });
 
-                bitacora.Auditar(actor, "Dispositivos", prestamo.IdEmpresa, EventosBitacora_TLL.DISPOSITIVO_DEVOLUCION, CriticidadBitacora.Media,
-                    DetalleBitacora_TLL.Armar(dispositivo.NumeroSerie));
-            });
+                    bitacora.Auditar(actor, "Dispositivos", prestamo.IdEmpresa, EventosBitacora_TLL.DISPOSITIVO_DEVOLUCION, CriticidadBitacora.Media,
+                        DetalleBitacora_TLL.Armar(dispositivo.NumeroSerie));
+                });
+            }
+            catch (ReglaBaseDatos_ORM ex)
+            {
+                throw new ExcepcionTraducible_TLL(ex.Clave);
+            }
         }
 
         public void EnviarAMantenimiento(ActorUsuario_TE actor, int idDispositivo)

@@ -117,12 +117,27 @@ namespace ORM
                 new SqlParameter("@estado", estado));
         }
 
-        public void ActualizarRol(int idUsuario, string nombreRol)
+        public void RegistrarIntentoFallido(int idUsuario, int maximoIntentos, out int intentos, out bool bloqueado)
         {
-            string sql = "UPDATE UsuarioTable SET rol_permiso = @rol WHERE id_usuario = @id";
-            Gestor.EjecutarNonQuery(sql,
-                new SqlParameter("@id", idUsuario),
-                new SqlParameter("@rol", nombreRol));
+            var pIntentos = new SqlParameter("@intentos", SqlDbType.Int) { Direction = ParameterDirection.Output };
+            var pBloqueado = new SqlParameter("@bloqueado", SqlDbType.Bit) { Direction = ParameterDirection.Output };
+
+            ReglaBaseDatos_ORM.Ejecutar(() => Gestor.EjecutarProcedimiento("dbo.sp_Usuario_RegistrarIntentoFallido",
+                new SqlParameter("@id_usuario", idUsuario),
+                new SqlParameter("@max_intentos", maximoIntentos),
+                pIntentos,
+                pBloqueado));
+
+            intentos = Convert.ToInt32(pIntentos.Value);
+            bloqueado = Convert.ToBoolean(pBloqueado.Value);
+        }
+
+        public void CambiarRol(int idUsuario, string nuevoRol, string rolAdministrador)
+        {
+            ReglaBaseDatos_ORM.Ejecutar(() => Gestor.EjecutarProcedimiento("dbo.sp_Usuario_CambiarRol",
+                new SqlParameter("@id_usuario", idUsuario),
+                new SqlParameter("@nuevo_rol", nuevoRol),
+                new SqlParameter("@rol_administrador", rolAdministrador)));
         }
 
         public void ActualizarDatos(int idUsuario, string nombre, string apellido, int idIdioma, string email, int idEmpresa)
@@ -161,19 +176,17 @@ namespace ORM
                 new SqlParameter("@idIdioma", idIdioma));
         }
 
-        public int ContarAdministradoresActivos(int idEmpresa, string nombreRolAdministrador, int excluirIdUsuario)
+        public int ContarAdministradores(int idEmpresa, string nombreRolAdministrador, int excluirIdUsuario)
         {
             string sql = @"
                 SELECT COUNT(1) FROM UsuarioTable
                 WHERE id_empresa = @idEmpresa
                   AND rol_permiso = @rol
-                  AND estado_usuario = @activo
                   AND id_usuario <> @excluir";
 
             var dt = Gestor.EjecutarQuery(sql,
                 new SqlParameter("@idEmpresa", idEmpresa),
                 new SqlParameter("@rol", nombreRolAdministrador),
-                new SqlParameter("@activo", ((int)EstadoUsuario.Activo).ToString()),
                 new SqlParameter("@excluir", excluirIdUsuario));
 
             return Convert.ToInt32(dt.Rows[0][0]);

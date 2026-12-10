@@ -43,6 +43,33 @@ namespace ORM
             return MapTodos(Gestor.EjecutarQuery(SqlSeleccion() + " ORDER BY p.fecha_entrega_prestamo DESC, p.id_prestamo DESC"));
         }
 
+        public int Entregar(int idDispositivo, int idEmpresa, int? limitePlan, DateTime fechaEntrega)
+        {
+            var pPrestamo = new SqlParameter("@id_prestamo", SqlDbType.Int) { Direction = ParameterDirection.Output };
+
+            ReglaBaseDatos_ORM.Ejecutar(() => Gestor.EjecutarProcedimiento("dbo.sp_Dispositivo_Entregar",
+                new SqlParameter("@id_dispositivo", idDispositivo),
+                new SqlParameter("@id_empresa", idEmpresa),
+                new SqlParameter("@limite", (object)limitePlan ?? DBNull.Value),
+                new SqlParameter("@fecha", fechaEntrega),
+                pPrestamo));
+
+            return Convert.ToInt32(pPrestamo.Value);
+        }
+
+        public int Devolver(int idDispositivo, bool requiereMantenimiento, DateTime fechaDevolucion)
+        {
+            var pPrestamo = new SqlParameter("@id_prestamo", SqlDbType.Int) { Direction = ParameterDirection.Output };
+
+            ReglaBaseDatos_ORM.Ejecutar(() => Gestor.EjecutarProcedimiento("dbo.sp_Dispositivo_Devolver",
+                new SqlParameter("@id_dispositivo", idDispositivo),
+                new SqlParameter("@requiere_mantenimiento", requiereMantenimiento),
+                new SqlParameter("@fecha", fechaDevolucion),
+                pPrestamo));
+
+            return Convert.ToInt32(pPrestamo.Value);
+        }
+
         public Prestamo_BE ObtenerAbierto(int idDispositivo)
         {
             var dt = Gestor.EjecutarQuery(SqlSeleccion() + " WHERE p.id_dispositivo = @id AND p.fecha_devolucion_prestamo IS NULL", new SqlParameter("@id", idDispositivo));

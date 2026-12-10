@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using DAL;
 
 namespace ORM
@@ -55,6 +56,32 @@ namespace ORM
             catch
             {
                 Revertir();
+                throw;
+            }
+        }
+    }
+
+    public class ReglaBaseDatos_ORM : Exception
+    {
+        public string Clave { get; private set; }
+        public int Codigo { get; private set; }
+
+        public ReglaBaseDatos_ORM(string clave, int codigo) : base(clave)
+        {
+            Clave = clave;
+            Codigo = codigo;
+        }
+
+        public static void Ejecutar(Action llamada)
+        {
+            try
+            {
+                llamada();
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number >= 50000 && ex.Number < 50100) throw new ReglaBaseDatos_ORM(ex.Message, ex.Number);
+
                 throw;
             }
         }
