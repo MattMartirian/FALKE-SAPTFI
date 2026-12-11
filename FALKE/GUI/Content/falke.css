@@ -2008,3 +2008,280 @@ html[data-tema="noche"] .chip[aria-pressed="true"]
     color: var(--marca-dorado);
     background: rgba(232, 175, 82, .12);
 }
+
+
+/* ---------------------------------------------------------------------------
+   Adaptacion a celulares
+   Todo lo de aca abajo vive dentro de media queries de pantallas chicas, asi que el escritorio no cambia.
+   Se usa !important solo para pisar estilos propios de cada pagina, que se cargan despues de este archivo.
+   --------------------------------------------------------------------------- */
+
+.menu-boton,
+.menu-velo
+{
+    display: none;
+}
+
+@media (max-width: 700px)
+{
+    /* Menu lateral como cajon: tapa el contenido y se abre con el boton de la barra superior */
+    .menu-boton
+    {
+        display: inline-flex;
+    }
+
+    .app,
+    .app.sidebar-plegada
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar
+    {
+        position: fixed;
+        top: var(--alto-topbar);
+        bottom: 0;
+        left: 0;
+        z-index: 70;
+        width: min(288px, 86vw);
+        height: auto;
+        transform: translateX(-104%);
+        visibility: hidden;
+        transition: transform .2s ease, visibility 0s linear .2s;
+    }
+
+    .app.menu-abierto .sidebar
+    {
+        transform: none;
+        visibility: visible;
+        transition: transform .2s ease;
+        box-shadow: 10px 0 30px rgba(9, 16, 32, .45);
+    }
+
+    .app .sidebar-texto,
+    .app .sidebar-titulo,
+    .app.sidebar-plegada .sidebar-texto,
+    .app.sidebar-plegada .sidebar-titulo
+    {
+        display: revert;
+    }
+
+    .app .sidebar-item,
+    .app.sidebar-plegada .sidebar-item
+    {
+        justify-content: flex-start;
+        padding: 12px;
+    }
+
+    .sidebar-pie
+    {
+        display: none;
+    }
+
+    .menu-velo
+    {
+        position: fixed;
+        top: var(--alto-topbar);
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 65;
+        background: rgba(9, 16, 32, .55);
+    }
+
+    .app.menu-abierto .menu-velo
+    {
+        display: block;
+    }
+
+    /* Barra superior mas compacta */
+    .topbar
+    {
+        gap: 8px;
+        padding: 0 8px 0 10px;
+    }
+
+    .topbar-acciones
+    {
+        gap: 0;
+    }
+
+    .icono-boton
+    {
+        width: 34px;
+        height: 34px;
+    }
+
+    .selector-idioma select.entrada
+    {
+        min-width: 0;
+        width: 88px;
+        padding-left: 8px;
+        padding-right: 22px;
+    }
+
+    .pagina-cabecera .acciones
+    {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 560px)
+{
+    .contenedor
+    {
+        padding: 0 16px;
+    }
+
+    /* Los campos de texto en 16px evitan que el celular haga zoom al tocarlos */
+    .entrada,
+    input[type="text"].entrada,
+    input[type="email"].entrada,
+    input[type="password"].entrada,
+    input[type="tel"].entrada,
+    input[type="search"].entrada,
+    input[type="date"].entrada,
+    input[type="time"].entrada,
+    input[type="number"].entrada,
+    select.entrada,
+    textarea.entrada
+    {
+        font-size: 16px;
+    }
+
+    .selector-idioma select.entrada
+    {
+        font-size: .85rem;
+    }
+
+    .modal-fondo
+    {
+        padding: 10px;
+    }
+
+    .modal-cabecera
+    {
+        padding: 16px 16px 10px;
+    }
+
+    .modal-cuerpo
+    {
+        padding: 4px 16px 16px;
+    }
+
+    .modal-pie
+    {
+        padding: 12px 16px;
+    }
+
+    .pestana
+    {
+        padding: 10px 12px;
+    }
+
+    .filtros
+    {
+        padding: 12px;
+    }
+
+    .filtros .campo
+    {
+        min-width: 0;
+        flex: 1 1 100%;
+    }
+
+    /* Grillas con columnas minimas grandes: una sola columna */
+    .grid-2,
+    .rol-bloques,
+    .planes,
+    .gestion-columnas,
+    .detalle-cuerpo,
+    .filtros-usuarios,
+    .grilla-exportar,
+    .exportar-opciones
+    {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    /* Tablas de dato y valor: la etiqueta arriba y el valor abajo */
+    .emp-datos,
+    .emp-datos tbody,
+    .emp-datos tr,
+    .emp-datos th,
+    .emp-datos td,
+    .datos-dispositivo,
+    .datos-dispositivo tbody,
+    .datos-dispositivo tr,
+    .datos-dispositivo th,
+    .datos-dispositivo td,
+    .datos-empresa,
+    .datos-empresa tbody,
+    .datos-empresa tr,
+    .datos-empresa th,
+    .datos-empresa td,
+    .datos-perfil,
+    .datos-perfil tbody,
+    .datos-perfil tr,
+    .datos-perfil th,
+    .datos-perfil td
+    {
+        display: block !important;
+        width: auto !important;
+    }
+
+    .emp-datos th,
+    .datos-dispositivo th,
+    .datos-empresa th,
+    .datos-perfil th
+    {
+        padding-bottom: 0 !important;
+        border-bottom: 0 !important;
+    }
+
+    .emp-datos td,
+    .datos-dispositivo td,
+    .datos-empresa td,
+    .datos-perfil td
+    {
+        padding-top: 2px !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Nueva grabacion */
+    .paso-acciones
+    {
+        flex-direction: column-reverse !important;
+        align-items: stretch !important;
+    }
+
+    .paso-acciones .btn
+    {
+        width: 100%;
+    }
+
+    .chequeo
+    {
+        flex-wrap: wrap !important;
+    }
+
+    .chequeo .accion
+    {
+        flex: 1 1 100% !important;
+        align-items: stretch !important;
+    }
+
+    .rec-fuente,
+    .rec-retraso
+    {
+        flex-wrap: wrap !important;
+    }
+}
+
+@media (max-width: 420px)
+{
+    .marca img
+    {
+        height: 22px;
+    }
+}

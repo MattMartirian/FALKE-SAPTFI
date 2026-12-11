@@ -35,6 +35,11 @@
 
         <header class="topbar">
 
+            <button type="button" class="icono-boton menu-boton" data-accion="abrir-menu" aria-controls="menuLateral" aria-expanded="false" title="[[nav_menu]]">
+                <span class="solo-lectores">[[nav_menu]]</span>
+                <svg width="22" height="22" aria-hidden="true"><use href="#i-menu" /></svg>
+            </button>
+
             <a class="marca" href="<%: ResolveUrl("~/Panel.aspx") %>">
                 <img src="<%: ResolveUrl("~/Content/img/falke-logo.svg") %>" alt="Falke" />
             </a>
@@ -75,7 +80,9 @@
 
         <div class="app">
 
-            <aside class="sidebar">
+            <div class="menu-velo" data-accion="cerrar-menu"></div>
+
+            <aside class="sidebar" id="menuLateral">
                 <nav class="sidebar-nav" aria-label="[[app_secciones_de_la_aplicacion]]">
 
                     <div class="sidebar-grupo">

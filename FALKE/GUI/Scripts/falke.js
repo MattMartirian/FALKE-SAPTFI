@@ -120,6 +120,34 @@
         aplicarSidebar(guardado === "plegada");
     }
 
+    // menu lateral en celulares: se abre sobre el contenido y se cierra con el velo, con Escape o al elegir una opcion
+    function ponerMenuMovil(abierto)
+    {
+        var app = document.querySelector(".app");
+
+        if (!app) return;
+
+        if (abierto)
+        {
+            app.classList.add("menu-abierto");
+        }
+        else
+        {
+            app.classList.remove("menu-abierto");
+        }
+
+        var boton = document.querySelector("[data-accion='abrir-menu']");
+
+        if (boton) boton.setAttribute("aria-expanded", abierto ? "true" : "false");
+    }
+
+    function menuMovilAbierto()
+    {
+        var app = document.querySelector(".app");
+
+        return !!app && app.classList.contains("menu-abierto");
+    }
+
     function alternarSidebar()
     {
         var app = document.querySelector(".app");
@@ -329,6 +357,22 @@
             return;
         }
 
+        boton = destino.closest("[data-accion='abrir-menu']");
+        if (boton)
+        {
+            ponerMenuMovil(!menuMovilAbierto());
+            return;
+        }
+
+        boton = destino.closest("[data-accion='cerrar-menu']");
+        if (boton)
+        {
+            ponerMenuMovil(false);
+            return;
+        }
+
+        if (destino.closest(".sidebar a")) ponerMenuMovil(false);
+
         boton = destino.closest("[data-accion='plegar-sidebar']");
         if (boton)
         {
@@ -394,6 +438,12 @@
             if (modalAbierto)
             {
                 cerrarModal();
+                return;
+            }
+
+            if (menuMovilAbierto())
+            {
+                ponerMenuMovil(false);
                 return;
             }
 
