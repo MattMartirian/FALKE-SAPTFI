@@ -5945,4 +5945,100 @@ Si el enlace venció, pedí uno nuevo desde "Recuperar mi contraseña".</value>
   <data name="nav_menu" xml:space="preserve">
     <value>Menú</value>
   </data>
+  <data name="descargas_bajando" xml:space="preserve">
+    <value>Descargando el instalador...</value>
+  </data>
+  <data name="descargas_verificando" xml:space="preserve">
+    <value>Verificando la firma digital...</value>
+  </data>
+  <data name="descargas_firma_ok" xml:space="preserve">
+    <value>Firma verificada. El archivo es original y no fue modificado.</value>
+  </data>
+  <data name="descargas_etiqueta_version" xml:space="preserve">
+    <value>Versión</value>
+  </data>
+  <data name="descargas_firma_falla" xml:space="preserve">
+    <value>La firma no coincide, así que el archivo no se guardó porque podría estar alterado. Avisá al equipo de Pattern Blue.</value>
+  </data>
+  <data name="descargas_sin_soporte" xml:space="preserve">
+    <value>Tu navegador no puede verificar la firma. Usá una versión actual de Chrome, Edge o Firefox con una conexión segura (https).</value>
+  </data>
+  <data name="descargas_error_verificar" xml:space="preserve">
+    <value>No se pudo descargar o verificar el instalador. Probá de nuevo.</value>
+  </data>
+  <data name="descargas_firmado_por" xml:space="preserve">
+    <value>Firmado por Pattern Blue. Versión {0}, publicada el {1}.</value>
+  </data>
+  <data name="descargas_huella" xml:space="preserve">
+    <value>Huella de la clave pública: {0}</value>
+  </data>
+  <data name="descargas_sin_firma" xml:space="preserve">
+    <value>La versión actual del instalador todavía no tiene firma digital. Publicala de nuevo desde esta pantalla para firmarla.</value>
+  </data>
+  <data name="descargas_publicar_titulo" xml:space="preserve">
+    <value>Publicar una versión nueva</value>
+  </data>
+  <data name="descargas_publicar_texto" xml:space="preserve">
+    <value>Subí el zip del instalador. El servidor calcula su hash SHA-256 y lo firma con RSA. Los clientes verifican la firma solos al descargar.</value>
+  </data>
+  <data name="descargas_publicar_version" xml:space="preserve">
+    <value>Versión (opcional)</value>
+  </data>
+  <data name="descargas_publicar_archivo" xml:space="preserve">
+    <value>Archivo zip del instalador</value>
+  </data>
+  <data name="descargas_publicar_boton" xml:space="preserve">
+    <value>Publicar y firmar</value>
+  </data>
+  <data name="descargas_publicado" xml:space="preserve">
+    <value>Versión {0} publicada y firmada.</value>
+  </data>
+  <data name="descargas_actual_titulo" xml:space="preserve">
+    <value>Versión publicada</value>
+  </data>
+  <data name="descargas_dato_fecha" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="descargas_dato_tamano" xml:space="preserve">
+    <value>Tamaño</value>
+  </data>
+  <data name="descargas_dato_sha" xml:space="preserve">
+    <value>SHA-256</value>
+  </data>
+  <data name="descargas_dato_huella" xml:space="preserve">
+    <value>Huella de la clave</value>
+  </data>
+  <data name="descargas_error_sin_archivo" xml:space="preserve">
+    <value>Elegí el archivo zip del instalador.</value>
+  </data>
+  <data name="descargas_error_no_zip" xml:space="preserve">
+    <value>El archivo tiene que ser un zip válido.</value>
+  </data>
+  <data name="descargas_error_muy_grande" xml:space="preserve">
+    <value>El archivo supera el máximo de {0} MB.</value>
+  </data>
+  <data name="descargas_error_version" xml:space="preserve">
+    <value>La versión solo puede tener letras, números, espacios, puntos y guiones (hasta 30 caracteres).</value>
+  </data>
+  <data name="descargas_error_firma" xml:space="preserve">
+    <value>No se pudo firmar el archivo.</value>
+  </data>
+  <data name="firma_clave_ilegible" xml:space="preserve">
+    <value>No se pudo leer la clave de firma del servidor.</value>
+  </data>
+  <data name="firma_clave_ausente" xml:space="preserve">
+    <value>El servidor todavía no tiene clave de firma. Se crea al publicar la primera versión.</value>
+  </data>
+  <data name="bitacora_ev_instalador_publicado" xml:space="preserve">
+    <value>Publicación de una versión del instalador</value>
+  </data>
+  <data name="bitacora_mod_descargas" xml:space="preserve">
+    <value>Descargas</value>
+  </data>
+  <data name="bitacora_busqueda_avanzada" xml:space="preserve">
+    <value>Búsqueda avanzada</value>
+  </data>
+  <data name="bitacora_busqueda_simple" xml:space="preserve">
+    <value>Búsqueda simple</value>
+  </data>
 </root>

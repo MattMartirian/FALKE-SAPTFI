@@ -64,5 +64,6 @@ namespace TLL
         public const string RESPALDO_GENERADO = "bitacora_ev_respaldo_generado";
         public const string RESPALDO_RESTAURADO = "bitacora_ev_respaldo_restaurado";
         public const string INTEGRIDAD_RECALCULO = "bitacora_ev_integridad_recalculo";
+        public const string INSTALADOR_PUBLICADO = "bitacora_ev_instalador_publicado";
     }
 }

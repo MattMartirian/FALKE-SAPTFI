@@ -34,6 +34,11 @@
             margin-bottom: 0;
         }
 
+        .filtros-avanzados[hidden]
+        {
+            display: none;
+        }
+
         .celda-fecha
         {
             white-space: nowrap;
@@ -80,6 +85,15 @@
             </div>
 
             <div class="campo">
+                <label for="txtUsuario" data-i18n="bitacora.usuario">[[bitacora_usuario]]</label>
+                <asp:TextBox ID="txtUsuario" runat="server" CssClass="entrada" MaxLength="100" placeholder="[[bitacora_nombre_o_correo]]" autocomplete="off" ClientIDMode="Static" />
+            </div>
+
+        </div>
+
+        <div class="filtros-bitacora filtros-avanzados mb-16" id="filtrosAvanzados" hidden>
+
+            <div class="campo">
                 <label for="txtHoraDesde" data-i18n="bitacora.horaDesde">[[bitacora_hora_desde]]</label>
                 <asp:TextBox ID="txtHoraDesde" runat="server" TextMode="Time" CssClass="entrada" ClientIDMode="Static" />
             </div>
@@ -99,11 +113,6 @@
                 <asp:DropDownList ID="ddlAccion" runat="server" CssClass="entrada" ClientIDMode="Static" />
             </div>
 
-            <div class="campo">
-                <label for="txtUsuario" data-i18n="bitacora.usuario">[[bitacora_usuario]]</label>
-                <asp:TextBox ID="txtUsuario" runat="server" CssClass="entrada" MaxLength="100" placeholder="[[bitacora_nombre_o_correo]]" autocomplete="off" ClientIDMode="Static" />
-            </div>
-
             <asp:PlaceHolder ID="phFiltroEmpresa" runat="server">
                 <div class="campo">
                     <label for="ddlEmpresa" data-i18n="bitacora.empresa">[[bitacora_empresa]]</label>
@@ -121,6 +130,7 @@
         <div class="fila-entre">
             <p class="texto-chico texto-suave sin-margen" role="status" id="contadorBitacora"><asp:Literal ID="litContador" runat="server" /></p>
             <div class="fila">
+                <button type="button" class="btn btn-fantasma btn-chico" id="btnAvanzada" aria-expanded="false" aria-controls="filtrosAvanzados">[[bitacora_busqueda_avanzada]]</button>
                 <asp:Button ID="btnLimpiar" runat="server" CssClass="btn btn-fantasma btn-chico" Text="[[comun_limpiar_filtros]]" OnClick="btnLimpiar_Click" CausesValidation="false" />
                 <asp:Button ID="btnBuscar" runat="server" CssClass="btn btn-secundario btn-chico" Text="[[comun_aplicar_filtros]]" OnClick="btnBuscar_Click" />
             </div>
@@ -237,6 +247,85 @@
                 window.clearTimeout(espera);
                 espera = window.setTimeout(filtrar, 350);
             });
+        })();
+    </script>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var panel = document.getElementById("filtrosAvanzados");
+            var boton = document.getElementById("btnAvanzada");
+
+            if (!panel || !boton) return;
+
+            var T = {
+                avanzada: "[[js:bitacora_busqueda_avanzada]]",
+                simple: "[[js:bitacora_busqueda_simple]]"
+            };
+
+            var CLAVE = "falke_bitacora_avanzada";
+
+            function campos() {
+                return panel.querySelectorAll("input, select");
+            }
+
+            function hayValores() {
+                var lista = campos();
+
+                for (var i = 0; i < lista.length; i++) {
+                    var campo = lista[i];
+
+                    if (campo.tagName === "SELECT" ? campo.selectedIndex > 0 : campo.value !== "") return true;
+                }
+
+                return false;
+            }
+
+            function limpiar() {
+                var lista = campos();
+
+                for (var i = 0; i < lista.length; i++) {
+                    if (lista[i].tagName === "SELECT") lista[i].selectedIndex = 0;
+                    else lista[i].value = "";
+                }
+            }
+
+            function guardar(abierto) {
+                try { window.sessionStorage.setItem(CLAVE, abierto ? "1" : "0"); } catch (e) { }
+            }
+
+            function recordado() {
+                try { return window.sessionStorage.getItem(CLAVE) === "1"; } catch (e) { return false; }
+            }
+
+            function mostrar(abierto) {
+                panel.hidden = !abierto;
+                boton.setAttribute("aria-expanded", abierto ? "true" : "false");
+                boton.textContent = abierto ? T.simple : T.avanzada;
+            }
+
+            // al pasar a la busqueda simple se descartan los filtros avanzados y se vuelve a buscar, asi no queda nada oculto aplicado
+            boton.addEventListener("click", function () {
+                var abrir = panel.hidden;
+
+                if (!abrir && hayValores()) {
+                    limpiar();
+                    guardar(false);
+
+                    var buscar = document.querySelector('[name$="btnBuscar"]');
+
+                    if (buscar) {
+                        buscar.click();
+                        return;
+                    }
+                }
+
+                guardar(abrir);
+                mostrar(abrir);
+            });
+
+            mostrar(hayValores() || recordado());
         })();
     </script>
 </asp:Content>
