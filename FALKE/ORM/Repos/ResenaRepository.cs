@@ -73,11 +73,12 @@ namespace ORM
         // Reseñas marcadas para la página de inicio. Los datos personales se devuelven solo si el usuario los habilitó.
         public List<ResenaPublica_BE> ObtenerVisiblesEnInicio(int maximo)
         {
+            // Nombre, apellido y empresa estan cifrados: se descifran aca y se muestran solo si el usuario lo habilito.
             const string sql = @"
                 SELECT TOP (@maximo)
                        r.puntaje_resena, r.texto_resena, r.fecha_modificacion_resena,
-                       CASE WHEN r.mostrar_nombre_resena = 1 THEN LTRIM(RTRIM(ISNULL(u.nombre_usuario, N'') + N' ' + ISNULL(u.apellido_usuario, N''))) ELSE NULL END AS nombre,
-                       CASE WHEN r.mostrar_empresa_resena = 1 THEN e.nombre_empresa ELSE NULL END AS empresa
+                       r.mostrar_nombre_resena, r.mostrar_empresa_resena,
+                       u.nombre_usuario, u.apellido_usuario, e.nombre_empresa
                 FROM ResenaTable r
                 JOIN UsuarioTable u ON u.id_usuario = r.id_usuario
                 LEFT JOIN EmpresaClienteTable e ON e.id_empresa = u.id_empresa
@@ -93,8 +94,10 @@ namespace ORM
                     Puntaje = Valor<decimal>(dr, "puntaje_resena"),
                     Texto = Valor<string>(dr, "texto_resena"),
                     Fecha = Valor<DateTime>(dr, "fecha_modificacion_resena"),
-                    Nombre = Valor<string>(dr, "nombre"),
-                    Empresa = Valor<string>(dr, "empresa")
+                    Nombre = Valor<bool>(dr, "mostrar_nombre_resena")
+                        ? NombreCompleto(Valor<string>(dr, "nombre_usuario"), Valor<string>(dr, "apellido_usuario"))
+                        : null,
+                    Empresa = Valor<bool>(dr, "mostrar_empresa_resena") ? Valor<string>(dr, "nombre_empresa") : null
                 });
             }
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Data;
 using System.Data.SqlClient;
 using BE;
@@ -20,7 +21,7 @@ namespace ORM
                 SELECT CAST(SCOPE_IDENTITY() AS int);";
 
             d.IdDispositivo = Gestor.EjecutarScalar<int>(sql,
-                new SqlParameter("@serie", d.NumeroSerie),
+                new SqlParameter("@serie", ValorONulo(CifradoBD_ORM.CifrarFijo(d.NumeroSerie))),
                 new SqlParameter("@modelo", d.IdModelo),
                 new SqlParameter("@firmware", ValorONulo(d.Firmware)),
                 new SqlParameter("@driver", ValorONulo(d.DriverRequerido)),
@@ -54,20 +55,27 @@ namespace ORM
 
         public override List<Dispositivo_BE> ObtenerTodos()
         {
-            return MapTodos(Gestor.EjecutarQuery(SqlSeleccion() + " ORDER BY d.numero_serie_dispositivo"));
+            return MapTodos(Gestor.EjecutarQuery(SqlSeleccion()));
         }
 
         // Los dispositivos que la empresa tiene hoy (préstamo abierto).
         public List<Dispositivo_BE> ObtenerDeEmpresa(int idEmpresa)
         {
-            return MapTodos(Gestor.EjecutarQuery(SqlSeleccion() + " WHERE p.id_empresa = @empresa ORDER BY d.numero_serie_dispositivo",
+            return MapTodos(Gestor.EjecutarQuery(SqlSeleccion() + " WHERE p.id_empresa = @empresa",
                 new SqlParameter("@empresa", idEmpresa)));
         }
 
         public bool ExisteSerie(string serie)
         {
-            var dt = Gestor.EjecutarQuery("SELECT COUNT(1) FROM DispositivoTable WHERE numero_serie_dispositivo = @serie", new SqlParameter("@serie", serie));
-            return Convert.ToInt32(dt.Rows[0][0]) > 0;
+            // La serie esta cifrada: se compara aca, ya descifrada y sin distinguir mayusculas.
+            var dt = Gestor.EjecutarQuery("SELECT numero_serie_dispositivo FROM DispositivoTable");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                if (string.Equals(Valor<string>(row, "numero_serie_dispositivo"), serie, StringComparison.OrdinalIgnoreCase)) return true;
+            }
+
+            return false;
         }
 
         #region Mapping
@@ -128,7 +136,7 @@ namespace ORM
         {
             var lista = new List<Dispositivo_BE>();
             foreach (DataRow row in dt.Rows) lista.Add(Map(row));
-            return lista;
+            return lista.OrderBy(d => d.NumeroSerie ?? string.Empty, CifradoBD_ORM.Orden).ToList();
         }
 
         #endregion

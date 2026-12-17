@@ -30,6 +30,13 @@ namespace ORM
 
             if (val == DBNull.Value) return default;
 
+            // Las columnas sensibles estan cifradas en la base: se descifran al leerlas.
+            if (typeof(T) == typeof(string) && CifradoBD_ORM.EsColumnaCifrada(columna))
+            {
+                var cifrado = val as string;
+                if (cifrado != null) return (T)(object)CifradoBD_ORM.Descifrar(cifrado);
+            }
+
             var tipoDestino = typeof(T);
             var tipoNullable = Nullable.GetUnderlyingType(tipoDestino);
             var tipoReal = tipoNullable ?? tipoDestino;
@@ -52,6 +59,14 @@ namespace ORM
         protected static object ValorONulo(object valor)
         {
             return valor ?? DBNull.Value;
+        }
+
+        /// <summary>
+        /// Une nombre y apellido ya descifrados, sin espacios sobrantes.
+        /// </summary>
+        protected static string NombreCompleto(string nombre, string apellido)
+        {
+            return ((nombre ?? string.Empty) + " " + (apellido ?? string.Empty)).Trim();
         }
 
         #endregion

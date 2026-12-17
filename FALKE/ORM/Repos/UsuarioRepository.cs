@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Globalization;
 using System.Data;
 using System.Data.SqlClient;
 using DAL;
@@ -31,9 +33,9 @@ namespace ORM
 
             var idGenerado = Gestor.EjecutarScalar<decimal>(sql,
                 new SqlParameter("@idEmpresa", u.IdEmpresa),
-                new SqlParameter("@nombre", ValorONulo(u.NombreUsuario)),
-                new SqlParameter("@apellido", ValorONulo(u.ApellidoUsuario)),
-                new SqlParameter("@email", ValorONulo(u.EmailUsuario)),
+                new SqlParameter("@nombre", ValorONulo(CifradoBD_ORM.Cifrar(u.NombreUsuario))),
+                new SqlParameter("@apellido", ValorONulo(CifradoBD_ORM.Cifrar(u.ApellidoUsuario))),
+                new SqlParameter("@email", ValorONulo(CifrarEmail(u.EmailUsuario))),
                 new SqlParameter("@hash", ValorONulo(u.ContrasenaHashUsuario)),
                 new SqlParameter("@rolPermiso", u.Rol.Nombre),
                 new SqlParameter("@estado", (int)u.Estado),
@@ -62,9 +64,9 @@ namespace ORM
             Gestor.EjecutarNonQuery(sql,
                 new SqlParameter("@id", u.IdUsuario),
                 new SqlParameter("@idEmpresa", u.IdEmpresa),
-                new SqlParameter("@nombre", ValorONulo(u.NombreUsuario)),
-                new SqlParameter("@apellido", ValorONulo(u.ApellidoUsuario)),
-                new SqlParameter("@email", ValorONulo(u.EmailUsuario)),
+                new SqlParameter("@nombre", ValorONulo(CifradoBD_ORM.Cifrar(u.NombreUsuario))),
+                new SqlParameter("@apellido", ValorONulo(CifradoBD_ORM.Cifrar(u.ApellidoUsuario))),
+                new SqlParameter("@email", ValorONulo(CifrarEmail(u.EmailUsuario))),
                 new SqlParameter("@hash", ValorONulo(u.ContrasenaHashUsuario)),
                 new SqlParameter("@rolPermiso", u.Rol.Nombre),
                 new SqlParameter("@estado", (int)u.Estado),
@@ -82,14 +84,14 @@ namespace ORM
 
         public override List<Usuario_TE> ObtenerTodos()
         {
-            string sql = "SELECT * FROM UsuarioTable ORDER BY apellido_usuario, nombre_usuario";
+            string sql = "SELECT * FROM UsuarioTable";
             return MapTodos(Gestor.EjecutarQuery(sql));
         }
 
         public Usuario_TE ObtenerPorEmail(string email)
         {
             string sql = "SELECT * FROM UsuarioTable WHERE email_usuario = @email";
-            var dt = Gestor.EjecutarQuery(sql, new SqlParameter("@email", ValorONulo(email)));
+            var dt = Gestor.EjecutarQuery(sql, new SqlParameter("@email", ValorONulo(CifrarEmail(email))));
             return dt.Rows.Count == 0 ? null : MapConRolPropio(dt.Rows[0]);
         }
 
@@ -97,8 +99,7 @@ namespace ORM
         {
             string sql = @"
                 SELECT * FROM UsuarioTable
-                WHERE id_empresa = @idEmpresa
-                ORDER BY apellido_usuario, nombre_usuario";
+                WHERE id_empresa = @idEmpresa";
 
             return MapTodos(Gestor.EjecutarQuery(sql, new SqlParameter("@idEmpresa", idEmpresa)));
         }
@@ -153,10 +154,10 @@ namespace ORM
 
             Gestor.EjecutarNonQuery(sql,
                 new SqlParameter("@id", idUsuario),
-                new SqlParameter("@nombre", ValorONulo(nombre)),
-                new SqlParameter("@apellido", ValorONulo(apellido)),
+                new SqlParameter("@nombre", ValorONulo(CifradoBD_ORM.Cifrar(nombre))),
+                new SqlParameter("@apellido", ValorONulo(CifradoBD_ORM.Cifrar(apellido))),
                 new SqlParameter("@idIdioma", idIdioma),
-                new SqlParameter("@email", ValorONulo(email)),
+                new SqlParameter("@email", ValorONulo(CifrarEmail(email))),
                 new SqlParameter("@empresa", idEmpresa));
         }
 
@@ -171,8 +172,8 @@ namespace ORM
 
             Gestor.EjecutarNonQuery(sql,
                 new SqlParameter("@id", idUsuario),
-                new SqlParameter("@nombre", ValorONulo(nombre)),
-                new SqlParameter("@apellido", ValorONulo(apellido)),
+                new SqlParameter("@nombre", ValorONulo(CifradoBD_ORM.Cifrar(nombre))),
+                new SqlParameter("@apellido", ValorONulo(CifradoBD_ORM.Cifrar(apellido))),
                 new SqlParameter("@idIdioma", idIdioma));
         }
 
@@ -198,7 +199,7 @@ namespace ORM
                 "SELECT nombre_empresa FROM EmpresaClienteTable WHERE id_empresa = @id",
                 new SqlParameter("@id", idEmpresa));
 
-            return dt.Rows.Count == 0 ? null : Convert.ToString(dt.Rows[0][0]);
+            return dt.Rows.Count == 0 ? null : CifradoBD_ORM.Descifrar(Convert.ToString(dt.Rows[0][0]));
         }
 
         public string ObtenerEstadoEmpresa(int idEmpresa)
@@ -216,52 +217,30 @@ namespace ORM
         }
 
         // El filtro por empresa lo fuerza la capa de negocio segun el permiso de la sesion: aca se aplica tal cual.
+        // Nombre, apellido y email estan cifrados en la base: la busqueda por texto y el orden se resuelven aca, ya descifrados.
         public PaginaUsuarios_TE Listar(FiltroUsuarios_TE filtro)
         {
             int tamano = Math.Max(1, Math.Min(filtro.Tamano, FiltroUsuarios_TE.TAMANO_MAXIMO));
             int pagina = Math.Max(1, filtro.Pagina);
 
-            const string desde = @"
+            var dt = Gestor.EjecutarQuery(@"
+                SELECT u.id_usuario, u.id_empresa, e.nombre_empresa, u.nombre_usuario, u.apellido_usuario,
+                       u.email_usuario, u.id_idioma, u.rol_permiso, u.estado_usuario
                 FROM UsuarioTable u
                 LEFT JOIN EmpresaClienteTable e ON e.id_empresa = u.id_empresa
                 WHERE (@idEmpresa IS NULL OR u.id_empresa = @idEmpresa)
                   AND (@rol IS NULL OR u.rol_permiso = @rol)
-                  AND (@estado IS NULL OR u.estado_usuario = @estado)
-                  AND (@texto IS NULL
-                       OR u.nombre_usuario LIKE @texto ESCAPE '\'
-                       OR u.apellido_usuario LIKE @texto ESCAPE '\'
-                       OR u.email_usuario LIKE @texto ESCAPE '\')";
-
-            Func<SqlParameter[]> parametros = () => new[]
-            {
+                  AND (@estado IS NULL OR u.estado_usuario = @estado)",
                 new SqlParameter("@idEmpresa", filtro.IdEmpresa.HasValue ? (object)filtro.IdEmpresa.Value : DBNull.Value),
                 new SqlParameter("@rol", string.IsNullOrWhiteSpace(filtro.Rol) ? DBNull.Value : (object)filtro.Rol.Trim()),
-                new SqlParameter("@estado", filtro.Estado.HasValue ? (object)((int)filtro.Estado.Value).ToString() : DBNull.Value),
-                new SqlParameter("@texto", string.IsNullOrWhiteSpace(filtro.Texto) ? DBNull.Value : (object)("%" + EscaparLike(filtro.Texto.Trim()) + "%"))
-            };
+                new SqlParameter("@estado", filtro.Estado.HasValue ? (object)((int)filtro.Estado.Value).ToString() : DBNull.Value));
 
-            var cuenta = Gestor.EjecutarQuery("SELECT COUNT(1) " + desde, parametros());
-
-            var pedido = new List<SqlParameter>(parametros());
-            pedido.Add(new SqlParameter("@desplazamiento", (pagina - 1) * tamano));
-            pedido.Add(new SqlParameter("@tamano", tamano));
-
-            var dt = Gestor.EjecutarQuery(@"
-                SELECT u.id_usuario, u.id_empresa, e.nombre_empresa, u.nombre_usuario, u.apellido_usuario,
-                       u.email_usuario, u.id_idioma, u.rol_permiso, u.estado_usuario " + desde + @"
-                ORDER BY e.nombre_empresa, u.apellido_usuario, u.nombre_usuario, u.id_usuario
-                OFFSET @desplazamiento ROWS FETCH NEXT @tamano ROWS ONLY", pedido.ToArray());
-
-            var resultado = new PaginaUsuarios_TE
-            {
-                Total = Convert.ToInt32(cuenta.Rows[0][0]),
-                Pagina = pagina,
-                Tamano = tamano
-            };
+            string texto = string.IsNullOrWhiteSpace(filtro.Texto) ? null : filtro.Texto.Trim();
+            var items = new List<UsuarioListado_TE>();
 
             foreach (DataRow dr in dt.Rows)
             {
-                resultado.Items.Add(new UsuarioListado_TE
+                var item = new UsuarioListado_TE
                 {
                     IdUsuario = Valor<int>(dr, "id_usuario"),
                     IdEmpresa = Valor<int>(dr, "id_empresa"),
@@ -272,15 +251,46 @@ namespace ORM
                     IdIdioma = Valor<int>(dr, "id_idioma"),
                     Rol = Valor<string>(dr, "rol_permiso"),
                     Estado = Valor<EstadoUsuario>(dr, "estado_usuario")
-                });
+                };
+
+                if (texto != null
+                    && !Contiene(item.NombreUsuario, texto)
+                    && !Contiene(item.ApellidoUsuario, texto)
+                    && !Contiene(item.EmailUsuario, texto))
+                    continue;
+
+                items.Add(item);
             }
+
+            var ordenados = items
+                .OrderBy(i => i.NombreEmpresa ?? string.Empty, CifradoBD_ORM.Orden)
+                .ThenBy(i => i.ApellidoUsuario ?? string.Empty, CifradoBD_ORM.Orden)
+                .ThenBy(i => i.NombreUsuario ?? string.Empty, CifradoBD_ORM.Orden)
+                .ThenBy(i => i.IdUsuario)
+                .ToList();
+
+            var resultado = new PaginaUsuarios_TE
+            {
+                Total = ordenados.Count,
+                Pagina = pagina,
+                Tamano = tamano
+            };
+
+            foreach (var item in ordenados.Skip((pagina - 1) * tamano).Take(tamano))
+                resultado.Items.Add(item);
 
             return resultado;
         }
 
-        private static string EscaparLike(string texto)
+        private static bool Contiene(string texto, string buscado)
         {
-            return texto.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_").Replace("[", "\\[");
+            return texto != null && CultureInfo.InvariantCulture.CompareInfo.IndexOf(texto, buscado, CompareOptions.IgnoreCase) >= 0;
+        }
+
+        // El email se guarda en minusculas y con el cifrado determinista, para poder buscar por igualdad.
+        private static string CifrarEmail(string email)
+        {
+            return email == null ? null : CifradoBD_ORM.CifrarFijo(email.Trim().ToLowerInvariant());
         }
 
         public Dictionary<string, int> ContarUsuariosPorRol()
@@ -358,7 +368,10 @@ namespace ORM
                 lista.Add(Map(row, ResolverRol(Valor<string>(row, "rol_permiso"), arbolPermisos)));
             }
 
-            return lista;
+            return lista
+                .OrderBy(u => u.ApellidoUsuario ?? string.Empty, CifradoBD_ORM.Orden)
+                .ThenBy(u => u.NombreUsuario ?? string.Empty, CifradoBD_ORM.Orden)
+                .ToList();
         }
 
         #endregion

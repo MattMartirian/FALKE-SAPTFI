@@ -31,11 +31,11 @@ namespace ORM
                 new SqlParameter("@idDispositivo", s.IdDispositivo),
                 new SqlParameter("@fecha", s.Fecha),
                 new SqlParameter("@estado", s.Estado),
-                new SqlParameter("@nombre", ValorONulo(s.Nombre)),
-                new SqlParameter("@objetivo", ValorONulo(s.Objetivo)),
-                new SqlParameter("@edad", ValorONulo(s.RangoEdad)),
-                new SqlParameter("@genero", ValorONulo(s.Genero)),
-                new SqlParameter("@familiaridad", ValorONulo(s.Familiaridad)),
+                new SqlParameter("@nombre", ValorONulo(CifradoBD_ORM.Cifrar(s.Nombre))),
+                new SqlParameter("@objetivo", ValorONulo(CifradoBD_ORM.Cifrar(s.Objetivo))),
+                new SqlParameter("@edad", ValorONulo(CifradoBD_ORM.Cifrar(s.RangoEdad))),
+                new SqlParameter("@genero", ValorONulo(CifradoBD_ORM.Cifrar(s.Genero))),
+                new SqlParameter("@familiaridad", ValorONulo(CifradoBD_ORM.Cifrar(s.Familiaridad))),
                 new SqlParameter("@duracion", s.DuracionSegundos),
                 new SqlParameter("@muestras", s.Muestras),
                 new SqlParameter("@bytes", s.BytesVideo),
@@ -63,7 +63,7 @@ namespace ORM
         // El filtro por empresa va en el SQL (JOIN con la categoria): una sesion de otra empresa no se puede traer ni sabiendo su ID.
         private const string SQL_CON_DATOS = @"
             SELECT s.*, c.nombre_categoria, c.tipo_activo_digital_categoria,
-                   LTRIM(RTRIM(ISNULL(u.nombre_usuario, '') + ' ' + ISNULL(u.apellido_usuario, ''))) AS nombre_analista,
+                   u.nombre_usuario AS analista_nombre, u.apellido_usuario AS analista_apellido,
                    c.flujo_analizado_categoria AS flujo_categoria,
                    COALESCE(vj.plataforma_videojuego, aw.dispositivo_objetivo_appweb) AS plataforma_categoria,
                    COALESCE(am.sistema_operativo_appmovil, sw.sistema_operativo_software) AS so_categoria,
@@ -94,14 +94,25 @@ namespace ORM
             return dt.Rows.Count == 0 ? null : Map(dt.Rows[0]);
         }
 
+        // El nombre esta cifrado: se cuentan aca los nombres iguales a la base o con el formato "base - algo".
         public int ContarEncadenadas(int idCategoria, string nombreBase)
         {
-            var dt = Gestor.EjecutarQuery(
-                "SELECT COUNT(1) FROM SesionGrabadaTable WHERE id_categoria = @c AND (nombre_sesion = @n OR nombre_sesion LIKE @patron)",
-                new SqlParameter("@c", idCategoria),
-                new SqlParameter("@n", nombreBase),
-                new SqlParameter("@patron", nombreBase.Replace("[", "[[]").Replace("%", "[%]").Replace("_", "[_]") + " - %"));
-            return Convert.ToInt32(dt.Rows[0][0]);
+            var dt = Gestor.EjecutarQuery("SELECT nombre_sesion FROM SesionGrabadaTable WHERE id_categoria = @c",
+                new SqlParameter("@c", idCategoria));
+
+            int cuenta = 0;
+            string prefijo = nombreBase + " - ";
+
+            foreach (DataRow row in dt.Rows)
+            {
+                string nombre = Valor<string>(row, "nombre_sesion");
+                if (nombre == null) continue;
+
+                if (string.Equals(nombre, nombreBase, StringComparison.OrdinalIgnoreCase)
+                    || nombre.StartsWith(prefijo, StringComparison.OrdinalIgnoreCase)) cuenta++;
+            }
+
+            return cuenta;
         }
 
         private static SesionGrabada_BE Map(DataRow dr)
@@ -126,7 +137,7 @@ namespace ORM
                 DVH = Valor<string>(dr, "DVH"),
                 NombreCategoria = dr.Table.Columns.Contains("nombre_categoria") ? Valor<string>(dr, "nombre_categoria") : null,
                 TipoActivo = dr.Table.Columns.Contains("tipo_activo_digital_categoria") ? Valor<string>(dr, "tipo_activo_digital_categoria") : null,
-                NombreAnalista = dr.Table.Columns.Contains("nombre_analista") ? Valor<string>(dr, "nombre_analista") : null,
+                NombreAnalista = dr.Table.Columns.Contains("analista_nombre") ? NombreCompleto(Valor<string>(dr, "analista_nombre"), Valor<string>(dr, "analista_apellido")) : null,
                 Plataforma = dr.Table.Columns.Contains("plataforma_categoria") ? Valor<string>(dr, "plataforma_categoria") : null,
                 SistemaOperativo = dr.Table.Columns.Contains("so_categoria") ? Valor<string>(dr, "so_categoria") : null,
                 Canal = dr.Table.Columns.Contains("canal_categoria") ? Valor<string>(dr, "canal_categoria") : null,

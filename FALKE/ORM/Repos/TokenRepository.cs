@@ -26,7 +26,7 @@ namespace ORM
         {
             Gestor.EjecutarProcedimiento("dbo.sp_Token_Crear",
                 new SqlParameter("@id_usuario", idUsuario),
-                new SqlParameter("@token", token),
+                new SqlParameter("@token", (object)CifradoBD_ORM.CifrarFijo(token) ?? DBNull.Value),
                 new SqlParameter("@tipo", (object)Normalizar(tipo) ?? DBNull.Value),
                 new SqlParameter("@creacion", creacion),
                 new SqlParameter("@expiracion", expiracion),
@@ -45,7 +45,7 @@ namespace ORM
                 FROM TokenTable
                 WHERE token = @token";
 
-            var dt = Gestor.EjecutarQuery(sql, new SqlParameter("@token", token));
+            var dt = Gestor.EjecutarQuery(sql, new SqlParameter("@token", (object)CifradoBD_ORM.CifrarFijo(token) ?? DBNull.Value));
             if (dt.Rows.Count == 0) return null;
 
             var r = dt.Rows[0];

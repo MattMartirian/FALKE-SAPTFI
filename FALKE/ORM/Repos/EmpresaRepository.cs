@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Data;
 using System.Data.SqlClient;
 using BE;
@@ -58,7 +59,7 @@ namespace ORM
 
         public override List<Empresa_BE> ObtenerTodos()
         {
-            string sql = "SELECT * FROM EmpresaClienteTable ORDER BY nombre_empresa";
+            string sql = "SELECT * FROM EmpresaClienteTable";
             return MapTodos(Gestor.EjecutarQuery(sql));
         }
 
@@ -84,8 +85,7 @@ namespace ORM
                             INNER JOIN CategoriaTable c ON c.id_categoria = s.id_categoria
                             WHERE c.id_empresa = e.id_empresa) AS cant_sesiones
                 FROM EmpresaClienteTable e
-                WHERE (@id IS NULL OR e.id_empresa = @id)
-                ORDER BY e.nombre_empresa";
+                WHERE (@id IS NULL OR e.id_empresa = @id)";
 
             var lista = new List<Empresa_BE>();
 
@@ -100,20 +100,27 @@ namespace ORM
                 lista.Add(empresa);
             }
 
-            return lista;
+            return lista.OrderBy(e => e.NombreEmpresa ?? string.Empty, CifradoBD_ORM.Orden).ToList();
         }
 
         public bool ExisteNombre(string nombre, int excluirIdEmpresa = 0)
         {
-            string sql = "SELECT COUNT(1) FROM EmpresaClienteTable WHERE nombre_empresa = @nombre AND id_empresa <> @excluir";
-            var dt = Gestor.EjecutarQuery(sql, new SqlParameter("@nombre", nombre), new SqlParameter("@excluir", excluirIdEmpresa));
-            return Convert.ToInt32(dt.Rows[0][0]) > 0;
+            // El nombre esta cifrado: se compara aca, ya descifrado y sin distinguir mayusculas.
+            var dt = Gestor.EjecutarQuery("SELECT nombre_empresa FROM EmpresaClienteTable WHERE id_empresa <> @excluir",
+                new SqlParameter("@excluir", excluirIdEmpresa));
+
+            foreach (DataRow row in dt.Rows)
+            {
+                if (string.Equals(Valor<string>(row, "nombre_empresa"), nombre, StringComparison.OrdinalIgnoreCase)) return true;
+            }
+
+            return false;
         }
 
         public bool ExisteCuit(string cuit, int excluirIdEmpresa = 0)
         {
             string sql = "SELECT COUNT(1) FROM EmpresaClienteTable WHERE cuit_empresa = @cuit AND id_empresa <> @excluir";
-            var dt = Gestor.EjecutarQuery(sql, new SqlParameter("@cuit", cuit), new SqlParameter("@excluir", excluirIdEmpresa));
+            var dt = Gestor.EjecutarQuery(sql, new SqlParameter("@cuit", ValorONulo(CifradoBD_ORM.CifrarFijo(cuit))), new SqlParameter("@excluir", excluirIdEmpresa));
             return Convert.ToInt32(dt.Rows[0][0]) > 0;
         }
 
@@ -128,14 +135,14 @@ namespace ORM
         {
             return new[]
             {
-                new SqlParameter("@nombre", ValorONulo(e.NombreEmpresa)),
-                new SqlParameter("@contacto", ValorONulo(e.NumContactoEmpresa)),
+                new SqlParameter("@nombre", ValorONulo(CifradoBD_ORM.CifrarFijo(e.NombreEmpresa))),
+                new SqlParameter("@contacto", ValorONulo(CifradoBD_ORM.Cifrar(e.NumContactoEmpresa))),
                 new SqlParameter("@plan", Normalizar(e.PlanSuscripcion)),
                 new SqlParameter("@fechaAlta", e.FechaAlta),
                 new SqlParameter("@estado", Normalizar(e.Estado)),
-                new SqlParameter("@cuit", ValorONulo(e.Cuit)),
-                new SqlParameter("@rubro", ValorONulo(e.Rubro)),
-                new SqlParameter("@domicilio", ValorONulo(e.Domicilio)),
+                new SqlParameter("@cuit", ValorONulo(CifradoBD_ORM.CifrarFijo(e.Cuit))),
+                new SqlParameter("@rubro", ValorONulo(CifradoBD_ORM.Cifrar(e.Rubro))),
+                new SqlParameter("@domicilio", ValorONulo(CifradoBD_ORM.Cifrar(e.Domicilio))),
                 new SqlParameter("@facturacion", e.Facturacion.HasValue ? (object)Normalizar(e.Facturacion.Value) : DBNull.Value),
                 new SqlParameter("@renovacion", e.FechaRenovacion.HasValue ? (object)e.FechaRenovacion.Value : DBNull.Value)
             };
@@ -167,7 +174,7 @@ namespace ORM
             {
                 lista.Add(Map(row));
             }
-            return lista;
+            return lista.OrderBy(e => e.NombreEmpresa ?? string.Empty, CifradoBD_ORM.Orden).ToList();
         }
 
         #endregion

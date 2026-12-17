@@ -26,7 +26,7 @@ namespace ORM
                 new SqlParameter("@idEmpresa", b.IdEmpresa.HasValue ? (object)b.IdEmpresa.Value : DBNull.Value),
                 new SqlParameter("@modulo", ValorONulo(b.ModuloBitacora)),
                 new SqlParameter("@descripcion", ValorONulo(b.DescripcionBitacora)),
-                new SqlParameter("@detalle", ValorONulo(b.DetalleBitacora)),
+                new SqlParameter("@detalle", ValorONulo(CifradoBD_ORM.Cifrar(b.DetalleBitacora))),
                 new SqlParameter("@criticidad", (int)b.CriticidadBitacora),
                 new SqlParameter("@fecha", b.FechaHoraBitacora)
             );
@@ -87,19 +87,13 @@ namespace ORM
         // Devuelve todo lo que el alcance permite ver; el filtrado y la paginación los hace la capa de negocio.
         public List<BitacoraVista_TE> ObtenerVista(int? idEmpresa, bool ocultarProveedor, int idEmpresaProveedor, string rolProveedor, string etiquetaProveedor, string actorSinUsuario)
         {
+            // Nombre, apellido y email estan cifrados: el actor se arma aca, ya descifrado.
             var dt = Gestor.EjecutarQuery(@"
                 SELECT b.id_evento_bitacora, b.fecha_hora_bitacora, b.modulo_bitacora, b.descripcion_bitacora, b.detalle_bitacora,
                        b.criticidad_bitacora, b.id_empresa, e.nombre_empresa,
-                       CASE
-                           WHEN b.id_usuario IS NULL THEN @sinUsuario
-                           WHEN @ocultar = 1 AND (u.rol_permiso = @rolProveedor OR u.id_empresa = @empresaProveedor) THEN @etiqueta
-                           ELSE LTRIM(RTRIM(ISNULL(u.nombre_usuario, N'') + N' ' + ISNULL(u.apellido_usuario, N'')))
-                       END AS actor,
-                       CASE
-                           WHEN b.id_usuario IS NULL THEN NULL
-                           WHEN @ocultar = 1 AND (u.rol_permiso = @rolProveedor OR u.id_empresa = @empresaProveedor) THEN NULL
-                           ELSE u.email_usuario
-                       END AS email_actor
+                       CASE WHEN b.id_usuario IS NULL THEN 1 ELSE 0 END AS sin_usuario,
+                       CASE WHEN b.id_usuario IS NOT NULL AND @ocultar = 1 AND (u.rol_permiso = @rolProveedor OR u.id_empresa = @empresaProveedor) THEN 1 ELSE 0 END AS oculto,
+                       u.nombre_usuario, u.apellido_usuario, u.email_usuario
                 FROM BitacoraTable b
                 LEFT JOIN UsuarioTable u ON u.id_usuario = b.id_usuario
                 LEFT JOIN EmpresaClienteTable e ON e.id_empresa = b.id_empresa
@@ -108,20 +102,25 @@ namespace ORM
                 new SqlParameter("@idEmpresa", idEmpresa.HasValue ? (object)idEmpresa.Value : DBNull.Value),
                 new SqlParameter("@ocultar", ocultarProveedor ? 1 : 0),
                 new SqlParameter("@empresaProveedor", idEmpresaProveedor),
-                new SqlParameter("@rolProveedor", rolProveedor),
-                new SqlParameter("@etiqueta", etiquetaProveedor),
-                new SqlParameter("@sinUsuario", actorSinUsuario));
+                new SqlParameter("@rolProveedor", rolProveedor));
 
             var resultado = new List<BitacoraVista_TE>();
 
             foreach (DataRow dr in dt.Rows)
             {
+                bool sinUsuario = Valor<int>(dr, "sin_usuario") == 1;
+                bool oculto = Valor<int>(dr, "oculto") == 1;
+
+                string actor = sinUsuario
+                    ? actorSinUsuario
+                    : oculto ? etiquetaProveedor : NombreCompleto(Valor<string>(dr, "nombre_usuario"), Valor<string>(dr, "apellido_usuario"));
+
                 resultado.Add(new BitacoraVista_TE
                 {
                     IdEventoBitacora = Valor<int>(dr, "id_evento_bitacora"),
                     FechaHoraBitacora = Valor<DateTime>(dr, "fecha_hora_bitacora"),
-                    Actor = Valor<string>(dr, "actor"),
-                    EmailActor = Valor<string>(dr, "email_actor"),
+                    Actor = actor,
+                    EmailActor = (sinUsuario || oculto) ? null : Valor<string>(dr, "email_usuario"),
                     IdEmpresa = Valor<int?>(dr, "id_empresa"),
                     NombreEmpresa = Valor<string>(dr, "nombre_empresa"),
                     ModuloBitacora = Valor<string>(dr, "modulo_bitacora"),

@@ -22,7 +22,7 @@ namespace ORM
             r.IdRespaldo = Gestor.EjecutarScalar<int>(sql,
                 new SqlParameter("@usuario", r.IdUsuario.HasValue ? (object)r.IdUsuario.Value : DBNull.Value),
                 new SqlParameter("@fecha", r.FechaGeneracion),
-                new SqlParameter("@ruta", r.Ruta),
+                new SqlParameter("@ruta", ValorONulo(CifradoBD_ORM.CifrarFijo(r.Ruta))),
                 new SqlParameter("@tamano", r.Tamano.HasValue ? (object)r.Tamano.Value : DBNull.Value));
         }
 
@@ -47,7 +47,7 @@ namespace ORM
 
         public bool ExisteRuta(string ruta)
         {
-            var dt = Gestor.EjecutarQuery("SELECT COUNT(1) FROM BackupTable WHERE ruta_backup = @ruta", new SqlParameter("@ruta", ruta));
+            var dt = Gestor.EjecutarQuery("SELECT COUNT(1) FROM BackupTable WHERE ruta_backup = @ruta", new SqlParameter("@ruta", ValorONulo(CifradoBD_ORM.CifrarFijo(ruta))));
             return Convert.ToInt32(dt.Rows[0][0]) > 0;
         }
 
@@ -55,7 +55,7 @@ namespace ORM
         {
             return @"
                 SELECT b.id_backup, b.id_usuario, b.fecha_generacion_backup, b.ruta_backup, b.tamano_backup, b.DVH,
-                       LTRIM(RTRIM(COALESCE(u.nombre_usuario, N'') + N' ' + COALESCE(u.apellido_usuario, N''))) AS nombre_usuario
+                       u.nombre_usuario AS nombre_u, u.apellido_usuario AS apellido_u
                 FROM BackupTable b
                 LEFT JOIN UsuarioTable u ON u.id_usuario = b.id_usuario";
         }
@@ -70,7 +70,7 @@ namespace ORM
                 Ruta = Valor<string>(dr, "ruta_backup"),
                 Tamano = Valor<long?>(dr, "tamano_backup"),
                 DVH = Valor<string>(dr, "DVH"),
-                NombreUsuario = Valor<string>(dr, "nombre_usuario")
+                NombreUsuario = NombreCompleto(Valor<string>(dr, "nombre_u"), Valor<string>(dr, "apellido_u"))
             };
         }
     }

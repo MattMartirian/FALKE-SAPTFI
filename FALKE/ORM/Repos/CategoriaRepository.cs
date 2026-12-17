@@ -39,10 +39,10 @@ namespace ORM
 
             c.IdCategoria = Gestor.EjecutarScalar<int>(sql,
                 new SqlParameter("@idEmpresa", c.IdEmpresa),
-                new SqlParameter("@nombre", c.NombreCategoria),
+                new SqlParameter("@nombre", ValorONulo(CifradoBD_ORM.CifrarFijo(c.NombreCategoria))),
                 new SqlParameter("@tipo", Normalizar(c.Tipo)),
-                new SqlParameter("@nombreActivo", ValorONulo(c.NombreActivo)),
-                new SqlParameter("@flujo", ValorONulo(c.FlujoEsperado)),
+                new SqlParameter("@nombreActivo", ValorONulo(CifradoBD_ORM.Cifrar(c.NombreActivo))),
+                new SqlParameter("@flujo", ValorONulo(CifradoBD_ORM.Cifrar(c.FlujoEsperado))),
                 new SqlParameter("@fechaCreacion", c.FechaCreacion),
                 new SqlParameter("@activa", c.Activa));
 
@@ -63,10 +63,10 @@ namespace ORM
                 WHERE id_categoria = @id";
 
             Gestor.EjecutarNonQuery(sql,
-                new SqlParameter("@nombre", c.NombreCategoria),
+                new SqlParameter("@nombre", ValorONulo(CifradoBD_ORM.CifrarFijo(c.NombreCategoria))),
                 new SqlParameter("@tipo", Normalizar(c.Tipo)),
-                new SqlParameter("@nombreActivo", ValorONulo(c.NombreActivo)),
-                new SqlParameter("@flujo", ValorONulo(c.FlujoEsperado)),
+                new SqlParameter("@nombreActivo", ValorONulo(CifradoBD_ORM.Cifrar(c.NombreActivo))),
+                new SqlParameter("@flujo", ValorONulo(CifradoBD_ORM.Cifrar(c.FlujoEsperado))),
                 new SqlParameter("@activa", c.Activa),
                 new SqlParameter("@id", c.IdCategoria));
 
@@ -89,24 +89,29 @@ namespace ORM
 
         public override List<Categoria_BE> ObtenerTodos()
         {
-            return MapTodos(Gestor.EjecutarQuery(SqlSeleccionCompleta() + " ORDER BY c.nombre_categoria"));
+            return MapTodos(Gestor.EjecutarQuery(SqlSeleccionCompleta()));
         }
 
         public List<Categoria_BE> ObtenerPorEmpresa(int idEmpresa)
         {
-            var dt = Gestor.EjecutarQuery(SqlSeleccionCompleta() + " WHERE c.id_empresa = @idEmpresa ORDER BY c.nombre_categoria",
+            var dt = Gestor.EjecutarQuery(SqlSeleccionCompleta() + " WHERE c.id_empresa = @idEmpresa",
                 new SqlParameter("@idEmpresa", idEmpresa));
             return MapTodos(dt);
         }
 
         public bool ExisteNombre(int idEmpresa, string nombre, int excluirIdCategoria = 0)
         {
-            string sql = "SELECT COUNT(1) FROM CategoriaTable WHERE id_empresa = @idEmpresa AND nombre_categoria = @nombre AND id_categoria <> @excluir";
-            var dt = Gestor.EjecutarQuery(sql,
+            // El nombre esta cifrado: se compara aca, ya descifrado y sin distinguir mayusculas.
+            var dt = Gestor.EjecutarQuery("SELECT nombre_categoria FROM CategoriaTable WHERE id_empresa = @idEmpresa AND id_categoria <> @excluir",
                 new SqlParameter("@idEmpresa", idEmpresa),
-                new SqlParameter("@nombre", nombre),
                 new SqlParameter("@excluir", excluirIdCategoria));
-            return Convert.ToInt32(dt.Rows[0][0]) > 0;
+
+            foreach (DataRow row in dt.Rows)
+            {
+                if (string.Equals(Valor<string>(row, "nombre_categoria"), nombre, StringComparison.OrdinalIgnoreCase)) return true;
+            }
+
+            return false;
         }
 
         public int ContarSesiones(int idCategoria)
@@ -176,7 +181,7 @@ namespace ORM
         {
             var lista = new List<Categoria_BE>();
             foreach (DataRow row in dt.Rows) lista.Add(Map(row));
-            return lista;
+            return lista.OrderBy(c => c.NombreCategoria ?? string.Empty, CifradoBD_ORM.Orden).ToList();
         }
 
         private abstract class Mapeo
@@ -250,7 +255,7 @@ namespace ORM
                 Gestor.EjecutarNonQuery(
                     "INSERT INTO CategoriaAppWebTable (id_categoria, url_appweb, dispositivo_objetivo_appweb) VALUES (@id, @url, @dispositivo)",
                     new SqlParameter("@id", w.IdCategoria),
-                    new SqlParameter("@url", ValorONulo(w.UrlAppWeb)),
+                    new SqlParameter("@url", ValorONulo(CifradoBD_ORM.Cifrar(w.UrlAppWeb))),
                     new SqlParameter("@dispositivo", Normalizar(w.DispositivoAppWeb)));
             }
 
@@ -260,7 +265,7 @@ namespace ORM
 
                 Gestor.EjecutarNonQuery(
                     "UPDATE CategoriaAppWebTable SET url_appweb = @url, dispositivo_objetivo_appweb = @dispositivo WHERE id_categoria = @id",
-                    new SqlParameter("@url", ValorONulo(w.UrlAppWeb)),
+                    new SqlParameter("@url", ValorONulo(CifradoBD_ORM.Cifrar(w.UrlAppWeb))),
                     new SqlParameter("@dispositivo", Normalizar(w.DispositivoAppWeb)),
                     new SqlParameter("@id", w.IdCategoria));
             }
